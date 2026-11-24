@@ -85,7 +85,7 @@ body.profond{--rw:min(880px,78vw)}
 .voile{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity 1.2s,background .6s;background:radial-gradient(55% 85% at 82% 52%,rgba(20,19,15,.92),rgba(20,19,15,.55) 55%,rgba(20,19,15,0) 80%)}
 .e-chapitre .voile{opacity:1}
 body.profond .voile{background:radial-gradient(68% 92% at 76% 52%,rgba(20,19,15,.94),rgba(20,19,15,.68) 55%,rgba(20,19,15,0) 85%)}
-.recit{position:fixed;right:clamp(20px,4vw,64px);top:clamp(96px,13vh,128px);bottom:78px;width:var(--rw);z-index:6;overflow:auto;scrollbar-width:none;padding:14px 8px 48px 30px;opacity:0;pointer-events:none;transition:opacity .5s,width .6s cubic-bezier(.4,0,.2,1);
+.recit{--hvis:calc(100vh - clamp(96px,13vh,128px) - 78px - 110px);position:fixed;right:clamp(20px,4vw,64px);top:clamp(96px,13vh,128px);bottom:78px;width:var(--rw);z-index:6;overflow:auto;scrollbar-width:none;padding:14px 8px 48px 30px;opacity:0;pointer-events:none;transition:opacity .5s,width .6s cubic-bezier(.4,0,.2,1);
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 56px),transparent)}
 .recit.fin{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18px);mask-image:linear-gradient(to bottom,transparent 0,#000 18px)}
 #r-detail{height:0;margin:0;padding:0}
@@ -119,7 +119,7 @@ body.profond .voile{background:radial-gradient(68% 92% at 76% 52%,rgba(20,19,15,
 .r-photo{width:92px;height:116px;object-fit:cover;display:block;margin:0 0 18px;border-radius:46px 46px 4px 4px;box-shadow:0 0 0 1px var(--filet),0 0 40px -6px var(--accent)}
 .r-oeuvres{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 18px}
 .r-oeuvres button{all:unset;display:block;width:100%;color:inherit;cursor:pointer}
-.r-oeuvres img{width:100%;aspect-ratio:3/2;object-fit:contain;background:#f3f1ea;display:block;transition:transform .4s,box-shadow .4s}
+.r-oeuvres img{width:100%;max-height:var(--hvis);aspect-ratio:3/2;object-fit:contain;background:#f3f1ea;display:block;transition:transform .4s,box-shadow .4s}
 .r-oeuvres button:hover img{transform:translateY(-3px);box-shadow:0 10px 30px -10px var(--accent)}
 .r-oeuvres span{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:16px;margin-top:6px}
 .r-section{margin:26px 0 8px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-clair);padding-left:20px;position:relative}
@@ -127,12 +127,12 @@ body.profond .voile{background:radial-gradient(68% 92% at 76% 52%,rgba(20,19,15,
 .r-h{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:23px;line-height:1.15;margin:18px 0 8px}
 .r-p{font-size:14.5px;line-height:1.7;margin:0 0 10px;color:var(--papier)}
 .r-p+.r-p{margin-top:-2px}
-.r-img{display:block;width:100%;max-width:620px;height:auto;margin:14px auto 6px;cursor:zoom-in;box-shadow:0 0 0 1px rgba(236,233,224,.14),0 24px 50px -24px rgba(0,0,0,.9);transition:transform .4s,box-shadow .4s,max-width .6s cubic-bezier(.4,0,.2,1);background:#f3f1ea}
+.r-img{display:block;width:auto;max-width:min(100%,620px);max-height:var(--hvis);height:auto;margin:14px auto 6px;cursor:zoom-in;box-shadow:0 0 0 1px rgba(236,233,224,.14),0 24px 50px -24px rgba(0,0,0,.9);transition:transform .4s,box-shadow .4s,max-width .6s cubic-bezier(.4,0,.2,1);background:#f3f1ea}
 .r-img:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(232,131,108,.5),0 0 40px -8px var(--accent)}
-.r-diapo .r-img{max-width:none}
+.r-diapo .r-img{max-width:100%;max-height:calc(var(--hvis) - 40px)}
 .r-leg{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:16px;color:var(--gris);margin:0 0 14px}
 .r-diapo{position:relative;margin:14px 0 6px}
-.r-diapo .r-img{margin:0}
+.r-diapo .r-img{margin:0 auto}
 .r-diapo nav{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gris)}
 .r-diapo button{all:unset;cursor:pointer;font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--papier);padding:0 8px}
 .r-diapo button:hover{color:var(--accent-clair)}
@@ -168,7 +168,7 @@ body.profond .voile{background:radial-gradient(68% 92% at 76% 52%,rgba(20,19,15,
   .e-chapitre .ariane h2{display:none}
   .ariane{top:96px}.ariane p{font-size:15px}
   .voile{background:linear-gradient(to bottom,rgba(20,19,15,0) 34%,rgba(20,19,15,.94) 44%)}
-  .recit{left:12px;right:12px;width:auto;top:41vh;bottom:58px;padding-left:24px}
+  .recit{--hvis:calc(59vh - 58px - 100px);left:12px;right:12px;width:auto;top:41vh;bottom:58px;padding-left:24px}
   .r-nav{left:16px;right:16px;width:auto;bottom:14px;padding-left:0}
   .r-oeuvres{grid-template-columns:1fr}.r-stats b{font-size:32px}
 }
