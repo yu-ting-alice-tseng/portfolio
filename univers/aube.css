@@ -14,7 +14,7 @@ canvas{width:100%;height:100%}
 header{position:fixed;z-index:5;inset:0 0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 40px;transition:color .8s;pointer-events:none}header>*{pointer-events:auto}
 header button,header nav a{min-height:44px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:400;white-space:nowrap}#retour{justify-self:start;transition:opacity .5s}#retour.non{opacity:0;visibility:hidden}
 #nom{font-size:25px;font-weight:400;letter-spacing:.01em}header nav{display:flex;gap:30px;justify-content:flex-end}
-header::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fond);opacity:0;transition:opacity .4s}.lu header::before{opacity:1}
+header::before{content:"";position:absolute;inset:0 0 -14px;z-index:-1;background:linear-gradient(var(--fond) 55%,transparent);opacity:0;transition:opacity .4s}.lu header::before{opacity:1}
 header nav button,header nav a,.lien{background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 1px no-repeat;transition:background-size .45s var(--doux)}header nav button:hover,header nav a:hover{background-size:100% 1px}
 .lien{display:inline-flex;min-height:44px;align-items:center;background-size:100% 1px;text-decoration:none;font-size:19px;font-weight:400}.lien:hover{background-size:0 1px}
 
@@ -40,13 +40,25 @@ main h1{font:300 clamp(52px,5.5vw,92px)/1 Cormorant,"Cormorant Garamond",Garamon
 .gal:hover b,.gal:focus-visible b{background-size:100% 1px}
 
 /* chapitre */
-.chapitre{min-height:0;padding-bottom:17vh}.chapitre+.corps{padding-top:clamp(48px,7.5vh,84px)}.const{position:relative;margin:5.5vh auto 0;height:17vh;min-height:140px;max-width:1500px}
-.const svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.const path{fill:none;stroke:var(--accent);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;animation:trace 1.5s .9s var(--c) forwards}@keyframes trace{to{stroke-dashoffset:0}}
-.et{position:absolute;transform:translateX(-50%);text-align:center;padding:30px 4px 6px;line-height:1.25}
-.et::before,.pt{content:"";position:absolute;left:50%;top:0;width:11px;height:11px;margin:-5.5px;border-radius:50%;background:var(--accent);transition:transform .45s var(--doux),box-shadow .45s}
-.et.haut{transform:translate(-50%,-100%);padding:0 4px 26px}.et.haut::before{top:100%}
-.et:hover::before,.et:focus-visible::before{transform:scale(1.7);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 22%,transparent)}
-.et b{display:block;font-weight:400;font-size:18px;text-wrap:balance}
+.palier{position:relative;--accent:var(--accent-jour)}.palier.clair,.palier.ciel{--encre:#f4f1ea;--accent:#e8c27a;color:var(--encre)}.palier{color:#1f1d1a}
+.ciel{min-height:100vh;padding:14vh 0 12vh}.ciel .titre{display:block}.ciel .titre .sous{text-align:left;margin-top:22px}
+.echelle{display:grid;justify-items:start;margin-top:8vh;padding-inline:var(--bord)}.echelle button{display:grid;grid-template-columns:5.6em auto;align-items:baseline;min-height:46px;padding:7px 0;font-size:19px}
+.echelle span{opacity:.72;font-size:17px;font-variant-numeric:tabular-nums lining-nums}.echelle b{font-weight:400;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:2px;transition:background-size .5s var(--doux)}.echelle button:hover b,.echelle button:focus-visible b{background-size:100% 1px}
+/* paysage : reste à l'écran pendant que le texte du palier passe devant, puis se fond dans le suivant */
+.palier:not(.ciel){min-height:132vh;view-timeline:--p block}
+.paysage{position:sticky;top:0;height:100vh;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 24%,#000 74%,transparent);mask:linear-gradient(transparent,#000 24%,#000 74%,transparent)}
+.paysage img{display:block;width:100%;height:112%;object-fit:cover}
+@supports(animation-timeline:--p){.paysage img{animation:derive linear both;animation-timeline:--p}}@keyframes derive{from{transform:translateY(0)}to{transform:translateY(-10.5%)}}
+.texte{position:relative;margin-top:-84vh;padding:0 var(--bord) 46vh}.alt{font-size:17px;margin-bottom:26px}.alt b{font-weight:400;margin-right:.6em}
+.texte .puces li,.texte .chiffres dt,.texte .groupes dd,.texte header p,.ciel .sous{font-weight:400}.texte .entree .quand{opacity:.9}
+.texte .entree>div{position:relative}.texte .entree>div::before{content:"";position:absolute;z-index:-1;inset:-20px -50px;background:var(--voile,var(--haut));opacity:.55;filter:blur(38px);border-radius:60px}.palier:not(.clair) .texte .entree>div::before{opacity:.7}.texte .entree .puces{max-width:38em}.texte .entree{isolation:isolate}
+.texte .oe{background:var(--haut)}.texte .oe b{margin-left:14px;margin-right:12px}.texte .oe small{margin:0 12px 0 14px}.texte .oe small:last-child{margin-bottom:14px}
+.entree header::before{content:none}.palier{overflow-x:clip}
+.ciel::after{content:"";position:absolute;inset:auto 0 0;height:26vh;background:linear-gradient(transparent,#0b0e16);pointer-events:none;z-index:-1}.ciel{isolation:isolate}
+.texte .comp .groupes:not(:has(>:nth-child(5))) dd{font-size:clamp(20px,1.5vw,28px);line-height:1.45}
+.p-nuages{--voile:#e6dcd8}
+.altimetre{position:fixed;z-index:4;right:var(--bord);bottom:26px;color:#f4f1ea;font:300 clamp(34px,3.2vw,54px)/1 Cormorant,Garamond,serif;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em;transition:color .5s;pointer-events:none}.altimetre.jour{color:#1f1d1a}.altimetre b{font-weight:300}
+.sol{position:relative;padding:0 var(--bord) 110px}.sol .voisins.ch{grid-template-columns:1fr auto 1fr;padding:0}
 .oeuvres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:26px;margin:6vh 0 0;padding:0 var(--bord) 30px}
 .oe{display:block}.oe span{display:block;aspect-ratio:3/2;overflow:hidden;background:#1b1b1c;transition:transform .7s var(--doux),box-shadow .7s;box-shadow:0 1px 2px rgba(40,34,24,.16)}.oe.clair span{background:#f3f1ea}.oe img{display:block;width:100%;height:100%;object-fit:contain}
 .oe:hover span,.oe:focus-visible span{transform:translateY(-6px);box-shadow:0 22px 34px -18px rgba(40,34,24,.5)}
@@ -56,7 +68,7 @@ main h1{font:300 clamp(52px,5.5vw,92px)/1 Cormorant,"Cormorant Garamond",Garamon
 .entree{display:grid;grid-template-columns:4fr 8fr;gap:28px clamp(36px,6vw,96px);scroll-margin-top:96px}.entree header{all:unset;display:block}.entree h2,.bloc h2{font:300 clamp(32px,2.9vw,46px)/1.06 Cormorant,Garamond,serif;letter-spacing:-.015em;text-wrap:balance}.entree header p{margin-top:12px;font-size:18px;line-height:1.45}.entree .quand{font-size:16px;opacity:.78}
 .entree>div>*+*{margin-top:40px}.entree .chiffres{justify-content:flex-start;gap:28px clamp(32px,4.5vw,72px)}.entree .chiffres div{text-align:left}.entree .chiffres dd{font-size:clamp(46px,4.5vw,72px)}.entree .chiffres dt{font-size:16px}.entree .puces{grid-template-columns:1fr;gap:18px;max-width:43em}.entree .puces li{font-size:18px}.entree .liees{justify-content:flex-start}.entree .liees .oe{width:min(300px,100%)}
 .entree .groupes{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:30px 44px}.entree .groupes dt{font-size:16px;opacity:.78}.entree .groupes dd{margin-top:4px}
-.entree.comp .groupes{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:26px 36px}.entree.comp .groupes dd{font-size:17px;line-height:1.5}.corps>.entree.comp+.entree.comp{margin-top:clamp(44px,7vh,72px)}.voisins.ch{grid-template-columns:1fr 1fr}
+.entree.comp .groupes{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:26px 36px}.entree.comp .groupes dd{font-size:17px;line-height:1.5}.corps>.entree.comp+.entree.comp{margin-top:clamp(44px,7vh,72px)}
 
 /* projet du portfolio */
 .tete{padding-block:17vh 21vh;position:relative}
@@ -82,12 +94,12 @@ main h1{font:300 clamp(52px,5.5vw,92px)/1 Cormorant,"Cormorant Garamond",Garamon
  header{padding:8px 18px;grid-template-columns:1fr auto 1fr}#nom{font-size:20px;justify-self:center}header nav{gap:16px}header button,header nav a{font-size:15px}#ou{display:none}#retour{min-width:44px;font-size:22px}header nav .lg{display:none}
  .ecran{padding:12.5vh 0 30px}main h1{font-size:clamp(40px,11.4vw,64px)}.titre{display:block}.titre .sous{text-align:left;margin-top:14px;max-width:none}
  .epars,.range{font-size:clamp(28px,8.5vw,52px)}.epars .m0{left:7%;top:16%}.epars .m1{left:44%;top:27%}.epars .m2{left:14%;top:44%}.epars .m3{left:42%;top:57%}.range{display:grid;grid-template-columns:auto auto;gap:2px 0;line-height:1.1}.range .m1,.range .m3{justify-self:end}
- .chapitre{padding-bottom:17vh}.const{height:104px;min-height:0;margin-top:22px}.et,.et.haut{width:44px!important;height:44px;padding:0;transform:translate(-50%,-50%)}.et::before,.et.haut::before{top:50%}.et b{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0}
- .entree{grid-template-columns:1fr}.entree .groupes{gap:20px}.tete{padding-block:13vh 18vh}.voisins.ch{grid-template-columns:1fr 1fr}
+ .ciel .titre{padding-inline:var(--bord)}.echelle{margin-top:5vh}.texte .entree>div::before{inset:-10px -30px;filter:blur(22px);opacity:.62}.palier:not(.clair) .texte .entree>div::before{opacity:.86}.palier:not(.clair) .texte{padding-bottom:52vh}.altimetre{bottom:14px;font-size:30px;transition:opacity .5s}.altimetre.bas{opacity:0}.sol .voisins.ch{grid-template-columns:1fr 1fr}.sol .voisins.ch button:nth-child(2){grid-column:1/-1;grid-row:1;justify-self:center;text-align:center}
+ .entree{grid-template-columns:1fr}.entree .groupes{gap:20px}.tete{padding-block:13vh 18vh}
  .oeuvres{grid-template-columns:1fr 1fr;gap:24px 14px;padding:0 20px 20px;margin-top:28px}.fam{margin:0 22px 0 0}.entree .chiffres{gap:22px}.entree .chiffres dd{font-size:37px}.joindre{grid-template-columns:1fr}.joindre .moi{grid-row:1;width:112px;height:140px;margin-bottom:22px}.oe b{font-size:16px;padding-left:15px}.oe small{padding-left:15px;font-size:14px}.oe b::before{width:7px;height:7px}
  .gal b{font-size:18px}.gal small{font-size:14px}
  .puces,.bloc{grid-template-columns:1fr}.puces{gap:24px}.puces li{font-size:18px}.chiffres{gap:30px 40px}
  .voisins{grid-template-columns:1fr 1fr}.voisins svg{grid-column:1/-1;grid-row:1;justify-self:center}.voisins>button{font-size:17px}
  .bande img{height:auto;width:86vw}.bande.une img{width:100%}.contact{flex-direction:column;gap:16px}.credit{position:static;margin-top:34px;text-align:center}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.const path{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
