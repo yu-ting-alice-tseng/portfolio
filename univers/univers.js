@@ -89,7 +89,7 @@ window.UNIVERS = {
       puces: ['Accompagnement de 3 étudiants en échange (France, États-Unis, Corée du Sud) dans leur vie quotidienne à Taïwan.'] }
     ] },
   { id: 'portfolio', nom: 'Portfolio', court: 'Portfolio',
-    desc: 'Deux familles, Analyse & Stratégie et Création & Activation : chaque constellation encadre une œuvre.',
+    desc: 'Deux familles, Analyse & Stratégie et Création & Activation.',
     items: [
     { id: 'p-dash', cat: 'Analyse & Stratégie', outils: ['Excel', 'Tests A/B', 'Suivi des KPI'], forme: 'oeuvre', ratio: 1.5, court: 'Engoo · Dashboard Rednote', chiffre: '+93,3 %', legende: 'vues sur 3 mois',
       titre: 'Engoo · Dashboard Rednote', sur: '01 · Dashboard · Social Analytics', image: 'assets/covers/engoo-dashboard.webp', lien: ['Voir le projet dans le portfolio', pf('#engoo-dashboard')] },
@@ -98,7 +98,7 @@ window.UNIVERS = {
     { id: 'p-yolo', cat: 'Création & Activation', outils: ['Canva', 'Adobe Illustrator', 'Direction Artistique'], forme: 'oeuvre', ratio: 1.5, court: 'AIESEC · Camp YOLO', chiffre: '+53,7 %', legende: 'objectif budgétaire dépassé',
       titre: 'AIESEC · Camp International YOLO', sur: '03 · Campagne · Direction Artistique · Design', image: 'assets/covers/aiesec-yolo.webp', lien: ['Voir le projet dans le portfolio', pf('#aiesec-yolo')] },
     { id: 'p-sora', cat: 'Analyse & Stratégie', outils: ['Étude de Marché', 'Benchmarking', 'Stratégie de Prix'], forme: 'sora', court: 'Sora · Étude de Marché', chiffre: '3 250 €', legende: "bénéfice net, 5 camps d'été",
-      titre: 'Sora Education · Étude de Marché', sur: '04 · Entrepreneuriat · Benchmarking · Prix', lien: ['Voir le projet dans le portfolio', pf('#sora-education')] },
+      titre: 'Sora Education · Étude de Marché', sur: '04 · Entrepreneuriat · Benchmarking · Prix', image: 'assets/covers/sora-education.webp', lien: ['Voir le projet dans le portfolio', pf('#sora-education')] },
     { id: 'p-guzheng', cat: 'Création & Activation', outils: ['Facebook', 'Community Management', 'Design Visuel'], forme: 'oeuvre', ratio: 1.5, court: 'Club de Guzheng · Facebook', chiffre: '100 %', legende: 'places pourvues à chaque recrutement',
       titre: 'Club de Guzheng · Page Facebook', sur: '05 · Community Management · Design', image: 'assets/covers/guzheng-facebook.webp', lien: ['Voir le projet dans le portfolio', pf('#guzheng-facebook')] },
     { id: 'p-sephora', cat: 'Analyse & Stratégie', outils: ['Power BI', 'DAX', 'Python'], forme: 'sephora', court: 'Sephora · Intelligence Produit', chiffre: '8 494', legende: 'produits analysés',

@@ -13,204 +13,34 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <title>Yu-Ting Tseng · Marketing</title>
 <meta name="description" content="Portfolio Marketing de Yu-Ting Tseng – social media, content, performance et créativité.">
-<meta name="theme-color" content="#14130f">
+<meta name="theme-color" content="#0b0e16">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-:root{--nuit:#14130f;--carte:#1d1b16;--papier:#ece9e0;--gris:#a8a294;--filet:#3a372f;--accent:#cb5842;--accent-clair:#e8836c}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden}
-body{background:radial-gradient(140% 100% at 50% -10%,#0c0b09 0%,#12110d 45%,var(--nuit) 70%,#1b1813 100%) fixed var(--nuit);color:var(--papier);font-family:Outfit,system-ui,sans-serif;font-weight:300}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-#scene{position:fixed;inset:0;transform-origin:50% 50%;will-change:transform,opacity}
-.tete{position:fixed;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px clamp(16px,4vw,48px);z-index:12;font-size:12px;letter-spacing:.18em;text-transform:uppercase;pointer-events:none}
-.tete>*{pointer-events:auto}
-.tete b{font-weight:500}
-.tete nav{display:flex;gap:6px}
-.btn{font:inherit;text-decoration:none;letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:var(--papier);background:rgba(20,19,15,.6);border:1px solid var(--filet);padding:8px 12px;cursor:pointer;border-radius:2px;white-space:nowrap}
-.btn:hover,.btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent-clair)}
-.btn:focus-visible{outline:1px solid var(--accent-clair);outline-offset:2px}
-.titre{position:fixed;left:clamp(16px,4vw,48px);top:clamp(64px,11vh,110px);z-index:2;pointer-events:none;max-width:min(640px,92vw);transition:opacity .7s}
-.titre h1{margin:0;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(30px,4.2vw,58px);line-height:1.04;position:relative}
-.titre h1 em{display:block;padding-left:1.4em;color:#e8836c;font-weight:400}
-.titre h1 span{display:block;transition:opacity 1.2s,filter 1.2s}
-.titre h1 .ordre{position:absolute;top:0;left:0;right:0}
-.e-chaos .titre .ordre,.e-univers .titre .chaos{opacity:0;filter:blur(6px)}
-.e-galaxie .titre,.e-chapitre .titre{opacity:0}
-.appel{position:fixed;left:50%;bottom:clamp(18px,5vh,48px);transform:translateX(-50%);z-index:3;text-align:center;transition:opacity .6s}
-.appel button{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--papier);background:none;border:none;border-bottom:1px solid var(--accent);padding:4px 2px;cursor:pointer}
-.appel button:hover{color:var(--accent-clair)}
-.appel p{margin:8px 0 0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
-body:not(.e-chaos) .appel{opacity:0;pointer-events:none}
-.ariane{position:fixed;left:clamp(16px,4vw,48px);top:clamp(70px,10vh,96px);z-index:7;max-width:min(720px,92vw);opacity:0;transform:translateY(8px);transition:opacity .7s,transform .7s;pointer-events:none}
-.e-galaxie .ariane,.e-chapitre .ariane{opacity:1;transform:none}
-.e-galaxie .ariane button,.e-chapitre .ariane button{pointer-events:auto}
-html.defile .e-galaxie::before{content:"";position:fixed;inset:0 0 auto 0;height:calc(clamp(70px,10vh,96px) + 46px);z-index:6;pointer-events:none;background:linear-gradient(#11100c 72%,rgba(17,16,12,0))}
-.ariane button{all:unset;cursor:pointer;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gris)}
-.ariane button:hover,.ariane button:focus-visible{color:var(--accent-clair)}
-.ariane h2{margin:8px 0 6px;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(28px,3.4vw,46px);line-height:1.05;transition:font-size .6s}
-.ariane p{margin:0;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--gris)}
-.e-chapitre .ariane p{display:none}.e-chapitre .ariane h2{font-size:clamp(20px,1.9vw,26px);color:var(--gris)}
-.etq{position:fixed;z-index:2;pointer-events:none;transform:translate(-50%,0);text-align:center;background:none;border:0;padding:0;margin:0;color:var(--papier);font:inherit;transition:opacity .5s,transform .4s;opacity:0;animation:parait .7s .25s forwards}
-.etq b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:23px;line-height:1.08;transition:color .3s}
-.etq:focus-visible{outline:1px solid var(--accent-clair);outline-offset:8px}
-.etq.gal b{font-size:25px}
-.etq.cote{transform:translate(0,-50%);text-align:left}
-.etq.cote em,.etq.cote small{margin-left:0}
-.etq.cote i{font-size:30px;margin:7px 0 2px}
-.etq.cote.vive{transform:translate(4px,-50%)}
-.etq i{display:block;font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--accent-clair);line-height:1;min-height:.2em}
-.etq em{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;line-height:1.15;color:var(--papier);opacity:.85;max-width:240px;margin:2px auto 3px}
-.etq small{display:block;font-size:10.5px;letter-spacing:.13em;line-height:1.45;text-transform:uppercase;color:#b9b3a5;max-width:230px;margin:4px auto 0}
-.etq.soleil b{font-size:27px}.etq.gal,.etq.soleil{width:220px}
-.etq.vive{transform:translate(-50%,-4px)}.etq.vive b{color:var(--accent-clair)}
-.etq.terne{opacity:.35!important}
-.etq-cat{display:inline-flex;align-items:center;gap:6px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-clair);margin-bottom:5px}
-.etq-cat::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent-clair)}
-.etq-cat.cr::before{background:transparent;border:1px solid var(--accent-clair)}
-.etq-outils{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:7px -8px 0}
-.etq.pf i,.etq.pf small{display:inline}.etq.pf small{margin-left:5px}
-.etq-outils span{font-size:10.5px;line-height:1;padding:4px 8px;border:1px solid rgba(236,233,224,.22);border-radius:999px;color:var(--papier);opacity:.85;white-space:nowrap}
-#etiquettes{transition:opacity .35s,visibility .35s}
-.e-chapitre #etiquettes{opacity:0;visibility:hidden}
-#legendes{transition:opacity .6s}
-body.profond #legendes{opacity:0}
-.leg{position:fixed;z-index:4;pointer-events:none;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);white-space:nowrap;transform:translate(-50%,-50%);opacity:0;animation:parait 1s 1.1s forwards;text-shadow:0 0 8px var(--nuit),0 0 3px var(--nuit)}
-.leg.g{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;letter-spacing:0;text-transform:none;color:var(--papier)}
-.leg.v{color:var(--accent-clair)}
-.leg.clair{color:#fffdf6;font-size:11px;font-weight:400}
-.leg.w{white-space:normal;width:120px;text-align:center;line-height:1.35;font-size:10px;letter-spacing:.1em}
-@keyframes parait{to{opacity:1}}
-#voute{z-index:0}
-
-/* Le récit : le texte s'écrit dans le ciel, sans cadre */
-:root{--rw:min(500px,40vw)}
-body.profond{--rw:min(880px,78vw)}
-.voile{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity 1.2s,background .6s;background:radial-gradient(55% 85% at 82% 52%,rgba(20,19,15,.92),rgba(20,19,15,.55) 55%,rgba(20,19,15,0) 80%)}
-.e-chapitre .voile{opacity:1}
-body.profond .voile{background:radial-gradient(68% 92% at 76% 52%,rgba(20,19,15,.94),rgba(20,19,15,.68) 55%,rgba(20,19,15,0) 85%)}
-.recit{--hvis:calc(100vh - clamp(96px,13vh,128px) - 78px - 110px);position:fixed;right:clamp(20px,4vw,64px);top:clamp(96px,13vh,128px);bottom:78px;width:var(--rw);z-index:6;overflow:auto;scrollbar-width:none;padding:14px 8px 48px 30px;outline:none;overscroll-behavior:contain;opacity:0;pointer-events:none;transition:opacity .5s,width .6s cubic-bezier(.4,0,.2,1);
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 56px),transparent)}
-.recit.fin{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18px);mask-image:linear-gradient(to bottom,transparent 0,#000 18px)}
-#r-detail{height:0;margin:0;padding:0}
-.recit::-webkit-scrollbar{display:none}
-.recit.ouvert{opacity:1;pointer-events:auto}
-.r-bloc{opacity:0;transform:translateY(12px);animation:eclot .7s var(--d) cubic-bezier(.2,.7,.2,1) forwards}
-@keyframes eclot{to{opacity:1;transform:none}}
-.r-sur{margin:0 0 10px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gris)}
-.r-titre{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(28px,2.6vw,38px);line-height:1.08;margin:0 0 10px}
-.r-titre .mot{display:inline-block;white-space:nowrap}
-.r-titre .l{opacity:0;animation:allume 1.4s calc(var(--i) * 9ms + 80ms) forwards}
-@keyframes allume{0%{opacity:0;color:var(--accent-clair);text-shadow:0 0 16px var(--accent)}35%{opacity:1;color:var(--accent-clair);text-shadow:0 0 10px var(--accent)}100%{opacity:1;color:var(--papier);text-shadow:none}}
-.r-org{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;margin:0 0 22px;color:var(--gris)}
-.r-texte{font-size:15px;line-height:1.7;margin:0 0 22px}
-.r-stats{display:flex;flex-wrap:wrap;gap:12px 30px;margin:0 0 24px}
-.r-stats b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:40px;color:var(--accent-clair);line-height:1;font-variant-numeric:tabular-nums}
-.r-stats span{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
-.r-puces{padding:0;margin:0 0 22px;list-style:none}
-.r-puces li{position:relative;padding-left:22px;margin:0 0 12px;line-height:1.65;font-size:15px;cursor:default;transition:color .3s}
-.r-etoile{position:absolute;left:0;top:.62em;width:7px;height:7px;transform:rotate(45deg);background:var(--papier);box-shadow:0 0 8px rgba(236,233,224,.6);transition:background .3s,box-shadow .3s}
-[data-a]:hover .r-etoile,[data-a]:hover>.r-etoile{background:var(--accent-clair);box-shadow:0 0 12px var(--accent)}
-.r-puces li:hover{color:#fff}
-.r-groupes{display:grid;grid-template-columns:minmax(0,max-content) 1fr;gap:12px 18px;margin:0 0 22px}
-.r-groupes dt{position:relative;padding-left:20px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-clair);padding-top:3px;max-width:170px}
-.r-groupes dt .r-etoile{top:.7em}
-.r-groupes dd{margin:0;line-height:1.55;font-size:15px}
-.r-groupes a{color:var(--papier);text-decoration-color:var(--accent);text-underline-offset:3px}
-.r-voir{font-family:"Cormorant Garamond",serif;font-size:20px;margin:6px 0 0}
-.r-voir button{all:unset;cursor:pointer;font:inherit;color:var(--papier);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
-.r-voir button:hover{color:var(--accent-clair)}
-.r-photo{width:92px;height:116px;object-fit:cover;display:block;margin:0 0 18px;border-radius:46px 46px 4px 4px;box-shadow:0 0 0 1px var(--filet),0 0 40px -6px var(--accent)}
-.r-oeuvres{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 18px}
-.r-oeuvres button{all:unset;display:block;width:100%;color:inherit;cursor:pointer}
-.r-oeuvres img{width:100%;max-height:var(--hvis);aspect-ratio:3/2;object-fit:contain;background:#f3f1ea;display:block;transition:transform .4s,box-shadow .4s}
-.r-oeuvres button:hover img{transform:translateY(-3px);box-shadow:0 10px 30px -10px var(--accent)}
-.r-oeuvres span{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:16px;margin-top:6px}
-.r-section{margin:26px 0 8px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-clair);padding-left:20px;position:relative}
-.r-section .r-etoile{top:.55em}
-.r-h{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:23px;line-height:1.15;margin:18px 0 8px}
-.r-p{font-size:14.5px;line-height:1.7;margin:0 0 10px;color:var(--papier)}
-.r-p+.r-p{margin-top:-2px}
-.r-img{display:block;width:auto;max-width:min(100%,620px);max-height:var(--hvis);height:auto;margin:14px auto 6px;cursor:zoom-in;box-shadow:0 0 0 1px rgba(236,233,224,.14),0 24px 50px -24px rgba(0,0,0,.9);transition:transform .4s,box-shadow .4s,max-width .6s cubic-bezier(.4,0,.2,1);background:#f3f1ea}
-.r-img:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(232,131,108,.5),0 0 40px -8px var(--accent)}
-.r-diapo .r-img{max-width:100%;max-height:calc(var(--hvis) - 40px)}
-.r-leg{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:16px;color:var(--gris);margin:0 0 14px}
-.r-diapo{position:relative;margin:14px 0 6px}
-.r-diapo .r-img{margin:0 auto}
-.r-diapo nav{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gris)}
-.r-diapo button{all:unset;cursor:pointer;font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--papier);padding:0 8px}
-.r-diapo button:hover{color:var(--accent-clair)}
-.r-tags{display:flex;flex-wrap:wrap;gap:6px 10px;margin:0 0 18px}
-.r-tags span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);border:1px solid var(--filet);padding:3px 8px;border-radius:2px}
-.r-source{font-size:12px;color:var(--gris);line-height:1.5;margin:0 0 16px}
-.lb{position:fixed;inset:0;z-index:30;background:rgba(20,19,15,.96);display:none;align-items:center;justify-content:center;cursor:zoom-out}
-.lb.ouvert{display:flex}
-.lb img{max-width:92vw;max-height:88vh;box-shadow:0 0 0 1px rgba(236,233,224,.2),0 40px 90px -30px #000;animation:parait .4s forwards}
-.lb span{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;color:var(--gris)}
-.r-nav{position:fixed;right:clamp(20px,4vw,64px);bottom:22px;width:var(--rw);z-index:7;display:flex;justify-content:space-between;align-items:baseline;gap:12px;opacity:0;pointer-events:none;transition:opacity .6s .6s,width .6s cubic-bezier(.4,0,.2,1);padding-left:30px}
-.r-nav.ouvert{opacity:1;pointer-events:auto}
-.r-nav button{all:unset;cursor:pointer;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--gris);max-width:44%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.r-nav button:hover,.r-nav button:focus-visible{color:var(--accent-clair)}
-.r-nav [hidden]{visibility:hidden;display:block}
-
-.sommaire{position:fixed;inset:0;background:rgba(20,19,15,.96);z-index:11;display:none;overflow:auto;padding:90px clamp(16px,6vw,80px) 40px}
-.sommaire.ouvert{display:block}
-.sommaire section{max-width:760px;margin:0 auto 26px}
-.sommaire h3{margin:0;border-bottom:1px solid var(--filet)}
-.sommaire h3 button{all:unset;cursor:pointer;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-clair);padding:8px 0;display:block}
-.sommaire ol{list-style:none;margin:0;padding:0}
-.sommaire li button{all:unset;cursor:pointer;display:flex;gap:18px;align-items:baseline;width:100%;padding:9px 0;font-family:"Cormorant Garamond",serif;font-size:21px;border-bottom:1px solid rgba(58,55,47,.5)}
-.sommaire li button:hover,.sommaire li button:focus-visible{color:var(--accent-clair)}
-.sommaire li button i{color:var(--accent-clair);margin-left:auto;font-size:18px;white-space:nowrap}
-@media (max-width:700px){
-  .titre{top:92px}.titre h1 em{padding-left:.6em}
-  .leg.w{display:none}.etq.pf small{display:none}.etq.gal,.etq.soleil{width:150px}
-  .leg.g{font-size:15px}.leg{font-size:9px;letter-spacing:.08em}.leg.w{width:84px;font-size:8px}
-  .tete{flex-wrap:wrap}
-  .etq b,.etq.gal b{font-size:17px}.etq.soleil b{font-size:20px}.etq i{font-size:18px}.etq em{font-size:13.5px;max-width:none}.etq small{font-size:9px;letter-spacing:.1em}
-  .e-galaxie .etq small{display:none}
-  .etq:not(.gal):not(.soleil) b{font-size:16px;line-height:1}
-  .etq-cat{font-size:8px;letter-spacing:.08em;margin-bottom:2px;white-space:nowrap;gap:4px}.etq-cat::before{width:4px;height:4px}.etq-outils{display:none}
-  .e-chapitre .ariane h2{display:none}
-  html.defile .e-galaxie::before{height:142px}
-  .ariane{top:96px}.ariane p{font-size:15px}
-  .voile{background:linear-gradient(to bottom,rgba(20,19,15,0) 34%,rgba(20,19,15,.94) 44%)}
-  .recit{--hvis:calc(59vh - 58px - 100px);left:12px;right:12px;width:auto;top:41vh;bottom:58px;padding-left:24px}
-  .r-nav{left:16px;right:16px;width:auto;bottom:14px;padding-left:0}
-  .r-oeuvres{grid-template-columns:1fr}.r-stats b{font-size:32px}
-}
-@media (prefers-reduced-motion:reduce){.r-bloc,.r-titre .l{animation:none;opacity:1;filter:none;transform:none}}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="univers/aube.css?v=20270101">
 </head>
-<body class="e-chaos">
+<body class="nuit">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K4HC6D6D" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<noscript><p style="position:fixed;inset:auto 0 40px 0;text-align:center;z-index:99;font-family:Georgia,serif"><a href="marketing-cv.html" style="color:#ece9e0">Cette page a besoin de JavaScript : voir la version classique →</a></p></noscript>
-<canvas id="voute" aria-hidden="true"></canvas>
-<div id="scene"><canvas id="ciel" aria-hidden="true"></canvas>
-<div id="etiquettes"></div><div id="legendes"></div></div>
-<header class="tete">
-  <span><b>Yu‑Ting Tseng</b> · Marketing 360</span>
-  <nav>
-    <button class="btn" id="voirListe">Sommaire</button>
-    <a class="btn" href="marketing-cv.html" title="Version classique de la page, en français et en anglais">Version classique · EN</a>
+<noscript><p style="position:fixed;inset:45% 20px auto;text-align:center;z-index:99;font-size:20px"><a href="marketing-cv.html">Cette page a besoin de JavaScript : voir la version classique →</a></p></noscript>
+<div id="scene" aria-hidden="true">
+  <div id="ciels"></div><div id="voie"></div><canvas id="etoiles"></canvas>
+  <div id="ville"><img class="vn" src="univers/ville-nuit.webp" alt=""><img class="vj" src="univers/ville-jour.webp" alt=""><i></i></div>
+</div>
+<header>
+  <button id="retour" type="button" class="non"><span aria-hidden="true">←</span> <span id="ou">Retour</span></button>
+  <button id="nom" type="button">Yu-Ting Tseng</button>
+  <nav aria-label="Navigation principale">
+    <button type="button" class="lg" data-va="portfolio">Portfolio</button>
+    <a class="lg" href="assets/cv/CV_Yu-Ting_Tseng_Marketing_FR.pdf" download title="Télécharger le CV (PDF)">CV (PDF)</a>
+    <button type="button" data-va="contact">Contact</button>
+    <a href="marketing-cv.html" title="Version classique de la page, en français et en anglais" aria-label="EN, version classique en français et en anglais">EN</a>
   </nav>
 </header>
-<div class="titre">
-  <h1><span class="chaos">Des milliers de données. <em>Aucun sens, pour l'instant.</em></span><span class="ordre">Je transforme les chiffres <em>en décisions de campagne.</em></span></h1>
-</div>
-<div class="ariane" id="ariane"><button id="retour">← Retour</button><h2 id="aNom"></h2><p id="aDesc"></p></div>
-<div class="appel"><button id="ordonner">Mettre de l'ordre</button><p>ou faites défiler</p></div>
-<div class="voile"></div>
-<article class="recit" id="recit" aria-live="polite" tabindex="-1"></article>
-<nav class="r-nav" id="rNav"><button id="prec"></button><button id="suiv"></button></nav>
-<div class="sommaire" id="sommaire"></div>
-<div class="lb" id="lb"><img alt=""><span></span></div>
-
-<script src="univers/univers.js?v=20261120"></script>
-<script src="univers/expos.js?v=20261116"></script>
-<script src="univers/voute.js?v=20270101"></script>
-<script src="univers/figures.js?v=20270101"></script>
-<script src="univers/ciel.js?v=20270101"></script>
+<main id="vue"></main>
+<div id="loupe" hidden role="dialog" aria-modal="true" aria-label="Image agrandie"><button type="button">Fermer</button><img alt=""></div>
+<script src="univers/univers.js?v=20270101"></script>
+<script src="univers/expos.js?v=20270101"></script>
+<script src="univers/aube.js?v=20270101"></script>
 </body>
 </html>

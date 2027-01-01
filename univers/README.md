@@ -3,10 +3,16 @@
 En ligne depuis le 16/11/2026 : `marketing.html` (structure et styles). L'ancienne page est `marketing-cv.html`.
 
 - `univers.js` : contenu des galaxies, repris de `marketing.html` (français)
-- `ciel.js` : moteur (états, mises en page, rendu, gestes, adresses, récit dans le ciel)
-- `figures.js` : dessin des constellations de verre, des étoiles et des galaxies, couleurs par galaxie
+- `aube.js` : moteur (ciel en désordre, galaxies, chapitres, fiches, adresses)
+- `aube.css` : styles de la page
 - `expos.js` : contenu des projets, extrait de `portfolio-marketing.html` par script
-- `voute.js` : voûte du planétarium (étoiles fixes, Voie lactée, grille céleste, étoiles filantes) dessinée sous le ciel interactif
+- `ville-nuit.webp`, `ville-jour.webp` : la même vue de Paris, ciel détouré (photo de Boris Dzhingarov, CC BY 2.0, retouchée, crédit sur la page Contact)
+- `voie.webp` : Voie lactée
+- `portrait.webp` : photo de profil sur fond gris chaud, pour la page Contact
+
+Après chaque modification d'un de ces fichiers, changer la date `?v=` dans `marketing.html`.
+
+La version de 01/2027 (constellations de verre) est dans `archive/marketing-verre-2027-01/`.
 
 La version de 11/2026 (constellations en fils) est dans `archive/marketing-univers-2026-11/`.
 
