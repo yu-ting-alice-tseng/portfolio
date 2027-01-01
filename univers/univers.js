@@ -5,10 +5,10 @@ const pf = h => 'portfolio-marketing.html' + h;
 
 window.UNIVERS = {
   soleil: {
-    id: 'contact', forme: 'contact', court: 'Yu‑Ting Tseng', chiffre: '01/2027', legende: 'disponible, stage de césure de 6 mois',
+    id: 'contact', forme: 'contact', court: 'Yu‑Ting Tseng', chiffre: '09/2027', legende: 'disponible, alternance',
     titre: 'Entrons en Contact', sur: 'Marketing 360 · Paris, France', photo: 'assets/profile.webp',
     texte: "Étudiante en Master en Gestion (Programme Grande École) à emlyon, je relie l'analyse et la création : je lis les données d'audience pour orienter les contenus, je conçois des visuels et des campagnes adaptés à chaque canal et je mesure chaque action pour l'ajuster.",
-    contact: [['Basée à', 'Paris, France'], ['Disponible à partir de', '01/2027 (stage de césure de 6 mois)'],
+    contact: [['Basée à', 'Paris, France'], ['Disponible à partir de', '09/2027 (alternance)'],
       ['Email', 'yuting.alice.tseng@gmail.com', 'mailto:yuting.alice.tseng@gmail.com'],
       ['LinkedIn', 'yu-ting-tseng-emlyon', 'https://www.linkedin.com/in/yu-ting-tseng-emlyon'],
       ['CV', 'Télécharger le CV (PDF)', 'assets/cv/CV_Yu-Ting_Tseng_Marketing_FR.pdf']]
@@ -17,8 +17,8 @@ window.UNIVERS = {
   { id: 'experiences', nom: 'Expériences Professionnelles', court: 'Expériences',
     desc: 'Social media, performance marketing, création de contenu et engagement communautaire.',
     items: [
-    { id: 'leboncoin', apercu: "Traffic Manager / AdOps", forme: 'leboncoin', court: 'leboncoin', chiffre: '20+', legende: 'campagnes display simultanées',
-      titre: 'Traffic Manager / AdOps', org: 'leboncoin, Adevinta · Régie publicitaire', dates: '07/2026 – 01/2027', lieu: 'Paris · France',
+    { id: 'leboncoin', apercu: "Traffic Manager", forme: 'leboncoin', court: 'leboncoin', chiffre: '20+', legende: 'campagnes display simultanées',
+      titre: 'Traffic Manager', org: 'leboncoin, Adevinta · Régie publicitaire', dates: '07/2026 – 01/2027', lieu: 'Paris · France',
       puces: ["Mise en ligne de plus de 20 campagnes display multiformats dans les outils d'ad serving.",
         'Optimisation de la diffusion de plus de 20 campagnes simultanées pour atteindre et dépasser les objectifs contractuels.',
         "Élaboration des rapports de diffusion dès le lancement et rédaction de bilans détaillés intégrant l'analyse des KPI.",
