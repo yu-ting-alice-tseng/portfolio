@@ -1,10 +1,14 @@
 # Page marketing « Univers »
 
-En ligne depuis le 16/11/2026 : `marketing.html` (moteur, formes des constellations, récit dans le ciel). L'ancienne page est `marketing-cv.html`.
+En ligne depuis le 16/11/2026 : `marketing.html` (structure et styles). L'ancienne page est `marketing-cv.html`.
 
 - `univers.js` : contenu des galaxies, repris de `marketing.html` (français)
+- `ciel.js` : moteur (états, mises en page, rendu, gestes, adresses, récit dans le ciel)
+- `figures.js` : dessin des constellations de verre, des étoiles et des galaxies, couleurs par galaxie
 - `expos.js` : contenu des projets, extrait de `portfolio-marketing.html` par script
 - `voute.js` : voûte du planétarium (étoiles fixes, Voie lactée, grille céleste, étoiles filantes) dessinée sous le ciel interactif
+
+La version de 11/2026 (constellations en fils) est dans `archive/marketing-univers-2026-11/`.
 
 ## Retrouver la version d'origine de marketing.html
 

@@ -14,7 +14,7 @@ const t0 = performance.now();
 function rnd(s) { return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
 
 function preparer() {
-  const dpr = Math.min(2, devicePixelRatio || 1);
+  const dpr = Math.min(1.5, devicePixelRatio || 1);
   W = innerWidth; H = innerHeight; mob = W < 700;
   cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
   pole = [W * .5, -H * .42];                    // pôle céleste au-dessus de l'écran : les étoiles décrivent de grands arcs
@@ -61,19 +61,25 @@ function faireVoie(L) {
 function etat() { const b = document.body; return b.classList.contains('e-chapitre') ? 'chapitre' : b.classList.contains('e-galaxie') ? 'galaxie' : b.classList.contains('e-univers') ? 'univers' : 'chaos'; }
 
 let lum = 0, grilleA = 0, voieA = .75, eclatA = 1;
+let trame = 0, avant = 0;
 function boucle(now) {
+  requestAnimationFrame(boucle);
+  // le ciel ne fait qu'un tour en 30 minutes : une trame sur trois suffit, sauf pendant une étoile filante ou l'ouverture
+  if (trame++ % 3 && !filantes.length && now - t0 > 3500) return;
+  const nb = Math.min(6, (now - avant) / 16.667); avant = now;
+  const k = a => 1 - Math.pow(1 - a, nb);
   const t = now - t0, e = etat(), rot = reduit ? 0 : t * OMEGA;
   // extinction des lumières de la salle à l'ouverture : le ciel apparaît en trois secondes
   const cible = e === 'chapitre' ? .55 : 1;
-  lum += ((reduit ? cible : Math.min(cible, t / 3000)) - lum) * .06;
-  grilleA += ((e === 'univers' ? 1 : e === 'galaxie' ? .55 : 0) - grilleA) * .04;
+  lum += ((reduit ? cible : Math.min(cible, t / 3000)) - lum) * k(.06);
+  grilleA += ((e === 'univers' ? 1 : e === 'galaxie' ? .55 : 0) - grilleA) * k(.04);
   // dans une galaxie ou une fiche, les grosses étoiles s'effacent pour laisser la vedette aux constellations
-  eclatA += ((e === 'galaxie' || e === 'chapitre' ? .12 : 1) - eclatA) * .04;
+  eclatA += ((e === 'galaxie' || e === 'chapitre' ? .12 : 1) - eclatA) * k(.04);
   g.clearRect(0, 0, W, H);
 
   // Voie lactée, qui tourne avec le ciel
   if (voie) {
-    voieA += ((e === 'chaos' || e === 'univers' ? .75 : .45) - voieA) * .04;
+    voieA += ((e === 'chaos' || e === 'univers' ? .75 : .45) - voieA) * k(.04);
     g.save(); g.globalAlpha = voieA * lum; g.translate(pole[0], pole[1]); g.rotate(rot);
     g.translate(0, H * .95); g.rotate(-.5); g.drawImage(voie, -voie.width / 2, -voie.height / 2); g.restore();
   }
@@ -115,14 +121,12 @@ function boucle(now) {
   }
   filantes = filantes.filter(f => f.vie < f.duree);
   for (const f of filantes) {
-    f.vie++; f.x += f.vx; f.y += f.vy;
-    const k = f.vie / f.duree, a = Math.sin(k * Math.PI) * .8 * lum, L = 14;
+    f.vie += nb; f.x += f.vx * nb; f.y += f.vy * nb;
+    const q = Math.min(1, f.vie / f.duree), a = Math.sin(q * Math.PI) * .8 * lum, L = 14;
     const gr = g.createLinearGradient(f.x, f.y, f.x - f.vx * L, f.y - f.vy * L);
     gr.addColorStop(0, `rgba(${PAPIER},${a})`); gr.addColorStop(1, `rgba(${PAPIER},0)`);
     g.strokeStyle = gr; g.lineWidth = 1.2; g.beginPath(); g.moveTo(f.x, f.y); g.lineTo(f.x - f.vx * L, f.y - f.vy * L); g.stroke();
   }
-
-  requestAnimationFrame(boucle);
 }
 
 preparer();
