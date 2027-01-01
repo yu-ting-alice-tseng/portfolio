@@ -4,7 +4,7 @@ const U=UNIVERS,G=U.galaxies,S=U.soleil,$=s=>document.querySelector(s),vue=$('#v
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=s=>nb(String(s??'')).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 // Adresses publiques de chaque chapitre (liens déjà partagés : ne pas les changer)
-['experience','extracurricular','volunteer','portfolio','education','skills'].forEach((a,k)=>G[k].ad=a);
+['experience','portfolio','education','skills','extracurricular'].forEach((a,k)=>G[k].ad=a);
 // La descente : chaque entrée d'un chapitre est un palier, de l'espace aux toits de Paris
 // [altitude en mètres, ce que l'on y trouve, image, couleur du haut, couleur du bas, texte clair]
 const ALT={
@@ -14,35 +14,39 @@ const ALT={
  nuages:[10000,'Au-dessus des nuages','#aebccf','#e9ddd6',0],
  survol:[1000,"Paris vu d'avion",'#efe3d6','#ddd3cb',0],
  toits:[107,'Dôme des Invalides','#eee6da','#efe8dd',0]};
-const PALIERS={2:['aurore','toits'],3:['orbite','nuages','toits'],5:['orbite','aurore','nuages','survol','toits'],6:Object.keys(ALT)},DEPART=36000000;
+const PALIERS={3:['orbite','nuages','toits'],6:Object.keys(ALT)},PF=1,CO=3,DEPART=36000000;
+// Nombre d'engagements d'un chapitre (le bénévolat en regroupe plusieurs)
+const nbE=g=>g.items.reduce((n,i)=>n+(i.liste?i.liste.length:1),0);
 const hauteur=m=>m>=995?Math.round(m/1000).toLocaleString('fr-FR')+' km':Math.round(m)+' m';
 // Une heure du jour par chapitre : même ciel, même ville, autre lumière [haut, horizon, accent]
 const H={nuit:['#0b0e16','#2f2d38'],
- experiences:['#e4e2db','#f8efda','#8a6728','#f8f2e6'],associations:['#d6e0e6','#f5eee1','#3f6475','#f3f3ee'],benevolat:['#e6dad9','#f8e8da','#94564b','#f8f0ea'],
+ experiences:['#e4e2db','#f8efda','#8a6728','#f8f2e6'],associations:['#d6e0e6','#f5eee1','#3f6475','#f3f3ee'],
  portfolio:['#e9edef','#faf8f2','#35546a','#faf8f2'],formation:['#ead7b6','#faeac9','#85561c','#faf3e4'],competences:['#c9c9da','#f0dfda','#57527e','#f4eff0']};
 const ciels={};for(const k in H){const d=document.createElement('div');d.style.background=`linear-gradient(${H[k][0]},${H[k][1]} 66%)`;$('#ciels').append(d);ciels[k]=d}
 // Galaxies : autant de bras que d'entrées [x, y, taille, inclinaison, aplatissement] ; ordinateur, puis téléphone
-const P=[[[.155,.43,1,-.3,.5],[.27,.335,1.02,-.3,.55]],[[.33,.60,.62,.5,.42],[.74,.37,.72,.5,.45]],[[.735,.625,.82,.25,.5],[.72,.735,.9,.25,.5]],[[.455,.40,1.2,.35,.52],[.28,.545,1.08,.35,.55]],[[.60,.58,.72,-.55,.5],[.74,.55,.82,-.55,.5]],[[.855,.41,1.05,.12,.55],[.27,.745,1,.12,.55]]];
+const P=[[[.475,.405,1,-.3,.5],[.27,.17,1,-.3,.55]],[[.69,.44,1.2,.35,.52],[.72,.35,1.05,.35,.55]],[[.585,.665,.72,-.55,.5],[.26,.52,.8,-.55,.5]],[[.9,.415,.95,.12,.55],[.72,.69,.95,.12,.55]],[[.81,.66,.82,.25,.5],[.28,.86,.9,.25,.5]]];
 // Invitation : les étoiles se penchent vers leur galaxie (un souffle régulier, davantage quand la souris bouge)
 let appel=0,vise=0;const souffle=t=>{const s=(t-t0)/1000-1.6;return calme||s<0?0:Math.pow(Math.max(0,Math.sin(s*1.25)),2)*.085};
 let W,Ht,petit,etat={n:'chaos'},prec=null,t0=0,survol=-1,raf=0;
 const rnd=(s=>()=>(s=s*16807%2147483647)/2147483647)(41),gauss=()=>(rnd()+rnd()+rnd()-1.5)/1.5;
 const N=innerWidth<861?1500:2900,E=[];
-for(let i=0;i<N;i++){const fond=i%7==0,g=fond?-1:(Math.floor(i*.8571)%G.length),n=g<0?0:G[g].items.length;
+for(let i=0;i<N;i++){const fond=i%7==0,g=fond?-1:(Math.floor(i*.8571)%G.length),n=g<0?0:nbE(G[g]);
  const r=Math.pow(rnd(),.72),b=Math.floor(rnd()*Math.max(2,n)),coeur=rnd()<.2;
  E.push({x0:rnd(),y0:Math.pow(rnd(),1.1)*.97,g,r:coeur?Math.abs(gauss())*.2:.1+r*.92,a:b/Math.max(2,n)*6.2832+(coeur?rnd()*6.28:r*3.5+gauss()*.44*(1-r*.45)),s:(rnd()<.045?1.7:.5+rnd()*.75),o:.35+rnd()*.65,d:rnd()*.34,ph:rnd()*6.28,it:n?Math.floor(rnd()*n):0,u:rnd(),x:0,y:0,A:0})}
 // Étoiles vives : une par entrée, au bout des bras
-G.forEach((g,k)=>g.items.forEach((_,i)=>E.push({x0:rnd(),y0:rnd()*.8,g:k,r:1.04,a:i/Math.max(2,g.items.length)*6.2832+3.6,s:2.5,o:1,d:.1,ph:rnd()*6,it:i,u:0,vive:1,x:0,y:0,A:0})));
+G.forEach((g,k)=>Array.from({length:nbE(g)}).forEach((_,i)=>E.push({x0:rnd(),y0:rnd()*.8,g:k,r:1.04,a:i/Math.max(2,nbE(g))*6.2832+3.6,s:2.5,o:1,d:.1,ph:rnd()*6,it:i,u:0,vive:1,x:0,y:0,A:0})));
 const halo=document.createElement('canvas');halo.width=halo.height=64;{const c=halo.getContext('2d'),q=c.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'rgba(255,250,238,1)');q.addColorStop(.13,'rgba(255,247,230,.75)');q.addColorStop(.35,'rgba(255,238,210,.16)');q.addColorStop(1,'rgba(255,235,200,0)');c.fillStyle=q;c.fillRect(0,0,64,64)}
 const lueur=document.createElement('canvas');lueur.width=lueur.height=128;{const c=lueur.getContext('2d'),q=c.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'rgba(255,233,190,.62)');q.addColorStop(.3,'rgba(240,215,180,.2)');q.addColorStop(1,'rgba(220,205,190,0)');c.fillStyle=q;c.fillRect(0,0,128,128)}
-const pos=k=>{const p=P[k][petit?1:0],u=petit?Math.min(W*.178,Ht*.086):Math.min(W*.098,Ht*.15);return{x:p[0]*W,y:p[1]*Ht,r:p[2]*u,i:p[3],f:p[4]}};
+const pos=k=>{const p=P[k][petit?1:0],u=petit?Math.min(W*.19,90):Math.min(W*.085,Ht*.14);return{x:p[0]*W,y:petit?bas0+p[1]*Math.min(W*1.75,760):p[1]*Ht,r:p[2]*u,i:p[3],f:p[4]}};
 const ang=()=>calme?0:performance.now()/90000;
 function spirale(e,p){const a=e.a+ang()*6.28*(e.g%2?-1:1),x=Math.cos(a)*e.r*p.r,y=Math.sin(a)*e.r*p.r*p.f;return[p.x+x*Math.cos(p.i)-y*Math.sin(p.i),p.y+x*Math.sin(p.i)+y*Math.cos(p.i)]}
+let bas0=0;// téléphone : bas de la présentation, sous laquelle se rangent les galaxies
+const dy=()=>etat.n=='univers'?vue.scrollTop:0;
 let zones=[]; // mots à l'écran : les étoiles s'y effacent
 function cible(e,st,t){
  if(st.n=='chaos'||st.n=='contact'){let x=(e.x0*W+t*.0016*(1+e.s)+W)%W,y=e.y0*Ht*.8;const a=st.n=='chaos'&&e.g>=0?appel:0;if(a>.001){const q=spirale(e,P0[e.g]);x+=(q[0]-x)*a;y+=(q[1]-y)*a}return[x,y,e.o*(e.vive?.9:1)*(zones.some(z=>x>z[0]&&x<z[1]&&y>z[2]&&y<z[3])?.25:1)]}
- if(st.n=='univers'){if(e.g<0)return[e.x0*W,e.y0*Ht*.8,e.o*.42];const q=spirale(e,P0[e.g]);return[q[0],q[1],e.o*(survol<0||survol==e.g?1:.38)]}
- if(st.n=='chap'&&st.g!=3){if(e.g<0)return[e.x0*W,e.y0*Ht,e.o*.5];if(e.g==st.g){const q=spirale(e,grande());return[q[0],q[1],e.o]}
+ if(st.n=='univers'){if(e.g<0)return[e.x0*W,e.y0*Ht*.8,e.o*.42];const q=spirale(e,P0[e.g]);return[q[0],q[1]-dy(),e.o*(survol<0||survol==e.g?1:.38)]}
+ if(st.n=='chap'&&st.g!=PF){if(e.g<0)return[e.x0*W,e.y0*Ht,e.o*.5];if(e.g==st.g){const q=spirale(e,grande());return[q[0],q[1],e.o]}
   const c=P0[st.g];return[c.x+(e.sx-c.x)*3.4,c.y+(e.sy-c.y)*3.4,0]}
  return[e.x,e.y,0]}
 let P0=[];
@@ -51,15 +55,15 @@ const grande=()=>petit?{x:W*.62,y:Ht*.8,r:W*.5,i:-.35,f:.5}:{x:W*.7,y:Ht*.54,r:M
 function taille(){const d=Math.min(devicePixelRatio||1,1.75);W=innerWidth;Ht=innerHeight;petit=W<861||W<Ht;cv.width=W*d;cv.height=Ht*d;cx.setTransform(d,0,0,d,0,0);P0=G.map((_,k)=>pos(k));placer()}
 const DUREE=calme?1:2100,lisse=x=>x<0?0:x>1?1:x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 function image(t){raf=0;const p=(t-t0)/DUREE,fini=p>=1.35,nuit=B.classList.contains('nuit');cx.clearRect(0,0,W,Ht);if(etat.n=='chaos')appel+=((vise||souffle(t))-appel)*.05;
- if(etat.n=='univers'){const e=lisse(p-.25);for(const g of P0){const k=P0.indexOf(g),s=g.r*1.9;cx.globalAlpha=e*(survol<0||survol==k?.85:.4);cx.save();cx.translate(g.x,g.y);cx.rotate(g.i);cx.scale(1,g.f);cx.drawImage(lueur,-s,-s,2*s,2*s);cx.restore()}}
- if(etat.n=='chap'&&etat.g!=3){const g=grande(),s=g.r*1.7;cx.globalAlpha=lisse(p-.3);cx.save();cx.translate(g.x,g.y);cx.rotate(g.i);cx.scale(1,g.f);cx.drawImage(lueur,-s,-s,2*s,2*s);cx.restore()}
+ if(etat.n=='univers'){const e=lisse(p-.25);for(const g of P0){const k=P0.indexOf(g),s=g.r*1.9;cx.globalAlpha=e*(survol<0||survol==k?.85:.4);cx.save();cx.translate(g.x,g.y-dy());cx.rotate(g.i);cx.scale(1,g.f);cx.drawImage(lueur,-s,-s,2*s,2*s);cx.restore()}}
+ if(etat.n=='chap'&&etat.g!=PF){const g=grande(),s=g.r*1.7;cx.globalAlpha=lisse(p-.3);cx.save();cx.translate(g.x,g.y);cx.rotate(g.i);cx.scale(1,g.f);cx.drawImage(lueur,-s,-s,2*s,2*s);cx.restore()}
  for(const e of E){const c=cible(e,etat,t),q=fini?1:lisse((p-e.d)/.95),x=fini?c[0]:e.sx+(c[0]-e.sx)*q,y=fini?c[1]:e.sy+(c[1]-e.sy)*q;let A=fini?c[2]:c[3]?e.sA*(1-lisse(p*2-1.3)):e.sA+(c[2]-e.sA)*(c[2]?q:lisse(p*2.4));
   e.x=x;e.y=y;e.A=A;if(A<.012)continue;if(!calme)A*=.82+.18*Math.sin(t*.0012+e.ph);
   const s=e.s*(e.vive?4.6:e.s>1.5?4:3);cx.globalAlpha=A;if(nuit)cx.drawImage(halo,x-s,y-s,2*s,2*s);else{cx.fillStyle=H[G[etat.g].id][2];const z=e.s*(e.vive?1.5:1);cx.fillRect(x-z/2,y-z/2,z,z)}}
  cx.globalAlpha=1;if((nuit||!fini)&&!(B.classList.contains('chute')&&fini&&vue.scrollTop>Ht)&&!document.hidden&&!(calme&&fini))raf=requestAnimationFrame(image)}
 const anime=()=>{if(!raf)raf=requestAnimationFrame(image)};
 document.addEventListener('visibilitychange',anime);
-function placer(){const w=ville.offsetWidth,h={chaos:.72,univers:.8,contact:.6,chap:.52,fiche:.3}[etat.n],q=vue.querySelector('.tete'),hh=etat.n=='chap'?(etat.g==3?1.04:1.3):q&&etat.g!=null?(q.offsetHeight-Ht*.13)/Ht:petit&&etat.n=='univers'?.87:h;
+function placer(){const w=ville.offsetWidth,h={chaos:.72,univers:.8,contact:.6,chap:.52,fiche:.3}[etat.n],q=vue.querySelector('.tete'),hh=etat.n=='chap'?(etat.g==PF?1.04:1.3):q&&etat.g!=null?(q.offsetHeight-Ht*.13)/Ht:petit&&etat.n=='univers'?(vue.scrollHeight-vue.scrollTop)/Ht-.13:h;
  const x=w>W+2?Math.max(W-w,Math.min(0,W*.5-w*.735)):0;ville.style.transform=`translate(${x}px,${Math.round(hh*Ht-w*.03)}px)`}
 
 // Forme de la constellation d'un chapitre
@@ -67,23 +71,29 @@ const OY=[.46,.34,.56,.38,.6,.36,.52,.35],forme=n=>Array.from({length:n},(_,i)=>
 const img=(s,a='')=>`<button type="button" class="im" data-img="${s}"><img src="${s}" alt="${esc(a)}" loading="lazy"></button>`;
 const chiffres=st=>st.length?`<dl class="chiffres${st.length>3?' n4':''}">${st.map(s=>`<div><dt>${esc(s[1])}</dt><dd>${esc(s[0])}</dd></div>`).join('')}</dl>`:'';
 // Une entrée complète du chapitre : repères à gauche, détail à droite
-function entree(i,k){const st=i.stats||(i.chiffre&&k!=5?[[i.chiffre,i.legende]]:[]);let d=chiffres(st);
+function entree(i,k){const st=i.stats||(i.chiffre&&k!=CO?[[i.chiffre,i.legende]]:[]);let d=chiffres(st);
  if(i.puces)d+=`<ul class="puces">${i.puces.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`;
  if(i.groupes)d+=`<dl class="groupes">${i.groupes.map(p=>`<div>${p[0]==i.titre?'':`<dt>${esc(p[0])}</dt>`}<dd>${esc(p[1]).replace(/ · /g,', ')}</dd></div>`).join('')}</dl>`;
+ if(i.liste)d+=`<ul class="liste">${i.liste.map(l=>`<li data-id="${l.id}"><h3>${esc(l.court)}</h3><p class="quand">${esc(l.apercu)}, ${esc(l.dates)}</p><p>${esc(l.puces.join(' '))}</p></li>`).join('')}</ul>`;
  const ids=i.oeuvres?i.oeuvres.map(o=>o[2]):i.lien?[i.lien[1]]:[];
- if(ids.length)d+=`<div class="liees">${ids.map(h=>{const id=h.split('#')[1],m=G[3].items.find(w=>EXPO_DE[w.id]==id);return m?oeuvre(m,0):''}).join('')}</div>`;
- return`<article class="entree${k==5?' comp':''}" data-id="${i.id}"><header><h2>${esc(i.titre).replace(' / ','\u00a0/ ')}</h2>${i.org?`<p>${esc(i.org)}</p>`:''}${i.dates?`<p class="quand">${esc(i.dates)}<br>${esc(i.lieu)}</p>`:''}</header><div>${d}</div></article>`}
-const suivants=k=>{const a=(k+5)%6,z=(k+1)%6;return`<nav class="voisins ch" aria-label="Chapitres"><button type="button" data-va="${G[a].ad}">← ${COURT[a]}</button><button type="button" data-va="univers">Remonter au ciel ↑</button><button type="button" data-va="${G[z].ad}">${COURT[z]} →</button></nav>`};
+ if(ids.length)d+=`<div class="liees">${ids.map(h=>{const id=h.split('#')[1],m=G[PF].items.find(w=>EXPO_DE[w.id]==id);return m?oeuvre(m,0):''}).join('')}</div>`;
+ return`<article class="entree${k==CO?' comp':''}" data-id="${i.id}"><header><h2>${esc(i.titre).replace(' / ','\u00a0/ ')}</h2>${i.org?`<p>${esc(i.org)}</p>`:''}${i.dates?`<p class="quand">${esc(i.dates)}<br>${esc(i.lieu)}</p>`:''}</header><div>${d}</div></article>`}
+const suivants=k=>{const a=(k+G.length-1)%G.length,z=(k+1)%G.length;return`<nav class="voisins ch" aria-label="Chapitres"><button type="button" data-va="${G[a].ad}">← ${COURT[a]}</button><button type="button" data-va="univers">Remonter au ciel ↑</button><button type="button" data-va="${G[z].ad}">${COURT[z]} →</button></nav>`};
 // La phrase de l'ouverture : quatre fragments épars, qui viennent se ranger sur une ligne avec les étoiles
 const mots=(m,c)=>`<h1 class="${c}" tabindex="-1">${m.map((x,i)=>`<span class="m${i}">${x}</span>`).join(' ')}</h1>`;
 const melange=(a,b)=>'#'+[1,3,5].map(i=>Math.round((parseInt(a.substr(i,2),16)+parseInt(b.substr(i,2),16))/2).toString(16).padStart(2,'0')).join('');
 const paliers=k=>PALIERS[G[k].items.length].map(id=>Object.assign([...ALT[id]],{id}));
+// Présentation : qui, quoi, où, en une lecture ; chaque ligne mène à son chapitre
+const profil=()=>`<div class="profil"><p class="v" style="--i:12">${esc(U.profil.texte)}</p><ul>${U.profil.faits.map((f,i)=>`<li class="v" style="--i:${14+i}"><button type="button" data-va="${f[2]}"><span>${esc(f[0])}</span> <b>${esc(f[1])}</b></button></li>`).join('')}</ul></div>`;
+const galaxies=()=>G.map((g,k)=>{const p=P0[k],n=nbE(g);return`<button type="button" class="gal v" data-k="${k}" data-va="${g.ad}" style="--i:${16+k*2};left:${p.x}px;top:${p.y+ (petit?22:26)}px;width:${Math.max(p.r*2.1,petit?150:170)}px;height:${p.r*1.5+(petit?64:74)}px"><b>${esc(g.court||COURT[k])}</b><small>${n} ${NOMS[k]}</small></button>`}).join('');
+// Téléphone : les galaxies se posent sous la présentation, la page défile
+function ranger(){if(etat.n!='univers'||!petit)return;const r=vue.querySelector('.profil');bas0=r.offsetTop+r.offsetHeight;P0=G.map((_,k)=>pos(k));const c=vue.querySelector('.gals');c.innerHTML=galaxies();c.style.height=Math.min(W*1.75,760)+40+Ht*.13+'px'}
 const V={
  chaos:()=>`<section class="ecran">${mots(['Des milliers','de <em>données.</em>','Aucun sens,',"pour l'instant."],'epars')}<button class="geste" type="button" data-va="univers">Découvrir le parcours</button></section>`,
- univers:()=>`<section class="ecran" style="height:100%">${mots(['Je révèle','les <em>tendances</em>','qui éclairent','les décisions.'],'range')}${G.map((g,k)=>{const p=P0[k],n=g.items.length;return`<button type="button" class="gal v" data-k="${k}" data-va="${g.ad}" style="--i:${16+k*2};left:${p.x}px;top:${p.y+ (petit?22:26)}px;width:${Math.max(p.r*2.1,petit?150:170)}px;height:${p.r*1.5+(petit?64:74)}px"><b>${esc(g.court||COURT[k])}</b><small>${n} ${NOMS[k]}</small></button>`}).join('')}</section>`,
+ univers:()=>`<section class="ecran" style="height:100%">${mots(['Je révèle','les <em>tendances</em>','qui éclairent','les décisions.'],'range')}${profil()}<div class="gals">${galaxies()}</div></section>`,
  chap:k=>{const g=G[k];
-  const t=`<div class="titre"><h1 class="v" tabindex="-1">${esc(g.nom)}</h1><p class="sous v" style="--i:1">${k==3?'<span class="fam">Analyse & Stratégie</span> <span class="fam cr">Création & Activation</span>'.replace(/&/g,'&amp;'):esc(g.desc)}</p></div>`;
-  if(k==3)return`<section class="ecran">${t}<div class="oeuvres">${g.items.map((i,j)=>oeuvre(i,j)).join('')}</div></section>`;
+  const t=`<div class="titre"><h1 class="v" tabindex="-1">${esc(g.nom)}</h1><p class="sous v" style="--i:1">${k==PF?'<span class="fam">Analyse & Stratégie</span> <span class="fam cr">Création & Activation</span>'.replace(/&/g,'&amp;'):esc(g.desc)}</p></div>`;
+  if(k==PF)return`<section class="ecran">${t}<div class="oeuvres">${g.items.map((i,j)=>oeuvre(i,j)).join('')}</div></section>`;
   const L=paliers(k),n=L.length;
   return`<section class="palier ciel"><div class="ouvre">${t}<nav class="echelle" aria-label="Sommaire">${g.items.map((i,j)=>`<button type="button" class="v" data-va="${g.ad}/${i.id}" style="--i:${4+j}"><span>${hauteur(L[j][0])}</span><b>${esc(i.court)}</b></button>`).join('')}</nav></div></section>`
    +g.items.map((i,j)=>{const[a,nom,haut,bas,clair]=L[j],av=j?melange(L[j-1][3],haut):'#0b0e16',ap=j<n-1?melange(bas,L[j+1][2]):bas;
@@ -105,19 +115,19 @@ const V={
   c+=`<nav class="voisins" aria-label="${esc(g.nom)}"><button type="button" data-va="${g.ad}/${a.id}">← ${esc(a.court)}</button><svg viewBox="0 0 220 70" aria-hidden="true"><path d="M${f.map(p=>p.x*220+' '+p.y*100).join('L')}"/>${f.map((p,q)=>`<circle cx="${p.x*220}" cy="${p.y*100}" r="${q==j?7:3}"/>`).join('')}</svg><button type="button" data-va="${g.ad}/${z.id}">${esc(z.court)} →</button></nav>`;
   return tete+`<div class="corps v" style="--i:3">${c}</div>`}
 };
-const COURT=['Expériences','Associations','Bénévolat','Portfolio','Formation','Compétences'],NOMS=['postes','engagements','actions','projets','écoles','domaines'],n2=x=>+x.toFixed(2);
+const COURT=G.map(g=>g.court),NOMS=['postes','projets','écoles','domaines','engagements'],n2=x=>+x.toFixed(2);
 const oeuvre=(i,j)=>`<button type="button" class="oe v${i.id=='p-penwards'?'':' clair'}${i.cat[0]=='C'?' cr':''}" data-va="portfolio/${i.id}" style="--i:${4+j}"><span><img src="${i.image}" alt=""></span><b>${esc(i.court)}</b><small>${esc((i.chiffre?i.chiffre+' ':'')+i.legende)}</small><small class="outils">${esc(i.outils.join(', '))}</small></button>`;
-function lire(h){h=decodeURIComponent(h.replace(/^#/,''));if(!h)return{n:'chaos'};if(h=='univers'||h=='contact')return{n:h};const[a,b]=h.split('/'),g=G.findIndex(x=>x.ad==a||x.id==a);if(g<0)return{n:'chaos'};if(!b)return{n:'chap',g};const i=G[g].items.findIndex(x=>x.id==b);return i<0?{n:'chap',g}:g==3?{n:'fiche',g,i}:{n:'chap',g,i}}
+function lire(h){h=decodeURIComponent(h.replace(/^#/,''));if(!h)return{n:'chaos'};if(h=='univers'||h=='contact')return{n:h};if(h.startsWith('volunteer'))h='extracurricular/benevolat';const[a,b]=h.split('/'),g=G.findIndex(x=>x.ad==a||x.id==a);if(g<0)return{n:'chaos'};if(!b)return{n:'chap',g};const i=G[g].items.findIndex(x=>x.id==b);return i<0?{n:'chap',g}:g==PF?{n:'fiche',g,i}:{n:'chap',g,i}}
 function aller(st,premier){
- const chute=st.n=='chap'&&st.g!=3,jour=st.g!=null&&!chute;for(const e of E){e.sx=e.x;e.sy=e.y;e.sA=e.A}
+ const chute=st.n=='chap'&&st.g!=PF,jour=st.g!=null&&!chute;for(const e of E){e.sx=e.x;e.sy=e.y;e.sA=e.A}
  etat=st;survol=-1;vise=0;if(st.n=='chaos')appel=0;t0=performance.now()+(premier||calme?0:380);anime();vue.classList.add('part');B.classList.toggle('nuit',!jour);B.classList.remove('lu');B.classList.toggle('chute',chute);
  const k=jour?G[st.g].id:'nuit';for(const c in ciels)ciels[c].classList.toggle('on',c==k);
  for(const[p,v]of[['--accent',H[k][2]],['--accent-jour',H[chute?G[st.g].id:k][2]],['--fond',H[k][3]],['--brume',H[k][1]]])jour||chute&&p=='--accent-jour'?B.style.setProperty(p,v):B.style.removeProperty(p);
  $('#retour').classList.toggle('non',st.n=='chaos');$('#ou').textContent=st.n=='fiche'?COURT[st.g]:st.n=='univers'?'Retour':'Le ciel';
  document.title=(st.n=='fiche'?G[st.g].items[st.i].court:st.n=='chap'?G[st.g].nom:st.n=='contact'?'Contact':'Marketing')+' · Yu-Ting Tseng';
- placer();const moi=etat;
+ ville.style.transition='';placer();const moi=etat;
  const av=st.n=='univers'&&!calme?[...vue.querySelectorAll('.epars span')].map(e=>e.getBoundingClientRect()):[];
- setTimeout(()=>{if(etat!=moi)return;vue.innerHTML=V[st.n](st.g,st.i);vue.scrollTop=0;placer();
+ setTimeout(()=>{if(etat!=moi)return;vue.innerHTML=V[st.n](st.g,st.i);vue.scrollTop=0;ranger();placer();
   zones=jour?[]:[...vue.querySelectorAll(st.n=='contact'?'h1,.sous,.contact,.moi':'h1 span')].map(e=>{const r=e.getBoundingClientRect();return[r.left-26,r.right+26,r.top-10,r.bottom+10]});
   if(av.length)vue.querySelectorAll('.range span').forEach((e,i)=>{const r=e.getBoundingClientRect(),a=av[petit?i:[0,2,1,3][i]];e.animate([{translate:`${a.left-r.left}px ${a.top-r.top}px`,opacity:0},{opacity:1,offset:.28},{translate:'0 0',opacity:1}],{duration:2300,delay:i*90,easing:'cubic-bezier(.5,.02,.12,1)',fill:'backwards'})});
 
@@ -138,13 +148,13 @@ const ordre=()=>{if(etat.n=='chaos')va('univers')};addEventListener('wheel',e=>{
 let ty=0;addEventListener('touchstart',e=>ty=e.touches[0].clientY,{passive:true});addEventListener('touchmove',e=>{if(ty-e.touches[0].clientY>40)ordre()},{passive:true});
 vue.addEventListener('mouseover',e=>{const g=e.target.closest('.gal');survol=g?+g.dataset.k:-1});let tv;addEventListener('mousemove',()=>{if(etat.n!='chaos'||calme)return;vise=.16;clearTimeout(tv);tv=setTimeout(()=>vise=0,450)},{passive:true});vue.addEventListener('focusin',e=>{const g=e.target.closest('.gal');if(g)survol=+g.dataset.k});
 // Pendant la descente : l'altitude se compte en direct, l'en-tête suit la lumière du palier
-function descend(){B.classList.toggle('lu',etat.g!=null&&vue.scrollTop>30);if(!B.classList.contains('chute'))return;
+function descend(){B.classList.toggle('lu',(etat.g!=null||etat.n=='univers')&&vue.scrollTop>30);if(etat.n=='univers'){ville.style.transition='none';placer();return}if(!B.classList.contains('chute'))return;
  const P=[...vue.querySelectorAll('.palier')];const L=paliers(etat.g);if(P.length!=L.length+1)return;const y=vue.scrollTop,o=P.slice(1).map(e=>e.offsetTop+Ht*.01),ys=[0,...o],as=[DEPART,...L.map(l=>l[0])];
  let i=0;while(i<ys.length-1&&y>=ys[i+1])i++;const a=i==ys.length-1?as[i]:Math.exp(Math.log(as[i])+(Math.log(as[i+1])-Math.log(as[i]))*Math.min(1,(y-ys[i])/(ys[i+1]-ys[i])));
  vue.querySelector('.altimetre b').textContent=hauteur(a);vue.querySelector('.altimetre').classList.toggle('bas',y>Ht*.5);
  let h=0;P.forEach((e,j)=>{if(e.offsetTop-y<60)h=j});const sombre=!h||L[h-1][4],m=vue.querySelector('.sol').offsetTop;let c=0;P.forEach((e,j)=>{if(e.offsetTop-y<Ht*.72)c=j});
  B.classList.toggle('nuit',!!sombre);vue.querySelector('.altimetre').classList.toggle('jour',!!c&&(!L[c-1][4]||L[c-1].id=='strato'&&P[c].offsetTop-y<Ht*.2));B.style.setProperty('--fond',h?L[h-1][2]:'#0b0e16');if(y<Ht)anime()}
 vue.addEventListener('scroll',descend,{passive:true});
-let rt;addEventListener('resize',()=>{taille();clearTimeout(rt);rt=setTimeout(()=>{if(etat.n=='univers')vue.innerHTML=V.univers();placer();anime()},120)});
+let rt;addEventListener('resize',()=>{taille();clearTimeout(rt);rt=setTimeout(()=>{if(etat.n=='univers'){vue.innerHTML=V.univers();ranger()}placer();anime()},120)});
 taille();for(const e of E){const c=cible(e,{n:'chaos'},0);e.x=c[0];e.y=c[1];e.A=0}aller(lire(location.hash),true);
 }
