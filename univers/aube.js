@@ -24,7 +24,7 @@ const H={nuit:['#0b0e16','#2f2d38'],
  portfolio:['#e9edef','#faf8f2','#35546a','#faf8f2'],formation:['#ead7b6','#faeac9','#85561c','#faf3e4'],competences:['#c9c9da','#f0dfda','#57527e','#f4eff0']};
 const ciels={};for(const k in H){const d=document.createElement('div');d.style.background=`linear-gradient(${H[k][0]},${H[k][1]} 66%)`;$('#ciels').append(d);ciels[k]=d}
 // Galaxies : autant de bras que d'entrées [x, y, taille, inclinaison, aplatissement] ; ordinateur, puis téléphone
-const P=[[[.475,.405,1,-.3,.5],[.27,.17,1,-.3,.55]],[[.69,.44,1.2,.35,.52],[.72,.35,1.05,.35,.55]],[[.585,.665,.72,-.55,.5],[.26,.52,.8,-.55,.5]],[[.9,.415,.95,.12,.55],[.72,.69,.95,.12,.55]],[[.81,.66,.82,.25,.5],[.28,.86,.9,.25,.5]]];
+const P=[[[.505,.405,.95,-.3,.5],[.27,.17,1,-.3,.55]],[[.71,.44,1.15,.35,.52],[.72,.35,1.05,.35,.55]],[[.6,.665,.72,-.55,.5],[.26,.52,.8,-.55,.5]],[[.905,.415,.92,.12,.55],[.72,.69,.95,.12,.55]],[[.815,.66,.82,.25,.5],[.28,.86,.9,.25,.5]]];
 // Invitation : les étoiles se penchent vers leur galaxie (un souffle régulier, davantage quand la souris bouge)
 let appel=0,vise=0;const souffle=t=>{const s=(t-t0)/1000-1.6;return calme||s<0?0:Math.pow(Math.max(0,Math.sin(s*1.25)),2)*.085};
 let W,Ht,petit,etat={n:'chaos'},prec=null,t0=0,survol=-1,raf=0;
@@ -84,7 +84,7 @@ const mots=(m,c)=>`<h1 class="${c}" tabindex="-1">${m.map((x,i)=>`<span class="m
 const melange=(a,b)=>'#'+[1,3,5].map(i=>Math.round((parseInt(a.substr(i,2),16)+parseInt(b.substr(i,2),16))/2).toString(16).padStart(2,'0')).join('');
 const paliers=k=>PALIERS[G[k].items.length].map(id=>Object.assign([...ALT[id]],{id}));
 // Présentation : qui, quoi, où, en une lecture ; chaque ligne mène à son chapitre
-const profil=()=>`<dl class="profil">${U.profil.map(([t,...l],i)=>`<div class="v" style="--i:${12+i*2}"><dt>${esc(t)}</dt>${l.map(x=>`<dd><button type="button" data-va="${x[1]}"><b>${esc(x[0])}</b></button></dd>`).join('')}</div>`).join('')}</dl>`;
+const profil=()=>`<div class="profil"><img class="moi v" style="--i:11" src="univers/portrait.webp" alt="Portrait de Yu-Ting Tseng" width="413" height="531"><dl>${U.profil.map(([t,...l],i)=>`<div class="v" style="--i:${12+i*2}"><dt>${esc(t)}</dt>${l.map(x=>`<dd><button type="button" data-va="${x[1]}"><b>${esc(x[0])}</b></button></dd>`).join('')}</div>`).join('')}</dl></div>`;
 const galaxies=()=>G.map((g,k)=>{const p=P0[k],n=nbE(g);return`<button type="button" class="gal v" data-k="${k}" data-va="${g.ad}" style="--i:${16+k*2};left:${p.x}px;top:${p.y+ (petit?22:26)}px;width:${Math.max(p.r*2.1,petit?150:170)}px;height:${p.r*1.5+(petit?64:74)}px"><b>${esc(g.court||COURT[k])}</b><small>${n} ${NOMS[k]}</small></button>`}).join('');
 // Téléphone : les galaxies se posent sous la présentation, la page défile
 function ranger(){if(etat.n!='univers'||!petit)return;const r=vue.querySelector('.profil');bas0=r.offsetTop+r.offsetHeight;P0=G.map((_,k)=>pos(k));const c=vue.querySelector('.gals');c.innerHTML=galaxies();c.style.height=Math.min(W*1.75,760)+40+Ht*.13+'px'}
