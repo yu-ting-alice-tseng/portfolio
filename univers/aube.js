@@ -12,7 +12,7 @@ const H={nuit:['#0b0e16','#2f2d38'],
 const ciels={};for(const k in H){const d=document.createElement('div');d.style.background=`linear-gradient(${H[k][0]},${H[k][1]} 66%)`;$('#ciels').append(d);ciels[k]=d}
 // Galaxies : autant de bras que d'entrées [x, y, taille, inclinaison, aplatissement] ; ordinateur, puis téléphone
 const P=[[[.155,.43,1,-.3,.5],[.27,.335,1.02,-.3,.55]],[[.33,.60,.62,.5,.42],[.74,.37,.72,.5,.45]],[[.735,.625,.82,.25,.5],[.72,.735,.9,.25,.5]],[[.455,.40,1.2,.35,.52],[.28,.545,1.08,.35,.55]],[[.60,.58,.72,-.55,.5],[.74,.55,.82,-.55,.5]],[[.855,.41,1.05,.12,.55],[.27,.745,1,.12,.55]]];
-// Invitation : les étoiles se penchent vers leur galaxie (un souffle régulier, davantage au survol du bouton)
+// Invitation : les étoiles se penchent vers leur galaxie (un souffle régulier, davantage quand la souris bouge)
 let appel=0,vise=0;const souffle=t=>{const s=(t-t0)/1000-1.6;return calme||s<0?0:Math.pow(Math.max(0,Math.sin(s*1.25)),2)*.085};
 let W,Ht,petit,etat={n:'chaos'},prec=null,t0=0,survol=-1,raf=0;
 const rnd=(s=>()=>(s=s*16807%2147483647)/2147483647)(41),gauss=()=>(rnd()+rnd()+rnd()-1.5)/1.5;
@@ -29,7 +29,7 @@ const ang=()=>calme?0:performance.now()/90000;
 function spirale(e,p){const a=e.a+ang()*6.28*(e.g%2?-1:1),x=Math.cos(a)*e.r*p.r,y=Math.sin(a)*e.r*p.r*p.f;return[p.x+x*Math.cos(p.i)-y*Math.sin(p.i),p.y+x*Math.sin(p.i)+y*Math.cos(p.i)]}
 let pts=[]; // étoiles du chapitre, à l'écran
 function cible(e,st,t){
- if(st.n=='chaos'||st.n=='contact'){let x=(e.x0*W+t*.0016*(1+e.s)+W)%W,y=e.y0*Ht*.8;const a=st.n=='chaos'&&e.g>=0?appel:0;if(a>.001){const q=spirale(e,P0[e.g]);x+=(q[0]-x)*a;y+=(q[1]-y)*a}const c=Math.abs(x/W-.5)<(petit?.48:.27);if(st.n=='chaos'&&Math.abs(x/W-.5)<(petit?.44:.15)&&y>Ht*.5&&y<Ht*.73)return[x,y,e.o*.22];return[x,y,e.o*(e.vive?.9:1)*(c&&y>Ht*.1&&y<Ht*(st.n=='contact'?.72:petit?.2:.29)?.28:1)]}
+ if(st.n=='chaos'||st.n=='contact'){let x=(e.x0*W+t*.0016*(1+e.s)+W)%W,y=e.y0*Ht*.8;const a=st.n=='chaos'&&e.g>=0?appel:0;if(a>.001){const q=spirale(e,P0[e.g]);x+=(q[0]-x)*a;y+=(q[1]-y)*a}const c=Math.abs(x/W-.5)<(petit?.48:.27);if(st.n=='chaos'&&Math.abs(x/W-.5)<(petit?.44:.15)&&y>Ht*.56&&y<Ht*.75)return[x,y,e.o*.22];return[x,y,e.o*(e.vive?.9:1)*(c&&y>Ht*.1&&y<Ht*(st.n=='contact'?.72:petit?.2:.29)?.28:1)]}
  if(st.n=='univers'){if(e.g<0)return[e.x0*W,e.y0*Ht*.8,e.o*.42];const q=spirale(e,P0[e.g]);return[q[0],q[1],e.o*(survol<0||survol==e.g?1:.38)]}
  if(st.g==e.g&&pts.length){const a=pts[e.it],b=pts[(e.it+1)%pts.length]||a,l=e.it==pts.length-1?0:e.u;return[a.x+(b.x-a.x)*l,a.y+(b.y-a.y)*l,0,1]}
  return[e.x,e.y,0]}
@@ -50,7 +50,7 @@ function placer(){const w=ville.offsetWidth,h={chaos:.72,univers:.8,contact:.6,c
 // Forme de la constellation d'un chapitre
 const OY=[.46,.34,.56,.38,.6,.36,.52,.35],forme=n=>Array.from({length:n},(_,i)=>({x:n==1?.5:n==2?.33+.34*i:n==3?.2+.3*i:.09+.82*i/(n-1),y:OY[i%8]}));
 const V={
- chaos:()=>`<section class="ecran"><h1 class="v" tabindex="-1">Des milliers de données.<br>Aucun sens, pour l'instant.</h1><div class="debut v" style="--i:6"><button class="plein" type="button" data-va="univers">Mettre de l'ordre</button><p class="geste"><span class="souris"><svg viewBox="0 0 26 42" aria-hidden="true"><rect x="1" y="1" width="24" height="40" rx="12"/><path d="M13 9v6"/></svg>Cliquez n'importe où ou faites défiler</span><span class="doigt"><svg viewBox="0 0 26 42" aria-hidden="true"><path d="M13 38V6M5 14l8-8 8 8"/></svg>Touchez l'écran ou balayez vers le haut</span></p></div></section>`,
+ chaos:()=>`<section class="ecran"><h1 class="v" tabindex="-1">Des milliers de données.<br>Aucun sens, pour l'instant.</h1><div class="debut v" style="--i:6"><button class="geste" type="button" data-va="univers"><span class="souris"><svg viewBox="0 0 26 42" aria-hidden="true"><rect x="1" y="1" width="24" height="40" rx="12"/><path d="M13 9v6"/></svg>Cliquez n'importe où ou faites défiler</span><span class="doigt"><svg viewBox="0 0 26 42" aria-hidden="true"><path d="M13 38V6M5 14l8-8 8 8"/></svg>Touchez l'écran ou balayez vers le haut</span></button></div></section>`,
  univers:()=>`<section class="ecran" style="height:100%"><h1 class="v" tabindex="-1" style="--i:5">Je transforme les chiffres<br>en décisions de campagne.</h1>${G.map((g,k)=>{const p=P0[k],n=g.items.length;return`<button type="button" class="gal v" data-k="${k}" data-va="${g.ad}" style="--i:${16+k*2};left:${p.x}px;top:${p.y+ (petit?22:26)}px;width:${Math.max(p.r*2.1,petit?150:170)}px;height:${p.r*1.5+(petit?64:74)}px"><b>${esc(g.court||COURT[k])}</b><small>${n} ${NOMS[k]}</small></button>`}).join('')}</section>`,
  chap:k=>{const g=G[k],f=forme(g.items.length);
   const t=`<h1 class="v" tabindex="-1">${esc(g.nom)}</h1><p class="sous v" style="--i:1">${k==3?'<span class="fam">Analyse & Stratégie</span> <span class="fam cr">Création & Activation</span>'.replace(/&/g,'&amp;'):esc(g.desc)}</p>`;
@@ -107,7 +107,7 @@ addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' ','Enter'].includes(
 addEventListener('popstate',()=>aller(lire(location.hash)));
 const ordre=()=>{if(etat.n=='chaos')va('univers')};addEventListener('wheel',e=>{if(e.deltaY>3)ordre()},{passive:true});
 let ty=0;addEventListener('touchstart',e=>ty=e.touches[0].clientY,{passive:true});addEventListener('touchmove',e=>{if(ty-e.touches[0].clientY>40)ordre()},{passive:true});
-vue.addEventListener('mouseover',e=>{const g=e.target.closest('.gal');survol=g?+g.dataset.k:-1;vise=!calme&&e.target.closest('.debut .plein')?.3:0});vue.addEventListener('focusin',e=>{const g=e.target.closest('.gal');if(g)survol=+g.dataset.k});
+vue.addEventListener('mouseover',e=>{const g=e.target.closest('.gal');survol=g?+g.dataset.k:-1});let tv;addEventListener('mousemove',()=>{if(etat.n!='chaos'||calme)return;vise=.16;clearTimeout(tv);tv=setTimeout(()=>vise=0,450)},{passive:true});vue.addEventListener('focusin',e=>{const g=e.target.closest('.gal');if(g)survol=+g.dataset.k});
 vue.addEventListener('scroll',()=>B.classList.toggle('lu',etat.n=='fiche'?vue.scrollTop>innerHeight-76:etat.g!=null&&vue.scrollTop>30),{passive:true});
 let rt;addEventListener('resize',()=>{taille();clearTimeout(rt);rt=setTimeout(()=>{if(etat.n=='univers')vue.innerHTML=V.univers();tracer();anime()},120)});
 taille();for(const e of E){const c=cible(e,{n:'chaos'},0);e.x=c[0];e.y=c[1];e.A=0}aller(lire(location.hash),true);

@@ -27,10 +27,9 @@ main h1{text-align:center;font-weight:300;font-size:clamp(33px,4.3vw,66px);line-
 
 /* désordre, puis ordre */
 .ecran:has(.debut){cursor:pointer}
-.debut{position:absolute;left:0;right:0;top:52%;text-align:center}
-.plein{display:inline-flex;align-items:center;min-height:60px;padding:0 38px;border-radius:30px;background:#f1eee7;color:#14161f;font-size:22px;font-weight:400;transition:background .4s,scale .5s var(--doux)}.plein:hover{background:#e2b866;scale:1.04}.plein:active{scale:.98}
-.geste{margin-top:26px;font-size:18px;font-weight:400}.geste span{display:flex;flex-direction:column;align-items:center;gap:14px}.geste .doigt{display:none}
-.geste svg{height:42px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.souris path{stroke-width:2.5;animation:molette 2s var(--c) infinite}.doigt svg{animation:monte 2s var(--c) infinite}
+.debut{position:absolute;left:0;right:0;top:59%;text-align:center}
+.geste{font-size:20px;font-weight:400;padding:10px 24px}.geste span{display:flex;flex-direction:column;align-items:center;gap:14px}.geste .doigt{display:none}
+.geste svg{height:56px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.souris path{stroke-width:2.5;animation:molette 2s var(--c) infinite}.doigt svg{animation:monte 2s var(--c) infinite}
 @keyframes molette{0%{translate:0 0;opacity:0}15%,60%{opacity:1}85%,100%{translate:0 13px;opacity:0}}@keyframes monte{0%{translate:0 9px;opacity:.35}45%{opacity:1}100%{translate:0 -7px;opacity:.35}}.doigt path{stroke-width:2.2}
 @media(hover:none){.geste .souris{display:none}.geste .doigt{display:flex}}
 .gal{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;border-radius:20px}
