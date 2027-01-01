@@ -269,11 +269,11 @@
         kicker: "Marketing digital · Analyse de données",
         title1: "Étudiante en Master à emlyon, je travaille le marketing digital",
         title2: "côté chiffres.",
-        summary: "Trois stages en marketing digital : SEO et campagnes Meta et Google chez KPN, réseaux sociaux chez Engoo, et depuis 07/2026 le trafic publicitaire (AdOps) chez leboncoin à Paris. Avant cela, une licence en langues et en diplomatie à Taïwan et un semestre à Paris 1. En année de césure avant mon M2, je cherche un second stage de six mois à partir de janvier 2027.",
+        summary: "Trois stages en marketing digital : SEO et campagnes Meta et Google chez KPN, réseaux sociaux chez Engoo, et depuis 07/2026 Traffic Manager chez leboncoin à Paris. Avant cela, une licence en langues et en diplomatie à Taïwan et un semestre à Paris 1. En année de césure avant mon M2, je cherche une alternance à partir de septembre 2027.",
         locationLabel: "Basée à",
         locationValue: "Paris, France",
         availabilityLabel: "Disponible à partir de",
-        availabilityValue: "01/2027 (stage de césure de 6 mois)",
+        availabilityValue: "09/2027 (alternance)",
         ctaPrimary: "Me contacter",
         ctaSecondary: "Voir mes expériences",
         cardName: "Yu‑Ting Tseng",
@@ -773,7 +773,7 @@
           "Une sélection de mes expériences en marketing digital, analyse de données et gestion de projet.",
         leboncoin: {
           period: "07/2026 – 01/2027",
-          title: "Traffic Manager / AdOps",                 // point1-4 → index.html | mkPoint → marketing.html
+          title: "Traffic Manager",                 // point1-4 → index.html | mkPoint → marketing.html
           company: "leboncoin, Adevinta · Régie publicitaire",
           point1: "Programmation et déploiement de plus de 20 campagnes display multiformats via les outils d'ad serving.",
           point2: "Pilotage et optimisation de plus de 20 campagnes en simultané pour atteindre et dépasser les objectifs contractuels.",
@@ -787,7 +787,7 @@
           dataPoint2: "Production des rapports de diffusion dès le lancement, puis de bilans détaillés fondés sur l'analyse des KPI.",
           dataPoint3: "Paramétrage de plus de 20 campagnes display multiformats dans les outils d'ad serving.",
           dataPoint4: "Restitution des résultats de campagnes au pôle commercial, aux clients et à la régie.",
-          finTitle: "Traffic Manager / AdOps (Stage)",  // → finance.html
+          finTitle: "Traffic Manager (Stage)",  // → finance.html
           finCompany: "leboncoin, Adevinta · Régie publicitaire",
           finPoint1: "Suivi de plus de 20 campagnes simultanées et contrôle de l'atteinte, voire du dépassement, des objectifs contractuels.",
           finPoint2: "Mise en ligne de plus de 20 campagnes display multiformats conformément aux engagements pris auprès des annonceurs.",
@@ -1381,11 +1381,11 @@
         title1: "Master's student at emlyon, I work on digital marketing",
         title2: "from the numbers side.",
         summary:
-          "Three digital marketing internships: SEO and Meta and Google campaigns at KPN, social media at Engoo, and since 07/2026 traffic management (AdOps) at leboncoin in Paris. Before that, a bachelor's degree in languages and diplomacy in Taiwan and a semester at Paris 1. Now on a gap year before my M2, I am looking for a second six-month internship from January 2027.",
+          "Three digital marketing internships: SEO and Meta and Google campaigns at KPN, social media at Engoo, and since 07/2026 Traffic Manager at leboncoin in Paris. Before that, a bachelor's degree in languages and diplomacy in Taiwan and a semester at Paris 1. Now on a gap year before my M2, I am looking for a work-study position (“alternance”) from September 2027.",
         locationLabel: "Based in",
         locationValue: "Paris, France",
         availabilityLabel: "Available from",
-        availabilityValue: "01/2027 (6-month gap year internship)",
+        availabilityValue: "09/2027 (work-study, “alternance”)",
         ctaPrimary: "Contact me",
         ctaSecondary: "View my experience",
         cardName: "Yu‑Ting Tseng",
@@ -1881,7 +1881,7 @@
           "A selection of my experience in digital marketing, data analysis and project coordination.",
         leboncoin: {
           period: "07/2026 – 01/2027",
-          title: "Traffic Manager / AdOps",
+          title: "Traffic Manager",
           company: "leboncoin, Adevinta · Advertising Sales House",
           point1: "Set-up and deployment of 20+ multi-format display campaigns via ad serving tools.",
           point2: "Management and optimisation of 20+ simultaneous campaigns to meet and exceed contractual objectives.",
@@ -1895,7 +1895,7 @@
           dataPoint2: "Produce delivery reports from launch, then detailed end-of-campaign reviews based on KPI analysis.",
           dataPoint3: "Configure 20+ multi-format display campaigns in ad serving tools.",
           dataPoint4: "Report campaign results back to the sales team, clients and the sales house.",
-          finTitle: "Traffic Manager / AdOps (Internship)",
+          finTitle: "Traffic Manager (Internship)",
           finCompany: "leboncoin, Adevinta · Advertising Sales House",
           finPoint1: "Monitored 20+ simultaneous campaigns and checked that contractual objectives were met or exceeded.",
           finPoint2: "Launched 20+ multi-format display campaigns in line with the commitments made to advertisers.",
@@ -2483,11 +2483,11 @@
         title1: "emlyon 商學院碩士生，做數位行銷，",
         title2: "從數字那一端。",
         summary:
-          "三段數位行銷實習：KPN 的 SEO 與 Meta、Google 廣告投放，Engoo 的社群經營，以及 07/2026 起在巴黎 leboncoin 擔任 Traffic Manager / AdOps。在此之前於台灣完成語言與外交雙主修學士，並於巴黎第一大學交換一學期。目前處於 M2 前的間隔年，正在尋找 2027 年 1 月起、為期六個月的第二段實習。",
+          "三段數位行銷實習：KPN 的 SEO 與 Meta、Google 廣告投放，Engoo 的社群經營，以及 07/2026 起在巴黎 leboncoin 擔任 Traffic Manager。在此之前於台灣完成語言與外交雙主修學士，並於巴黎第一大學交換一學期。目前處於 M2 前的間隔年，正在尋找 2027 年 9 月起的學徒制工作（alternance）。",
         locationLabel: "現居地",
         locationValue: "法國巴黎",
-        availabilityLabel: "可實習起始日",
-        availabilityValue: "01/2027（6 個月間隔年實習）",
+        availabilityLabel: "可開始日期",
+        availabilityValue: "09/2027（學徒制 alternance）",
         ctaPrimary: "聯絡我",
         ctaSecondary: "查看我的經歷",
         cardName: "Yu‑Ting Tseng",
@@ -2964,7 +2964,7 @@
         subtitle: "數位行銷、數據分析與專案協調領域的精選工作經歷。",
         leboncoin: {
           period: "07/2026 – 01/2027",
-          title: "Traffic Manager / AdOps",
+          title: "Traffic Manager",
           company: "leboncoin, Adevinta · 廣告代理商",
           point1: "透過 ad serving 工具設定並上線 20+ 檔多格式 display 廣告活動。",
           point2: "同時管理並優化 20+ 檔廣告活動，達成並超越合約目標。",
@@ -2978,7 +2978,7 @@
           dataPoint2: "自上線起製作投放報告，再以 KPI 分析為基礎撰寫完整結案報告。",
           dataPoint3: "在 ad serving 工具中設定 20+ 檔多格式 display 廣告活動。",
           dataPoint4: "向業務部門、客戶與廣告平台回報廣告活動成果。",
-          finTitle: "Traffic Manager / AdOps（實習）",
+          finTitle: "Traffic Manager（實習）",
           finCompany: "leboncoin, Adevinta · 廣告代理商",
           finPoint1: "追蹤 20+ 檔同時進行的廣告活動，確認合約目標達成甚至超越。",
           finPoint2: "依照對廣告主的承諾，上線 20+ 檔多格式 display 廣告活動。",
@@ -4886,7 +4886,7 @@
       proofs: [
         {
           type: "Stage",
-          title: "Traffic Manager / AdOps – Mise en Ligne des Campagnes Display",
+          title: "Traffic Manager – Mise en Ligne des Campagnes Display",
           org: "leboncoin, Adevinta · Régie publicitaire",
           meta: [],
           points: ["Mise en ligne des campagnes display et suivi opérationnel de leur diffusion sur un portefeuille de campagnes."],
@@ -4901,7 +4901,7 @@
           data:      { text: "Source of the delivery data used to produce go-live reports and end-of-campaign reviews." },
         },
         proofs: [
-          { type: "Internship", title: "Traffic Manager / AdOps – Display Campaign Go-Live", org: "leboncoin, Adevinta · Advertising Sales House", meta: [], points: ["Launched display campaigns and monitored their delivery across a portfolio of campaigns."], actions: [{ label: "View experience", href: "#exp-leboncoin" }] },
+          { type: "Internship", title: "Traffic Manager – Display Campaign Go-Live", org: "leboncoin, Adevinta · Advertising Sales House", meta: [], points: ["Launched display campaigns and monitored their delivery across a portfolio of campaigns."], actions: [{ label: "View experience", href: "#exp-leboncoin" }] },
         ],
       },
     },
@@ -4915,7 +4915,7 @@
       proofs: [
         {
           type: "Stage",
-          title: "Traffic Manager / AdOps – Diffusion & Reporting des Campagnes",
+          title: "Traffic Manager – Diffusion & Reporting des Campagnes",
           org: "leboncoin, Adevinta · Régie publicitaire",
           meta: [],
           points: ["Suivi de la diffusion des campagnes display et production des rapports de mise en ligne et des bilans de campagnes."],
@@ -4930,7 +4930,7 @@
           data:      { text: "Extracting and consolidating delivery and performance data for go-live reports and end-of-campaign reviews." },
         },
         proofs: [
-          { type: "Internship", title: "Traffic Manager / AdOps – Campaign Delivery & Reporting", org: "leboncoin, Adevinta · Advertising Sales House", meta: [], points: ["Monitored display campaign delivery and produced go-live reports and end-of-campaign reviews."], actions: [{ label: "View experience", href: "#exp-leboncoin" }] },
+          { type: "Internship", title: "Traffic Manager – Campaign Delivery & Reporting", org: "leboncoin, Adevinta · Advertising Sales House", meta: [], points: ["Monitored display campaign delivery and produced go-live reports and end-of-campaign reviews."], actions: [{ label: "View experience", href: "#exp-leboncoin" }] },
         ],
       },
     },
@@ -4945,7 +4945,7 @@
       proofs: [
         {
           type: "Stage",
-          title: "Traffic Manager / AdOps – Suivi d'un Portefeuille de Campagnes",
+          title: "Traffic Manager – Suivi d'un Portefeuille de Campagnes",
           org: "leboncoin, Adevinta · Régie publicitaire",
           meta: [],
           points: ["Suivi de l'avancement et des échéances des campagnes display en lien avec les équipes commerciales."],
@@ -4961,7 +4961,7 @@
           finance:   { text: "Tracking deadlines and deliverables across a portfolio of campaigns, ensuring commitments made to advertisers are met." },
         },
         proofs: [
-          { type: "Internship", title: "Traffic Manager / AdOps – Campaign Portfolio Tracking", org: "leboncoin, Adevinta · Advertising Sales House", meta: [], points: ["Tracked the progress and deadlines of display campaigns together with the sales teams."], actions: [{ label: "View experience", href: "#exp-leboncoin" }] },
+          { type: "Internship", title: "Traffic Manager – Campaign Portfolio Tracking", org: "leboncoin, Adevinta · Advertising Sales House", meta: [], points: ["Tracked the progress and deadlines of display campaigns together with the sales teams."], actions: [{ label: "View experience", href: "#exp-leboncoin" }] },
         ],
       },
     },
@@ -4976,7 +4976,7 @@
       proofs: [
         {
           type: "Stage",
-          title: "Traffic Manager / AdOps – Coordination avec les Équipes Commerciales",
+          title: "Traffic Manager – Coordination avec les Équipes Commerciales",
           org: "leboncoin, Adevinta · Régie publicitaire",
           meta: [],
           points: ["Échanges quotidiens avec les équipes commerciales pour assurer la fluidité de la communication entre l'annonceur et la régie."],
@@ -4992,7 +4992,7 @@
           finance:   { text: "Daily interface with the sales teams, ensuring the reliability and traceability of the information shared with the client." },
         },
         proofs: [
-          { type: "Internship", title: "Traffic Manager / AdOps – Coordination with Sales Teams", org: "leboncoin, Adevinta · Advertising Sales House", meta: [], points: ["Daily exchanges with the sales teams to keep communication smooth between the advertiser and the sales house."], actions: [{ label: "View experience", href: "#exp-leboncoin" }] },
+          { type: "Internship", title: "Traffic Manager – Coordination with Sales Teams", org: "leboncoin, Adevinta · Advertising Sales House", meta: [], points: ["Daily exchanges with the sales teams to keep communication smooth between the advertiser and the sales house."], actions: [{ label: "View experience", href: "#exp-leboncoin" }] },
         ],
       },
     },

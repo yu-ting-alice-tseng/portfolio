@@ -5,10 +5,10 @@ const pf = h => 'portfolio-marketing.html' + h;
 
 window.UNIVERS = {
   soleil: {
-    id: 'contact', forme: 'contact', court: 'Yu‑Ting Tseng', chiffre: '01/2027', legende: 'disponible, stage de césure de 6 mois',
+    id: 'contact', forme: 'contact', court: 'Yu‑Ting Tseng', chiffre: '09/2027', legende: 'disponible, alternance',
     titre: 'Entrons en Contact', sur: 'Marketing 360 · Paris, France', photo: 'assets/profile.webp',
     texte: "Étudiante en Master en Gestion (Programme Grande École) à emlyon, je relie l'analyse et la création : je lis les données d'audience pour orienter les contenus, je conçois des visuels et des campagnes adaptés à chaque canal et je mesure chaque action pour l'ajuster.",
-    contact: [['Basée à', 'Paris, France'], ['Disponible à partir de', '01/2027 (stage de césure de 6 mois)'],
+    contact: [['Basée à', 'Paris, France'], ['Disponible à partir de', '09/2027 (alternance)'],
       ['Email', 'yuting.alice.tseng@gmail.com', 'mailto:yuting.alice.tseng@gmail.com'],
       ['LinkedIn', 'yu-ting-tseng-emlyon', 'https://www.linkedin.com/in/yu-ting-tseng-emlyon'],
       ['CV', 'Télécharger le CV (PDF)', 'assets/cv/CV_Yu-Ting_Tseng_Marketing_FR.pdf']]
