@@ -27,9 +27,10 @@ const lueur=document.createElement('canvas');lueur.width=lueur.height=128;{const
 const pos=k=>{const p=P[k][petit?1:0],u=petit?Math.min(W*.178,Ht*.086):Math.min(W*.098,Ht*.15);return{x:p[0]*W,y:p[1]*Ht,r:p[2]*u,i:p[3],f:p[4]}};
 const ang=()=>calme?0:performance.now()/90000;
 function spirale(e,p){const a=e.a+ang()*6.28*(e.g%2?-1:1),x=Math.cos(a)*e.r*p.r,y=Math.sin(a)*e.r*p.r*p.f;return[p.x+x*Math.cos(p.i)-y*Math.sin(p.i),p.y+x*Math.sin(p.i)+y*Math.cos(p.i)]}
+let zones=[]; // mots à l'écran : les étoiles s'y effacent
 let pts=[]; // étoiles du chapitre, à l'écran
 function cible(e,st,t){
- if(st.n=='chaos'||st.n=='contact'){let x=(e.x0*W+t*.0016*(1+e.s)+W)%W,y=e.y0*Ht*.8;const a=st.n=='chaos'&&e.g>=0?appel:0;if(a>.001){const q=spirale(e,P0[e.g]);x+=(q[0]-x)*a;y+=(q[1]-y)*a}const c=Math.abs(x/W-.5)<(petit?.48:.27);return[x,y,e.o*(e.vive?.9:1)*(c&&y>Ht*(st.n=='contact'?.1:.29)&&y<Ht*(st.n=='contact'?.72:.48)?.28:1)]}
+ if(st.n=='chaos'||st.n=='contact'){let x=(e.x0*W+t*.0016*(1+e.s)+W)%W,y=e.y0*Ht*.8;const a=st.n=='chaos'&&e.g>=0?appel:0;if(a>.001){const q=spirale(e,P0[e.g]);x+=(q[0]-x)*a;y+=(q[1]-y)*a}return[x,y,e.o*(e.vive?.9:1)*(zones.some(z=>x>z[0]&&x<z[1]&&y>z[2]&&y<z[3])?.25:1)]}
  if(st.n=='univers'){if(e.g<0)return[e.x0*W,e.y0*Ht*.8,e.o*.42];const q=spirale(e,P0[e.g]);return[q[0],q[1],e.o*(survol<0||survol==e.g?1:.38)]}
  if(st.g==e.g&&pts[e.it]){const a=pts[e.it],b=pts[(e.it+1)%pts.length]||a,l=e.it==pts.length-1?0:e.u;return[a.x+(b.x-a.x)*l,a.y+(b.y-a.y)*l,0,1]}
  return[e.x,e.y,0]}
@@ -57,19 +58,21 @@ function entree(i,k){const st=i.stats||(i.chiffre&&k!=5?[[i.chiffre,i.legende]]:
  if(i.groupes)d+=`<dl class="groupes">${i.groupes.map(p=>`<div>${p[0]==i.titre?'':`<dt>${esc(p[0])}</dt>`}<dd>${esc(p[1]).replace(/ · /g,', ')}</dd></div>`).join('')}</dl>`;
  const ids=i.oeuvres?i.oeuvres.map(o=>o[2]):i.lien?[i.lien[1]]:[];
  if(ids.length)d+=`<div class="liees">${ids.map(h=>{const id=h.split('#')[1],m=G[3].items.find(w=>EXPO_DE[w.id]==id);return m?oeuvre(m,0):''}).join('')}</div>`;
- return`<article class="entree${k==5?' comp':''}" data-id="${i.id}"><header><h2>${esc(i.titre)}</h2>${i.org?`<p>${esc(i.org)}</p>`:''}${i.dates?`<p class="quand">${esc(i.dates)}<br>${esc(i.lieu)}</p>`:''}</header><div>${d}</div></article>`}
+ return`<article class="entree${k==5?' comp':''}" data-id="${i.id}"><header><h2>${esc(i.titre).replace(' / ','\u00a0/ ')}</h2>${i.org?`<p>${esc(i.org)}</p>`:''}${i.dates?`<p class="quand">${esc(i.dates)}<br>${esc(i.lieu)}</p>`:''}</header><div>${d}</div></article>`}
 const suivants=k=>{const a=(k+5)%6,z=(k+1)%6;return`<nav class="voisins ch" aria-label="Chapitres"><button type="button" data-va="${G[a].ad}">← ${COURT[a]}</button><button type="button" data-va="${G[z].ad}">${COURT[z]} →</button></nav>`};
+// La phrase de l'ouverture : quatre fragments épars, qui viennent se ranger sur une ligne avec les étoiles
+const mots=(m,c)=>`<h1 class="${c}" tabindex="-1">${m.map((x,i)=>`<span class="m${i}">${x}</span>`).join(' ')}</h1>`;
 const V={
- chaos:()=>`<section class="ecran"><h1 class="v" tabindex="-1">Des milliers de données.<br>Aucun sens, pour l'instant.</h1><button class="geste" type="button" data-va="univers">Découvrir le parcours</button></section>`,
- univers:()=>`<section class="ecran" style="height:100%"><h1 class="v" tabindex="-1" style="--i:5">Je transforme les chiffres<br>en décisions de campagne.</h1>${G.map((g,k)=>{const p=P0[k],n=g.items.length;return`<button type="button" class="gal v" data-k="${k}" data-va="${g.ad}" style="--i:${16+k*2};left:${p.x}px;top:${p.y+ (petit?22:26)}px;width:${Math.max(p.r*2.1,petit?150:170)}px;height:${p.r*1.5+(petit?64:74)}px"><b>${esc(g.court||COURT[k])}</b><small>${n} ${NOMS[k]}</small></button>`}).join('')}</section>`,
+ chaos:()=>`<section class="ecran">${mots(['Des milliers','de <em>données.</em>','Aucun sens,',"pour l'instant."],'epars')}<button class="geste" type="button" data-va="univers">Découvrir le parcours</button></section>`,
+ univers:()=>`<section class="ecran" style="height:100%">${mots(['Je transforme','les chiffres','en <em>décisions</em>','de campagne.'],'range')}${G.map((g,k)=>{const p=P0[k],n=g.items.length;return`<button type="button" class="gal v" data-k="${k}" data-va="${g.ad}" style="--i:${16+k*2};left:${p.x}px;top:${p.y+ (petit?22:26)}px;width:${Math.max(p.r*2.1,petit?150:170)}px;height:${p.r*1.5+(petit?64:74)}px"><b>${esc(g.court||COURT[k])}</b><small>${n} ${NOMS[k]}</small></button>`}).join('')}</section>`,
  chap:k=>{const g=G[k],f=forme(g.items.length);
-  const t=`<h1 class="v" tabindex="-1">${esc(g.nom)}</h1><p class="sous v" style="--i:1">${k==3?'<span class="fam">Analyse & Stratégie</span> <span class="fam cr">Création & Activation</span>'.replace(/&/g,'&amp;'):esc(g.desc)}</p>`;
+  const t=`<div class="titre"><h1 class="v" tabindex="-1">${esc(g.nom)}</h1><p class="sous v" style="--i:1">${k==3?'<span class="fam">Analyse & Stratégie</span> <span class="fam cr">Création & Activation</span>'.replace(/&/g,'&amp;'):esc(g.desc)}</p></div>`;
   if(k==3)return`<section class="ecran">${t}<div class="oeuvres">${g.items.map((i,j)=>oeuvre(i,j)).join('')}</div></section>`;
   const l=`min(${n2(90/Math.max(3,g.items.length))}%,300px)`;
   return`<section class="ecran chapitre">${t}<nav class="const" aria-label="Sommaire"><svg aria-hidden="true"></svg>${g.items.map((i,j)=>`<button type="button" class="et v${j%2?' haut':''}" data-va="${g.ad}/${i.id}" style="--i:${3+j};left:${n2(f[j].x*100)}%;top:${n2(f[j].y*100)}%;width:${l}"><b>${esc(i.court)}</b></button>`).join('')}</nav></section><div class="corps v" style="--i:4">${g.items.map(i=>entree(i,k)).join('')}${suivants(k)}</div>`},
- contact:()=>`<section class="ecran"><img class="moi v" src="univers/portrait.webp" alt="Portrait de Yu-Ting Tseng" width="112" height="140"><h1 class="v" tabindex="-1">${esc(S.titre)}</h1><p class="sous v" style="--i:1">${esc(S.texte)}</p><dl class="contact v" style="--i:3">${S.contact.map(c=>`<div><dt>${esc(c[0])}</dt><dd>${c[2]?`<a href="${c[2]}"${c[0]=='CV'?' download':' target="_blank" rel="noopener"'}>${esc(c[1])}</a>`:esc(c[1])}</dd></div>`).join('')}</dl><p class="credit">Photo de Paris : <a href="https://www.flickr.com/photos/81894496@N06/9898896496" target="_blank" rel="noopener">Boris Dzhingarov</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.fr" target="_blank" rel="noopener">CC BY 2.0</a>, retouchée</p></section>`,
+ contact:()=>`<section class="ecran joindre"><div><h1 class="v" tabindex="-1">${esc(S.titre)}</h1><p class="sous v" style="--i:1">${esc(S.texte)}</p></div><img class="moi v" style="--i:2" src="univers/portrait.webp" alt="Portrait de Yu-Ting Tseng" width="168" height="210"><dl class="contact v" style="--i:3">${S.contact.map(c=>`<div><dt>${esc(c[0])}</dt><dd>${c[2]?`<a href="${c[2]}"${c[0]=='CV'?' download':' target="_blank" rel="noopener"'}>${esc(c[1])}</a>`:esc(c[1])}</dd></div>`).join('')}</dl><p class="credit">Photo de Paris : <a href="https://www.flickr.com/photos/81894496@N06/9898896496" target="_blank" rel="noopener">Boris Dzhingarov</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.fr" target="_blank" rel="noopener">CC BY 2.0</a>, retouchée</p></section>`,
  fiche:(k,j)=>{const g=G[k],i=g.items[j],x=EXPOS.find(e=>e.id==EXPO_DE[i.id]);
-  const tete=`<section class="tete"><h1 class="v" tabindex="-1">${esc(i.titre)}</h1><p class="chif v" style="--i:2">${esc(i.sur.replace(/^\d+ · /,''))}</p></section>`;
+  const tete=`<section class="tete titre"><h1 class="v" tabindex="-1">${esc(i.titre)}</h1><p class="sous v" style="--i:1">${esc(i.sur.replace(/^\d+ · /,''))}</p></section>`;
   const st=(x&&x.stats&&x.stats.length?x.stats:i.stats)||(i.chiffre?[[i.chiffre,i.legende]]:[]);
   let c='';
   if(x)c+=`<p class="resume">${esc(x.resume)}</p>`;
@@ -96,7 +99,11 @@ function aller(st,premier){
  $('#retour').classList.toggle('non',st.n=='chaos');$('#ou').textContent=st.n=='fiche'?COURT[st.g]:st.n=='univers'?'Retour':'Le ciel';
  document.title=(st.n=='fiche'?G[st.g].items[st.i].court:st.n=='chap'?G[st.g].nom:st.n=='contact'?'Contact':'Marketing')+' · Yu-Ting Tseng';
  placer();const moi=etat;
+ const av=st.n=='univers'&&!calme?[...vue.querySelectorAll('.epars span')].map(e=>e.getBoundingClientRect()):[];
  setTimeout(()=>{if(etat!=moi)return;vue.innerHTML=V[st.n](st.g,st.i);vue.scrollTop=0;placer();
+  zones=jour?[]:[...vue.querySelectorAll(st.n=='contact'?'h1,.sous,.contact,.moi':'h1 span')].map(e=>{const r=e.getBoundingClientRect();return[r.left-26,r.right+26,r.top-10,r.bottom+10]});
+  if(av.length)vue.querySelectorAll('.range span').forEach((e,i)=>{const r=e.getBoundingClientRect(),a=av[i];e.animate([{translate:`${a.left-r.left}px ${a.top-r.top}px`,opacity:0},{opacity:1,offset:.28},{translate:'0 0',opacity:1}],{duration:2300,delay:i*90,easing:'cubic-bezier(.5,.02,.12,1)',fill:'backwards'})});
+
   const an=calme?[]:[...vue.querySelectorAll('.v')];an.forEach(e=>e.style.animationName='none');tracer();an.forEach(e=>e.style.animationName='');if(st.n=='chap'&&st.i!=null){versEntree(st.i,1);const y=vue.scrollTop;document.fonts.ready.then(()=>setTimeout(()=>{if(etat==moi&&Math.abs(vue.scrollTop-y)<3)versEntree(st.i,1)},250))}
   vue.classList.remove('part');anime();if(!premier)vue.querySelector('h1').focus({preventScroll:true})},premier||calme?0:380)}
 // Étoile du sommaire : on descend jusqu'à l'entrée, sans changer de page
