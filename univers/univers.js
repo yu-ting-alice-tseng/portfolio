@@ -13,19 +13,20 @@ window.UNIVERS = {
       ['LinkedIn', 'yu-ting-tseng-emlyon', 'https://www.linkedin.com/in/yu-ting-tseng-emlyon'],
       ['CV', 'Télécharger le CV (PDF)', 'assets/cv/CV_Yu-Ting_Tseng_Marketing_FR.pdf']]
   },
-  // Présentation de la page d'accueil : tout le parcours en une lecture
-  profil: {
-    texte: "Étudiante en Master en Gestion à emlyon, je relie l'analyse et la création : je lis les données, je vérifie les hypothèses et je traduis les chiffres en recommandations concrètes.",
-    faits: [['Formation', 'Master à emlyon, Bachelor à NCCU (Taipei), échange à Paris 1 Panthéon-Sorbonne', 'education'], ['Expérience', 'AdOps chez leboncoin, SEO et publicité chez KPN, social media chez Engoo', 'experience'],
-      ['Outils', 'Excel (TOSA 950/1000), Power BI, Python, R', 'skills/c-data'], ['Langues', 'Français C1, anglais C1, japonais N1, mandarin', 'skills/c-lang'],
-      ['Disponible', '01/2027, stage de césure de 6 mois', 'contact']]
-  },
+  // Présentation de la page d'accueil : une information par ligne, [texte, adresse]
+  profil: [
+    ['Formation', ['Master en Gestion, emlyon', 'education/emlyon'], ['Échange en Science Politique, Paris 1', 'education/paris1']],
+    ['Expérience', ['Traffic Manager, leboncoin', 'experience/leboncoin'], ['Assistante de Recherche, NCCU', 'experience/recherche']],
+    ['Outils', ['Excel (TOSA 950/1000)', 'skills/c-data'], ['Power BI', 'skills/c-data'], ['Python', 'skills/c-data'], ['R', 'skills/c-data']],
+    ['Langues', ['Français (DALF C1)', 'skills/c-lang'], ['Anglais (C1)', 'skills/c-lang'], ['Japonais (JLPT N1)', 'skills/c-lang'], ['Mandarin (langue maternelle)', 'skills/c-lang']],
+    ['Disponible', ['09/2027, en alternance', 'contact']]
+  ],
   galaxies: [
   { id: 'experiences', nom: 'Expériences Professionnelles', court: 'Expériences',
     desc: 'Social media, performance marketing, création de contenu et engagement communautaire.',
     items: [
-    { id: 'leboncoin', apercu: "Traffic Manager / AdOps", forme: 'leboncoin', court: 'leboncoin', chiffre: '20+', legende: 'campagnes display simultanées',
-      titre: 'Traffic Manager / AdOps', org: 'leboncoin, Adevinta · Régie publicitaire', dates: '07/2026 – 01/2027', lieu: 'Paris · France',
+    { id: 'leboncoin', apercu: "Traffic Manager", forme: 'leboncoin', court: 'leboncoin', chiffre: '20+', legende: 'campagnes display simultanées',
+      titre: 'Traffic Manager', org: 'leboncoin, Adevinta · Régie publicitaire', dates: '07/2026 – 01/2027', lieu: 'Paris · France',
       puces: ["Mise en ligne de campagnes display multiformats dans les outils d'ad serving et optimisation de leur diffusion pour atteindre et dépasser les objectifs contractuels.",
         "Rapports de diffusion et bilans détaillés avec analyse des KPI.",
         "Interface entre le pôle commercial, les clients et la régie."] },

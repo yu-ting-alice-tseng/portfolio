@@ -84,7 +84,7 @@ const mots=(m,c)=>`<h1 class="${c}" tabindex="-1">${m.map((x,i)=>`<span class="m
 const melange=(a,b)=>'#'+[1,3,5].map(i=>Math.round((parseInt(a.substr(i,2),16)+parseInt(b.substr(i,2),16))/2).toString(16).padStart(2,'0')).join('');
 const paliers=k=>PALIERS[G[k].items.length].map(id=>Object.assign([...ALT[id]],{id}));
 // Présentation : qui, quoi, où, en une lecture ; chaque ligne mène à son chapitre
-const profil=()=>`<div class="profil"><p class="v" style="--i:12">${esc(U.profil.texte)}</p><ul>${U.profil.faits.map((f,i)=>`<li class="v" style="--i:${14+i}"><button type="button" data-va="${f[2]}"><span>${esc(f[0])}</span> <b>${esc(f[1])}</b></button></li>`).join('')}</ul></div>`;
+const profil=()=>`<dl class="profil">${U.profil.map(([t,...l],i)=>`<div class="v" style="--i:${12+i*2}"><dt>${esc(t)}</dt>${l.map(x=>`<dd><button type="button" data-va="${x[1]}"><b>${esc(x[0])}</b></button></dd>`).join('')}</div>`).join('')}</dl>`;
 const galaxies=()=>G.map((g,k)=>{const p=P0[k],n=nbE(g);return`<button type="button" class="gal v" data-k="${k}" data-va="${g.ad}" style="--i:${16+k*2};left:${p.x}px;top:${p.y+ (petit?22:26)}px;width:${Math.max(p.r*2.1,petit?150:170)}px;height:${p.r*1.5+(petit?64:74)}px"><b>${esc(g.court||COURT[k])}</b><small>${n} ${NOMS[k]}</small></button>`}).join('');
 // Téléphone : les galaxies se posent sous la présentation, la page défile
 function ranger(){if(etat.n!='univers'||!petit)return;const r=vue.querySelector('.profil');bas0=r.offsetTop+r.offsetHeight;P0=G.map((_,k)=>pos(k));const c=vue.querySelector('.gals');c.innerHTML=galaxies();c.style.height=Math.min(W*1.75,760)+40+Ht*.13+'px'}
