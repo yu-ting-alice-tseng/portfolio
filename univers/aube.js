@@ -5,14 +5,14 @@ const TXT={
 fr:{loc:'fr-FR',alt:{orbite:'Orbite de la Station spatiale',aurore:'Aurores boréales',strato:'Stratosphère',nuages:'Au-dessus des nuages',survol:"Paris vu d'avion",toits:'Dôme des Invalides'},
  chaos:['Des milliers','de <em>données.</em>','Aucun sens,',"pour l'instant."],ordre:['Je révèle','les <em>tendances</em>','qui éclairent','les décisions.'],
  geste:'Découvrir le parcours',noms:['postes','projets','écoles','domaines','engagements'],familles:['Analyse & Stratégie','Création & Activation'],
- ciel:'Le ciel',retour:'Retour',remonter:'Remonter au ciel ↑',chapitres:'Chapitres',sommaire:'Sommaire',images:'Images du projet',avant:'Précédente',apres:'Suivante',portrait:'Portrait de Yu-Ting Tseng',
+ ciel:'Le ciel',retour:'Retour',profil:'Profil',remonter:'Remonter au ciel ↑',chapitres:'Chapitres',sommaire:'Sommaire',images:'Images du projet',avant:'Précédente',apres:'Suivante',portrait:'Portrait de Yu-Ting Tseng',
  credit:'Photos recadrées et retouchées : NASA (orbite, aurores) ; ',et:' et ',pv:' ; ',deed:'fr',
  fermer:'Fermer',loupe:'Image agrandie',nav:'Navigation principale',cv:'assets/cv/CV_Yu-Ting_Tseng_Marketing_FR.pdf',cvTitre:'Télécharger le CV (PDF)',autre:['EN','English version','en'],
  desc:'Portfolio Marketing de Yu-Ting Tseng – social media, content, performance et créativité.'},
 en:{loc:'en-GB',alt:{orbite:'Orbit of the Space Station',aurore:'Northern lights',strato:'Stratosphere',nuages:'Above the clouds',survol:'Paris from a plane',toits:'Dome of Les Invalides'},
  chaos:['Thousands of','<em>data</em> points.','No meaning,','for now.'],ordre:['I reveal','the <em>trends</em>','that inform','decisions.'],
  geste:'Discover my background',noms:['roles','projects','schools','areas','activities'],familles:['Analytics & Strategy','Creative & Activation'],
- ciel:'The sky',retour:'Back',remonter:'Back up to the sky ↑',chapitres:'Chapters',sommaire:'Contents',images:'Project images',avant:'Previous',apres:'Next',portrait:'Portrait of Yu-Ting Tseng',
+ ciel:'The sky',retour:'Back',profil:'Profile',remonter:'Back up to the sky ↑',chapitres:'Chapters',sommaire:'Contents',images:'Project images',avant:'Previous',apres:'Next',portrait:'Portrait of Yu-Ting Tseng',
  credit:'Photos cropped and retouched: NASA (orbit, northern lights); ',et:' and ',pv:'; ',deed:'en',
  fermer:'Close',loupe:'Enlarged image',nav:'Main navigation',cv:'assets/cv/CV_Yu-Ting_Tseng_Marketing_EN.pdf',cvTitre:'Download CV (PDF)',autre:['FR','Version française','fr'],
  desc:"Yu-Ting Tseng's Marketing Portfolio – social media, content, performance and creativity."}};
@@ -27,7 +27,7 @@ const esc=s=>nb(String(s??'')).replace(/&/g,'&amp;').replace(/</g,'&lt;').replac
 function langue(l){L0=l;T=TXT[l];const en=l=='en';U=en?UNIVERS_EN:UNIVERS;G=U.galaxies;S=U.soleil;X=en?EXPOS_EN:EXPOS;EX=en?EXPO_EXTRA_EN:EXPO_EXTRA;
  // Adresses publiques de chaque chapitre (liens déjà partagés : ne pas les changer)
  ['experience','portfolio','education','skills','extracurricular'].forEach((a,k)=>G[k].ad=a);
- document.documentElement.lang=l;$('meta[name=description]').content=T.desc;$('header nav').setAttribute('aria-label',T.nav);const c=$('#cv');c.href=T.cv;c.title=T.cvTitre;
+ document.documentElement.lang=l;$('meta[name=description]').content=T.desc;$('header nav').setAttribute('aria-label',T.nav);const c=$('#cv');c.href=T.cv;$('#profil').textContent=T.profil;c.title=T.cvTitre;
  const b=$('#langue');b.textContent=T.autre[0];b.title=T.autre[1];b.setAttribute('aria-label',T.autre[1]);b.lang=T.autre[2];$('#loupe').setAttribute('aria-label',T.loupe);$('#loupe button').textContent=T.fermer}
 langue(L0);
 // La descente : chaque entrée d'un chapitre est un palier, de l'espace aux toits de Paris
@@ -49,7 +49,7 @@ const H={nuit:['#0b0e16','#2f2d38'],
  portfolio:['#e9edef','#faf8f2','#35546a','#faf8f2'],formation:['#ead7b6','#faeac9','#85561c','#faf3e4'],competences:['#c9c9da','#f0dfda','#57527e','#f4eff0']};
 const ciels={};for(const k in H){const d=document.createElement('div');d.style.background=`linear-gradient(${H[k][0]},${H[k][1]} 66%)`;$('#ciels').append(d);ciels[k]=d}
 // Galaxies : autant de bras que d'entrées [x, y, taille, inclinaison, aplatissement] ; ordinateur, puis téléphone
-const P=[[[.505,.405,.95,-.3,.5],[.27,.17,1,-.3,.55]],[[.71,.44,1.15,.35,.52],[.72,.35,1.05,.35,.55]],[[.6,.665,.72,-.55,.5],[.26,.52,.8,-.55,.5]],[[.905,.415,.92,.12,.55],[.72,.69,.95,.12,.55]],[[.815,.66,.82,.25,.5],[.28,.86,.9,.25,.5]]];
+const P=[[[.15,.62,.94,-.3,.5],[.27,.17,1,-.3,.55]],[[.35,.515,1.08,.35,.52],[.72,.35,1.05,.35,.55]],[[.525,.69,.68,-.55,.5],[.26,.52,.8,-.55,.5]],[[.695,.535,.86,.12,.55],[.72,.69,.95,.12,.55]],[[.87,.655,.8,.25,.5],[.28,.86,.9,.25,.5]]];
 // Invitation : les étoiles se penchent vers leur galaxie (un souffle régulier, davantage quand la souris bouge)
 let appel=0,vise=0;const souffle=t=>{const s=(t-t0)/1000-1.6;return calme||s<0?0:Math.pow(Math.max(0,Math.sin(s*1.25)),2)*.085};
 let W,Ht,petit,etat={n:'chaos'},prec=null,t0=0,survol=-1,raf=0;
@@ -65,7 +65,7 @@ const lueur=document.createElement('canvas');lueur.width=lueur.height=128;{const
 const pos=k=>{const p=P[k][petit?1:0],u=petit?Math.min(W*.19,90):Math.min(W*.085,Ht*.14);return{x:p[0]*W,y:petit?bas0+p[1]*Math.min(W*1.75,760):p[1]*Ht,r:p[2]*u,i:p[3],f:p[4]}};
 const ang=()=>calme?0:performance.now()/90000;
 function spirale(e,p){const a=e.a+ang()*6.28*(e.g%2?-1:1),x=Math.cos(a)*e.r*p.r,y=Math.sin(a)*e.r*p.r*p.f;return[p.x+x*Math.cos(p.i)-y*Math.sin(p.i),p.y+x*Math.sin(p.i)+y*Math.cos(p.i)]}
-let bas0=0;// téléphone : bas de la présentation, sous laquelle se rangent les galaxies
+let bas0=0;// téléphone : bas des repères, sous lesquels se rangent les galaxies
 const dy=()=>etat.n=='univers'?vue.scrollTop:0;
 let zones=[]; // mots à l'écran : les étoiles s'y effacent
 function cible(e,st,t){
@@ -108,14 +108,15 @@ const suivants=k=>{const a=(k+G.length-1)%G.length,z=(k+1)%G.length;return`<nav 
 const mots=(m,c)=>`<h1 class="${c}" tabindex="-1">${m.map((x,i)=>`<span class="m${i}">${x}</span>`).join(' ')}</h1>`;
 const melange=(a,b)=>'#'+[1,3,5].map(i=>Math.round((parseInt(a.substr(i,2),16)+parseInt(b.substr(i,2),16))/2).toString(16).padStart(2,'0')).join('');
 const paliers=k=>PALIERS[G[k].items.length].map(id=>Object.assign([ALT[id][0],T.alt[id],...ALT[id].slice(1)],{id}));
-// Présentation : qui, quoi, où, en une lecture ; chaque ligne mène à son chapitre
+// Trois repères sous la phrase (formation, poste, disponibilité) ; la présentation complète vient en descendant, chaque ligne mène à son chapitre
+const reperes=()=>`<p class="reperes v" style="--i:11">${[0,1,4].map(k=>{const[t,x]=U.profil[k];return`<button type="button" data-va="${x[1]}">${k==4?`<span>${esc(t)}</span> `:''}<b>${esc(x[0])}</b></button>`}).join('')}</p>`;
 const profil=()=>`<div class="profil"><img class="moi v" style="--i:11" src="univers/portrait.webp" alt="${T.portrait}" width="413" height="531"><dl>${U.profil.map(([t,...l],i)=>`<div class="v" style="--i:${12+i*2}"><dt>${esc(t)}</dt>${l.map(x=>`<dd><button type="button" data-va="${x[1]}"><b>${esc(x[0])}</b></button></dd>`).join('')}</div>`).join('')}</dl></div>`;
 const galaxies=()=>G.map((g,k)=>{const p=P0[k],n=nbE(g);return`<button type="button" class="gal v" data-k="${k}" data-va="${g.ad}" style="--i:${16+k*2};left:${p.x}px;top:${p.y+ (petit?22:26)}px;width:${Math.max(p.r*2.1,petit?150:170)}px;height:${p.r*1.5+(petit?64:74)}px"><b>${esc(g.court)}</b><small>${n} ${T.noms[k]}</small></button>`}).join('');
-// Téléphone : les galaxies se posent sous la présentation, la page défile
-function ranger(){if(etat.n!='univers'||!petit)return;const r=vue.querySelector('.profil');bas0=r.offsetTop+r.offsetHeight;P0=G.map((_,k)=>pos(k));const c=vue.querySelector('.gals');c.innerHTML=galaxies();c.style.height=Math.min(W*1.75,760)+40+Ht*.13+'px'}
+// Téléphone : les galaxies se posent sous les repères
+function ranger(){if(etat.n!='univers'||!petit)return;const r=vue.querySelector('.reperes');bas0=r.offsetTop+r.offsetHeight;P0=G.map((_,k)=>pos(k));const c=vue.querySelector('.gals');c.innerHTML=galaxies();c.style.height=Math.min(W*1.75,760)+50+'px'}
 const V={
  chaos:()=>`<section class="ecran">${mots(T.chaos,'epars')}<button class="geste" type="button" data-va="univers">${T.geste}</button></section>`,
- univers:()=>`<section class="ecran" style="height:100%">${mots(T.ordre,'range')}${profil()}<div class="gals">${galaxies()}</div></section>`,
+ univers:()=>`<section class="ecran ciel0">${mots(T.ordre,'range')}${reperes()}<div class="gals">${galaxies()}</div></section><section class="qui">${profil()}</section>`,
  chap:k=>{const g=G[k];
   const t=`<div class="titre"><h1 class="v" tabindex="-1">${esc(g.nom)}</h1><p class="sous v" style="--i:1">${k==PF?`<span class="fam">${esc(T.familles[0])}</span> <span class="fam cr">${esc(T.familles[1])}</span>`:esc(g.desc)}</p></div>`;
   if(k==PF)return`<section class="ecran">${t}<div class="oeuvres">${g.items.map((i,j)=>oeuvre(i,j)).join('')}</div></section>`;
@@ -141,7 +142,7 @@ const V={
   return tete+`<div class="corps v" style="--i:3">${c}</div>`}
 };
 const oeuvre=(i,j)=>`<button type="button" class="oe v${i.id=='p-penwards'?'':' clair'}${i.cat[0]=='C'?' cr':''}" data-va="portfolio/${i.id}" style="--i:${4+j}"><span><img src="${i.image}" alt=""></span><b>${esc(i.court)}</b><small>${esc((i.chiffre?i.chiffre+' ':'')+i.legende)}</small><small class="outils">${esc(i.outils.join(', '))}</small></button>`;
-function lire(h){h=decodeURIComponent(h.replace(/^#/,''));if(!h)return{n:'chaos'};if(h=='univers'||h=='contact')return{n:h};if(h.startsWith('volunteer'))h='extracurricular/benevolat';const[a,b]=h.split('/'),g=G.findIndex(x=>x.ad==a||x.id==a);if(g<0)return{n:'chaos'};if(!b)return{n:'chap',g};const i=G[g].items.findIndex(x=>x.id==b);return i<0?{n:'chap',g}:g==PF?{n:'fiche',g,i}:{n:'chap',g,i}}
+function lire(h){h=decodeURIComponent(h.replace(/^#/,''));if(!h)return{n:'chaos'};if(h=='profil')return{n:'univers',bas:1};if(h=='univers'||h=='contact')return{n:h};if(h.startsWith('volunteer'))h='extracurricular/benevolat';const[a,b]=h.split('/'),g=G.findIndex(x=>x.ad==a||x.id==a);if(g<0)return{n:'chaos'};if(!b)return{n:'chap',g};const i=G[g].items.findIndex(x=>x.id==b);return i<0?{n:'chap',g}:g==PF?{n:'fiche',g,i}:{n:'chap',g,i}}
 function titre(){const st=etat;$('#ou').textContent=st.n=='fiche'?G[st.g].court:st.n=='univers'?T.retour:T.ciel;
  document.title=(st.n=='fiche'?G[st.g].items[st.i].court:st.n=='chap'?G[st.g].nom:st.n=='contact'?'Contact':'Marketing')+' · Yu-Ting Tseng';}
 const zone=()=>{zones=etat.g!=null&&etat.g==PF?[]:[...vue.querySelectorAll(etat.n=='contact'?'h1,.sous,.contact,.moi':'h1 span')].map(e=>{const r=e.getBoundingClientRect();return[r.left-26,r.right+26,r.top-10,r.bottom+10]})};
@@ -153,7 +154,7 @@ function aller(st,premier){
  $('#retour').classList.toggle('non',st.n=='chaos');titre();
  ville.style.transition='';placer();const moi=etat;
  const av=st.n=='univers'&&!calme?[...vue.querySelectorAll('.epars span')].map(e=>e.getBoundingClientRect()):[];
- setTimeout(()=>{if(etat!=moi)return;vue.innerHTML=V[st.n](st.g,st.i);vue.scrollTop=0;ranger();placer();
+ setTimeout(()=>{if(etat!=moi)return;vue.innerHTML=V[st.n](st.g,st.i);vue.scrollTop=0;ranger();if(st.bas)versProfil(1);placer();
   zone();
   if(av.length)vue.querySelectorAll('.range span').forEach((e,i)=>{const r=e.getBoundingClientRect(),a=av[petit?i:[0,2,1,3][i]];e.animate([{translate:`${a.left-r.left}px ${a.top-r.top}px`,opacity:0},{opacity:1,offset:.28},{translate:'0 0',opacity:1}],{duration:2300,delay:i*90,easing:'cubic-bezier(.5,.02,.12,1)',fill:'backwards'})});
 
@@ -161,7 +162,8 @@ function aller(st,premier){
   descend();vue.classList.remove('part');anime();if(!premier)vue.querySelector('h1').focus({preventScroll:true})},premier||calme?0:380)}
 // Étoile du sommaire : on descend jusqu'à l'entrée, sans changer de page
 const versEntree=(i,net)=>{const e=vue.querySelectorAll('.palier')[i+1];if(e)vue.scrollTo({top:e.offsetTop+e.querySelector('.texte').offsetTop-Ht*.15,behavior:net||calme?'instant':'smooth'})};
-const va=h=>{const n=lire(h);if(n.n=='chap'&&etat.n=='chap'&&n.g==etat.g&&n.i!=null){try{history.replaceState(null,'',adresse(h))}catch(e){}etat.i=n.i;versEntree(n.i);return}if('#'+h==location.hash)return;try{history.pushState(null,'',adresse(h))}catch(e){location.hash=h}aller(lire(h))};
+const versProfil=net=>vue.scrollTo({top:vue.querySelector('.qui').offsetTop,behavior:net||calme?'instant':'smooth'});
+const va=h=>{const n=lire(h);if(n.n=='univers'&&etat.n=='univers'){try{history.replaceState(null,'',adresse(h))}catch(e){}if(n.bas)versProfil();else vue.scrollTo({top:0,behavior:calme?'instant':'smooth'});return}if(n.n=='chap'&&etat.n=='chap'&&n.g==etat.g&&n.i!=null){try{history.replaceState(null,'',adresse(h))}catch(e){}etat.i=n.i;versEntree(n.i);return}if('#'+h==location.hash)return;try{history.pushState(null,'',adresse(h))}catch(e){location.hash=h}aller(lire(h))};
 // Changer de langue sur place : même chapitre, même palier, même hauteur de lecture
 function basculer(){const P=[...vue.querySelectorAll('.palier')],y=vue.scrollTop;let i=0;P.forEach((e,j)=>{if(e.offsetTop<=y+1)i=j});const q=P.length?(y-P[i].offsetTop)/P[i].offsetHeight:y/Math.max(1,vue.scrollHeight-Ht);
  langue(L0=='fr'?'en':'fr');memo(L0);try{history.replaceState(null,'',adresse(location.hash.slice(1)))}catch(e){}
@@ -175,7 +177,7 @@ const ferme=()=>{const l=$('#loupe');if(l.hidden)return false;l.hidden=true;l.b?
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!ferme()&&etat.n!='chaos')monter();if(e.key=='Tab'&&!$('#loupe').hidden)e.preventDefault()});
 addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' ','Enter'].includes(e.key)&&etat.n=='chaos'&&!e.target.closest('button,a')){e.preventDefault();ordre()}});
 addEventListener('popstate',()=>{try{history.replaceState(null,'',adresse(location.hash.slice(1)))}catch(e){}aller(lire(location.hash))});
-const ordre=()=>{if(etat.n=='chaos')va('univers')};addEventListener('wheel',e=>{if(e.deltaY>3)ordre()},{passive:true});
+let garde=0;const ordre=()=>{if(etat.n=='chaos'){garde=performance.now()+1900;va('univers')}};addEventListener('wheel',e=>{if(e.deltaY>3)ordre();if(etat.n=='univers'&&performance.now()<garde)e.preventDefault()},{passive:false});
 let ty=0;addEventListener('touchstart',e=>ty=e.touches[0].clientY,{passive:true});addEventListener('touchmove',e=>{if(ty-e.touches[0].clientY>40)ordre()},{passive:true});
 vue.addEventListener('mouseover',e=>{const g=e.target.closest('.gal');survol=g?+g.dataset.k:-1});let tv;addEventListener('mousemove',()=>{if(etat.n!='chaos'||calme)return;vise=.16;clearTimeout(tv);tv=setTimeout(()=>vise=0,450)},{passive:true});vue.addEventListener('focusin',e=>{const g=e.target.closest('.gal');if(g)survol=+g.dataset.k});
 // Pendant la descente : l'altitude se compte en direct, l'en-tête suit la lumière du palier
