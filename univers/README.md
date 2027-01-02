@@ -3,6 +3,7 @@
 En ligne depuis le 16/11/2026 : `marketing.html` (structure et styles). L'ancienne page est `marketing-cv.html`.
 
 - `univers.js` et `univers.en.js` : contenu des galaxies en français et en anglais (mêmes identifiants, même ordre ; modifier les deux ensemble)
+- `courts.js` : textes courts des pages projet, FR et EN (titre et phrase de chaque image, recommandations)
 - `aube.js` : moteur (ciel en désordre, galaxies, chapitres, fiches, adresses, changement de langue) ; textes d'interface FR / EN dans la table `TXT`
 - `aube.css` : styles de la page
 - `expos.js` et `expos.en.js` : contenu des projets, extrait de `portfolio-marketing.html` par `tools/build-expos.js` (ne pas modifier à la main)
