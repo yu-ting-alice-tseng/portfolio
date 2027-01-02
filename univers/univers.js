@@ -153,7 +153,7 @@ window.UNIVERS = {
 /* Espaces insécables du français (« 93,3 % », « 3 250 € ») */
 window.EXPO_DE = { 'p-dash':'engoo-dashboard', 'p-weekly':'engoo-weekly', 'p-yolo':'aiesec-yolo', 'p-sora':'sora-education', 'p-guzheng':'guzheng-facebook', 'p-sephora':'bcg-beaute', 'p-beaute':'maison-beaute' };
 window.EXPO_EXTRA = { 'engoo-dashboard': [{ type:'salle', parts:[{ t:'Le Dashboard Excel', p:[] }], imgs:['assets/Engoo_Excel/Engoo Dashboard_FR.webp'] }], 'guzheng-facebook': [{ type:'salle', parts:[{ t:'Affiche de Recrutement', p:[] }], imgs:['assets/guzheng-club-recruitment-poster.webp'] }, { type:'salle', parts:[{ t:'Réunion de Fin de Semestre', p:[] }], imgs:['assets/guzheng-club-year-end-gathering.webp'] }] };
-window.nb = s => String(s).replace(/(\d) (?=\d{3}\b)/g, '$1 ').replace(/(\d) (%|€)/g, '$1 $2');
+window.nb = s => String(s).replace(/(\d) (?=\d{3}\b)/g, '$1 ').replace(/(\d) (%|€)/g, '$1 $2').replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
 
 /* Fiche de lecture */
 window.rendreChapitre = function (c) {

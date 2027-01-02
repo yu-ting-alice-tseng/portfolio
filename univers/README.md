@@ -4,6 +4,7 @@ En ligne depuis le 16/11/2026 : `marketing.html` (structure et styles). L'ancien
 
 - `univers.js` et `univers.en.js` : contenu des galaxies en français et en anglais (mêmes identifiants, même ordre ; modifier les deux ensemble)
 - `courts.js` : textes courts des pages projet, FR et EN (titre et phrase de chaque image, recommandations)
+- `constellations.js` : graphiques du portfolio dessinés par les étoiles (figures, repères FR / EN) ; `etoiles.js` : leurs données, écrites par `tools/build-etoiles.py`.
 - `aube.js` : moteur (ciel en désordre, galaxies, chapitres, fiches, adresses, changement de langue) ; textes d'interface FR / EN dans la table `TXT`
 - `aube.css` : styles de la page
 - `expos.js` et `expos.en.js` : contenu des projets, extrait de `portfolio-marketing.html` par `tools/build-expos.js` (ne pas modifier à la main)

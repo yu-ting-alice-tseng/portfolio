@@ -1,10 +1,9 @@
 // Textes courts des projets, dans les deux langues (mêmes identifiants, même ordre) : tout est tiré de expos.js / expos.en.js
-// p : deux phrases au plus sous le titre ; s : titre et phrase de chaque image, dans l'ordre des images (sans s, l'image du projet passe au premier écran) ; f : liste courte [titre, [repère, phrase]…]
+// p : deux phrases au plus sous le titre ; s : titre et phrase de chaque image, dans l'ordre des images (sans s, l'image d'origine s'ouvre depuis le premier écran) ; f : liste courte [titre, [repère, phrase]…]
 window.COURTS={
 fr:{
  'engoo-dashboard':{p:"Le compte Rednote d'Engoo n'avait aucun outil de suivi. J'ai construit un dashboard Excel de 11 métriques, avec comparaison A/B de deux périodes."},
- 'engoo-weekly':{p:"Le rapport du compte Rednote destiné à l'équipe de direction : indicateurs clés, tendances de la semaine et recommandations éditoriales.",
-  s:[['Exemple de Rapport','Semaine du 27/01/2025 au 02/02/2025.']]},
+ 'engoo-weekly':{p:"Le rapport du compte Rednote destiné à l'équipe de direction : indicateurs clés, tendances de la semaine et recommandations éditoriales."},
  'aiesec-yolo':{p:"Après un démarrage digital peu concluant, j'ai réorienté le plan marketing vers la promotion dans les lycées, avec une équipe de 4 personnes, et conçu les visuels de campagne.",
   s:[['Visuels de Campagne','Logo et publications Instagram.']]},
  'sora-education':{p:"Des camps d'été en langues et soft skills à Taïwan. Des villes au prix, chaque décision est partie d'une étude.",
@@ -26,8 +25,7 @@ fr:{
 },
 en:{
  'engoo-dashboard':{p:"Engoo's Rednote account had no tracking tool. I built an Excel dashboard of 11 metrics, with an A/B comparison of any two periods."},
- 'engoo-weekly':{p:'The Rednote account report for the management team: key metrics, trends of the week and editorial recommendations.',
-  s:[['A Sample Report','Week of 27/01/2025 to 02/02/2025.']]},
+ 'engoo-weekly':{p:'The Rednote account report for the management team: key metrics, trends of the week and editorial recommendations.'},
  'aiesec-yolo':{p:'After a weak digital start, I led a team of 4 to shift the marketing plan towards outreach in high schools, and designed the campaign visuals.',
   s:[['Campaign Visuals','Logo and Instagram posts.']]},
  'sora-education':{p:'Summer camps in languages and soft skills in Taiwan. From cities to price, every decision started from research.',
