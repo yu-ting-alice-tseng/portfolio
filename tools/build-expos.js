@@ -26,7 +26,8 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8765', SEULE = process.argv[3]
         });
         return { id: a.id, cat: txt(pre.querySelector('.pf-case-kicker')), titre: txt(pre.querySelector('.pf-card-title')), resume: txt(pre.querySelector('.pf-case-lead')),
           stats: [...pre.querySelectorAll('.pf-case-figs > div')].map(d => [txt(d.querySelector('.pf-stat-val')), txt(d.querySelector('.pf-stat-lbl'))]),
-          tags: [...pre.querySelectorAll('.pf-tag')].map(txt), source: txt(a.querySelector('.pf-case-source')), note: txt(a.querySelector('.pf-case-note')), blocs };
+          tags: [...pre.querySelectorAll('.pf-tag')].map(txt), source: txt(a.querySelector('.pf-case-source')), note: txt(a.querySelector('.pf-case-note')), blocs,
+          refs: [...a.querySelectorAll('.pf-refs-list li')].map(l => { const k = l.querySelector('a'), c = l.cloneNode(true); c.querySelectorAll('a').forEach(x => x.remove()); return k ? [txt(c), txt(k), k.getAttribute('href')] : [txt(c)]; }) };
       });
     }, lang);
     fs.writeFileSync(path.join(SORTIE, lang == 'fr' ? 'expos.js' : 'expos.en.js'), (lang == 'fr' ? 'window.EXPOS=' : 'window.EXPOS_EN=') + JSON.stringify(data, null, 1) + ';\n');

@@ -16,13 +16,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="theme-color" content="#0b0e16">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;1,300&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="univers/aube.css?v=20270102f">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="univers/aube.css?v=20270102g">
+<link rel="stylesheet" href="univers/planisphere.css?v=20270102g">
 </head>
 <body class="nuit">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K4HC6D6D" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <noscript><p style="position:fixed;inset:45% 20px auto;text-align:center;z-index:99;font-size:20px"><a href="marketing-cv.html">Cette page a besoin de JavaScript : voir la version classique →<br><span lang="en">This page needs JavaScript: see the classic version →</span></a></p></noscript>
+<!-- Étoiles du planisphère : données d3-celestial, Olaf Frohn, licence BSD 3 clauses (univers/planisphere/LICENCE-d3-celestial.txt) -->
 <div id="scene" aria-hidden="true">
   <div id="voie"></div><canvas id="etoiles"></canvas>
   <div id="ville"><img class="vn" src="univers/ville-nuit.webp" alt=""><img class="vj" src="univers/ville-jour.webp" alt=""><i></i></div>
@@ -37,14 +39,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </header>
 <main id="vue"></main>
 <div id="menu" hidden></div>
-<div id="loupe" hidden role="dialog" aria-modal="true" aria-label="Image agrandie"><button type="button">Fermer</button><button type="button" data-f="-1" hidden>←</button><img alt=""><button type="button" data-f="1" hidden>→</button></div>
-<script src="univers/univers.js?v=20270102f"></script>
-<script src="univers/expos.js?v=20270102f"></script>
-<script src="univers/univers.en.js?v=20270102f"></script>
-<script src="univers/expos.en.js?v=20270102f"></script>
-<script src="univers/courts.js?v=20270102f"></script>
-<script src="univers/etoiles.js?v=20270102f"></script>
-<script src="univers/constellations.js?v=20270102f"></script>
-<script src="univers/aube.js?v=20270102f"></script>
+<script src="univers/univers.js?v=20270102g"></script>
+<script src="univers/expos.js?v=20270102g"></script>
+<script src="univers/univers.en.js?v=20270102g"></script>
+<script src="univers/expos.en.js?v=20270102g"></script>
+<script src="univers/planches.js?v=20270102g"></script>
+<script src="univers/planisphere.js?v=20270102g"></script>
+<script src="univers/aube.js?v=20270102g"></script>
 </body>
 </html>

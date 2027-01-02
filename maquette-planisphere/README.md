@@ -1,2 +1,0 @@
-Aperçu, non publié : le planisphère et ses cartes (portfolio de la page marketing).
-Le ciel (`img/bande`, `disque`, `carte-*`) est dessiné par `cartes.html` + `cartes.js` à partir des données de d3-celestial 0.7.35 (Olaf Frohn, BSD 3 clauses). Les images des œuvres ne sont pas copiées ici : noms courts de `p.js` (`eng`, `hebdo1-7`, `yolo0-3`, `sora`, `gz0-1`, `seph1-4`, `mb0-3`, `pen`) à relier aux fichiers de `assets/` lors de l'intégration.

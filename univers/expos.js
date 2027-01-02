@@ -62,7 +62,8 @@ window.EXPOS=[
     ],
     "imgs": []
    }
-  ]
+  ],
+  "refs": []
  },
  {
   "id": "engoo-weekly",
@@ -103,7 +104,8 @@ window.EXPOS=[
      "assets/Engoo_Weekly%20Report_FR/Diapositive7.JPG"
     ]
    }
-  ]
+  ],
+  "refs": []
  },
  {
   "id": "aiesec-yolo",
@@ -157,7 +159,8 @@ window.EXPOS=[
      "assets/Social%20Media_YOLO/yolo-follow-cta.webp"
     ]
    }
-  ]
+  ],
+  "refs": []
  },
  {
   "id": "sora-education",
@@ -286,6 +289,38 @@ window.EXPOS=[
     ],
     "imgs": []
    }
+  ],
+  "refs": [
+   [
+    "Formosa Language Center. (2022). Camp d'été STEAM d'anglais 2022 à Taichung [Page web, en chinois].",
+    "https://fflc.tw/2022-steam-summer-camp2/",
+    "https://fflc.tw/2022-steam-summer-camp2/"
+   ],
+   [
+    "Ministère de l'Intérieur de Taïwan, Département de l'état civil. (2022). Population par âge, fin 2021 [Jeu de données, en chinois].",
+    "https://www.ris.gov.tw/app/portal/346",
+    "https://www.ris.gov.tw/app/portal/346"
+   ],
+   [
+    "Ville de New Taipei, Département des affaires civiles. (2023). The Yearbook of Population Statistics of New Taipei, 2022 [Annuaire statistique de la population de New Taipei, en chinois].",
+    "www.ca.ntpc.gov.tw (PDF)",
+    "https://www.ca.ntpc.gov.tw/userfiles/1011000/files/%E6%96%B0%E5%8C%97%E5%B8%82%E6%94%BF%E5%BA%9C%E6%B0%91%E6%94%BF%E5%B1%80111%E5%B9%B4%E7%B5%B1%E8%A8%88%E5%B9%B4%E5%A0%B1v3.pdf"
+   ],
+   [
+    "Ville de Taichung, Service de la comptabilité et des statistiques. (2022a). Répartition des ressources de l'enseignement primaire à Taichung (Analyse statistique municipale n° 111-009) [En chinois].",
+    "www.dbas.taichung.gov.tw (PDF)",
+    "https://www.dbas.taichung.gov.tw/media/877443/111-009-%E8%87%BA%E4%B8%AD%E5%B8%82%E5%9C%8B%E6%B0%91%E5%B0%8F%E5%AD%B8%E6%95%99%E8%82%B2%E8%B3%87%E6%BA%90%E5%88%86%E9%85%8D.pdf"
+   ],
+   [
+    "Ville de Taichung, Service de la comptabilité et des statistiques. (2022b). Revenus et dépenses des ménages de Taichung en 2021 (Bulletin de statistiques économiques n° 111-03) [En chinois].",
+    "www.dbas.taichung.gov.tw (PDF)",
+    "https://www.dbas.taichung.gov.tw/media/869331/%E4%B8%BB%E8%A8%88%E8%99%95%E7%B6%93%E6%BF%9F%E7%B5%B1%E8%A8%88%E9%80%9A%E5%A0%B1%E7%AC%AC111-03%E8%99%9F-%E8%87%BA%E4%B8%AD%E5%B8%82110%E5%B9%B4%E5%AE%B6%E5%BA%AD%E6%94%B6%E6%94%AF%E6%A6%82%E6%B3%81.pdf"
+   ],
+   [
+    "Ville de Taipei, Bureau de l'éducation. (2022). Prévision des effectifs des écoles primaires, collèges et lycées de Taipei (années scolaires 2022 – 2041) [En chinois].",
+    "www-ws.gov.taipei (PDF)",
+    "https://www-ws.gov.taipei/001/Upload/342/relfile/36967/8550528/4bac53df-4fe6-4f00-89b1-4416682e4b71.pdf"
+   ]
   ]
  },
  {
@@ -310,7 +345,8 @@ window.EXPOS=[
   ],
   "source": "",
   "note": "",
-  "blocs": []
+  "blocs": [],
+  "refs": []
  },
  {
   "id": "bcg-beaute",
@@ -462,6 +498,13 @@ window.EXPOS=[
     ],
     "imgs": []
    }
+  ],
+  "refs": [
+   [
+    "Inky, N. (2023). Sephora Products and Skincare Reviews [Jeu de données]. Kaggle.",
+    "https://www.kaggle.com/datasets/nadyinky/sephora-products-and-skincare-reviews",
+    "https://www.kaggle.com/datasets/nadyinky/sephora-products-and-skincare-reviews"
+   ]
   ]
  },
  {
@@ -616,6 +659,13 @@ window.EXPOS=[
     ],
     "imgs": []
    }
+  ],
+  "refs": [
+   [
+    "Patel, A. (2021). Customer Personality Analysis [Jeu de données]. Kaggle.",
+    "https://www.kaggle.com/datasets/imakash3011/customer-personality-analysis",
+    "https://www.kaggle.com/datasets/imakash3011/customer-personality-analysis"
+   ]
   ]
  }
 ];

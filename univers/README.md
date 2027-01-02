@@ -3,8 +3,9 @@
 En ligne depuis le 16/11/2026 : `marketing.html` (structure et styles). L'ancienne page est `marketing-cv.html`.
 
 - `univers.js` et `univers.en.js` : contenu des galaxies en français et en anglais (mêmes identifiants, même ordre ; modifier les deux ensemble)
-- `courts.js` : textes courts des pages projet, FR et EN (titre et phrase de chaque image, recommandations)
-- `constellations.js` : graphiques du portfolio dessinés par les étoiles (figures, repères FR / EN) ; `etoiles.js` : leurs données, écrites par `tools/build-etoiles.py`.
+- `planches.js` : chapitre Portfolio, textes courts des huit projets, FR et EN ensemble (présentation, chiffre, titre et phrase de chaque image, loupe du résultat), dans l'ordre de `univers.js` ; les images sont les originaux de `assets/`
+- `planisphere.js` et `planisphere.css` : la roue de cartes, les planches, l'image agrandie et l'étude complète
+- `planisphere/` : ciel du disque, des cartes et du papier, dessinés à partir de d3-celestial (Olaf Frohn, BSD 3 clauses, `LICENCE-d3-celestial.txt` à garder)
 - `aube.js` : moteur (ciel en désordre, galaxies, chapitres, fiches, adresses, changement de langue) ; textes d'interface FR / EN dans la table `TXT`
 - `aube.css` : styles de la page
 - `expos.js` et `expos.en.js` : contenu des projets, extrait de `portfolio-marketing.html` par `tools/build-expos.js` (ne pas modifier à la main)
@@ -14,6 +15,8 @@ En ligne depuis le 16/11/2026 : `marketing.html` (structure et styles). L'ancien
 - `descente/` : paysages des chapitres, de l'orbite aux toits de Paris (crédits sur la page Contact)
 
 Après chaque modification d'un de ces fichiers, changer la date `?v=` dans `marketing.html`.
+
+La version du 02/01/2027 (portfolio en grille claire de huit couvertures) est dans `archive/marketing-portfolio-2027-01/`.
 
 La version du 01/01/2027 (points reliés par un trait, sans descente) est dans `archive/marketing-aube-2027-01/`.
 
