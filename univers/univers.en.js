@@ -13,10 +13,8 @@ window.UNIVERS_EN = {
       ['CV', 'Download CV (PDF)', 'assets/cv/CV_Yu-Ting_Tseng_Marketing_EN.pdf']]
   },
   profil: [
-    ['Education', ['Master in Management, emlyon', 'education/emlyon'], ['Political Science Exchange, Paris 1', 'education/paris1']],
+    ['Education', ['Master in Management, emlyon', 'education/emlyon'], ['Political Science Exchange, Paris 1', 'education/paris1']],
     ['Experience', ['Traffic Manager, leboncoin', 'experience/leboncoin'], ['Research Assistant, NCCU', 'experience/recherche']],
-    ['Tools', ['Excel (TOSA 950/1000)', 'skills/c-data'], ['Power BI', 'skills/c-data'], ['Python', 'skills/c-data'], ['R', 'skills/c-data']],
-    ['Languages', ['French (DALF C1)', 'skills/c-lang'], ['English (C1)', 'skills/c-lang'], ['Japanese (JLPT N1)', 'skills/c-lang'], ['Mandarin (native language)', 'skills/c-lang']],
     ['Available', ['09/2027, work-study (“alternance”)', 'contact']]
   ],
   galaxies: [

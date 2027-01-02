@@ -15,10 +15,8 @@ window.UNIVERS = {
   },
   // Présentation de la page d'accueil : une information par ligne, [texte, adresse]
   profil: [
-    ['Formation', ['Master en Gestion, emlyon', 'education/emlyon'], ['Échange en Science Politique, Paris 1', 'education/paris1']],
+    ['Formation', ['Master en Gestion, emlyon', 'education/emlyon'], ['Échange en Science Politique, Paris 1', 'education/paris1']],
     ['Expérience', ['Traffic Manager, leboncoin', 'experience/leboncoin'], ['Assistante de Recherche, NCCU', 'experience/recherche']],
-    ['Outils', ['Excel (TOSA 950/1000)', 'skills/c-data'], ['Power BI', 'skills/c-data'], ['Python', 'skills/c-data'], ['R', 'skills/c-data']],
-    ['Langues', ['Français (DALF C1)', 'skills/c-lang'], ['Anglais (C1)', 'skills/c-lang'], ['Japonais (JLPT N1)', 'skills/c-lang'], ['Mandarin (langue maternelle)', 'skills/c-lang']],
     ['Disponible', ['09/2027, en alternance', 'contact']]
   ],
   galaxies: [
