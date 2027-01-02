@@ -50,3 +50,8 @@
 .ps .fl button,.ps .fer,.ps .loupe .x{display:grid;place-items:center}.ps .dit{z-index:1;isolation:isolate}
 @media(min-width:861px) and (max-height:760px){.ps .cn .ou{display:none}.ps .tx .res{margin-top:-4px}.ps .et-in{padding-top:36px}}
 @media(max-width:860px) and (max-height:700px){.ps .dit p{font-size:15px;line-height:1.45}.ps .dit .nb{margin-top:6px}}
+/* flèches toujours au même endroit, quelle que soit l'image : légende ancrée en bas, image posée dessus */
+.ps .loupe{grid-template-rows:minmax(0,1fr)}.ps .loupe figure{width:94vw;height:100%;padding:62px 0 20px;align-items:center;justify-content:flex-end}.ps .loupe img{flex:none;max-height:none;max-width:none;margin:0}.ps .loupe .leg{min-width:0;width:100%}
+@media(min-width:861px){.ps .fig{justify-content:flex-end}.ps .leg{align-items:flex-start;position:relative;isolation:isolate}.ps .leg .fl{margin-left:auto}.ps .ft .leg:before{content:"";position:absolute;z-index:-1;inset:4px -10px -4px;background:var(--pap);filter:blur(12px)}.ps .loupe figure{width:min(1180px,calc(100vw - 140px))}}
+@media(max-width:860px){.ps .loupe .leg{justify-content:flex-end}.ps .leg .fl{width:100%}}
+.ps .loupe .x{top:66px}
