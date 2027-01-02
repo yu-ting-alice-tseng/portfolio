@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,400&family=Jost:wght@300;400&display=swap">
+<canvas id="c"></canvas><script>
+const R=Math.PI/180,J=u=>fetch('npm/package/data/'+u+'.json').then(r=>r.json());
+let S,L,C,M,N,c=document.getElementById('c'),x=c.getContext('2d');
+const MES=['Lyr','Lib','Gem','Cyg','Aql','Com','Cas','CrB'];
+async function charge(){[S,L,C,M,N]=await Promise.all(['stars.6','constellations.lines','constellations','mw','starnames'].map(J));await Promise.all(['300 40px Cormorant','400 40px Cormorant','italic 400 40px Cormorant','300 20px Jost','400 20px Jost'].map(f=>document.fonts.load(f)));}
+// projection p(ra,dec) -> [x,y] ou null
+function dessine(p,o){const e=o.e||1;
+ // voie lactée
+ M.features.forEach((f,k)=>{x.fillStyle=o.mw;x.beginPath();f.geometry.coordinates.forEach(a=>(f.geometry.type=='Polygon'?[a]:a).forEach(r=>{for(const dec of(o.tours||[0])){let u=null,t=0;r.forEach((q,i)=>{if(u!==null){const e=q[0]-u;if(e>180)t-=360;if(e<-180)t+=360}u=q[0];const z=p(q[0]+t+dec,Math.max(-89,q[1]),1);i?x.lineTo(...z):x.moveTo(...z)});if(Math.abs(t)>300){const s=Math.sign(t);x.lineTo(...p(r[0][0]+t+dec,-89,1));x.lineTo(...p(r[0][0]+dec,-89,1))}x.closePath()}}));x.fill('evenodd')});
+ // graticule
+ x.strokeStyle=o.grille;x.lineWidth=1*e;
+ const tr=(pts)=>{x.beginPath();let d=null;pts.forEach(q=>{const z=p(...q);if(!z){d=null;return}if(d&&Math.hypot(z[0]-d[0],z[1]-d[1])<o.saut)x.lineTo(...z);else x.moveTo(...z);d=z});x.stroke()};
+ for(let d=o.dmin;d<=80;d+=o.pasd||10){x.globalAlpha=d==0?1:.6;tr(Array.from({length:361},(_,i)=>[i-180,d]))}x.globalAlpha=.6;
+ for(let a=-180;a<180;a+=15)tr(Array.from({length:(80-o.dmin)+1},(_,i)=>[a,o.dmin+i]));x.globalAlpha=1;
+ // écliptique
+ x.setLineDash([8*e,7*e]);x.strokeStyle=o.ecl;tr(Array.from({length:721},(_,i)=>{const l=i/2*R,E=23.44*R;let a=Math.atan2(Math.sin(l)*Math.cos(E),Math.cos(l))/R;return[a,Math.asin(Math.sin(E)*Math.sin(l))/R]}));x.setLineDash([]);
+ // traits
+ L.features.forEach(f=>{const m=o.vif&&o.vif.includes(f.id);x.strokeStyle=m?o.or:o.trait;x.lineWidth=(m?2.4:1.2)*e;f.geometry.coordinates.forEach(s=>{for(let i=1;i<s.length;i++){const a=p(...s[i-1]),b=p(...s[i]);if(!a||!b)continue;const d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d>o.saut*6)continue;const g=Math.min(.18*d,9*e),u=(b[0]-a[0])/d,v=(b[1]-a[1])/d;x.beginPath();x.moveTo(a[0]+u*g,a[1]+v*g);x.lineTo(b[0]-u*g,b[1]-v*g);x.stroke()}})});
+ // étoiles
+ S.features.forEach(f=>{const m=f.properties.mag;if(m>(o.mag||6))return;const z=p(...f.geometry.coordinates);if(!z)return;const r=Math.max(.7,(6.4-m)*.95)*e*(o.g||1);x.fillStyle=o.etoile;x.globalAlpha=Math.min(1,.45+(6-m)*.14);
+  if(m<1.7){x.beginPath();for(let k=0;k<16;k++){const q=k%2?r*.48:r*1.5;x.lineTo(z[0]+Math.cos(k*Math.PI/8)*q,z[1]+Math.sin(k*Math.PI/8)*q)}x.fill()}else{x.beginPath();x.arc(z[0],z[1],r,0,7);x.fill()}});x.globalAlpha=1;
+}
+const cen=id=>{const f=C.features.find(f=>f.id==id);return f.geometry.coordinates};
+async function disque(){const D=2600;c.width=c.height=D;const r=D*.5,o=D/2;
+ const p=(a,d,f)=>{if(d<-38&&!f)return null;const q=(90-d)/128*r,t=-a*R-Math.PI/2;return[o+q*Math.cos(t),o+q*Math.sin(t)]};
+ // limbe en laiton pâle
+x.fillStyle='#101830';x.beginPath();x.arc(o,o,r,0,7);x.fill();
+ x.save();x.beginPath();x.arc(o,o,r,0,7);x.clip();
+ dessine(p,{e:1.7,g:.8,saut:60,dmin:-30,mw:'rgba(190,205,240,.05)',grille:'rgba(200,212,240,.2)',ecl:'rgba(226,184,102,.6)',trait:'rgba(214,222,242,.5)',or:'#e8c27a',etoile:'#f6f1e4',vif:MES});
+ x.textAlign='center';x.textBaseline='middle';C.features.forEach(f=>{const m=MES.includes(f.id);if(+f.properties.rank>2&&!m)return;const g=f.geometry.coordinates;if(g[1]<-28)return;const z=p(...g);x.save();x.translate(...z);x.rotate(Math.atan2(z[1]-o,z[0]-o)+Math.PI/2+(0));x.font=(m?'italic 400 46px':'italic 400 30px')+' Cormorant';x.fillStyle=m?'#f0cf8d':'rgba(214,222,242,.55)';x.fillText(f.properties.la||f.properties.name,0,26);x.restore()});x.restore();
+ return Object.fromEntries(MES.map(i=>[i,p(...cen(i)).map(v=>v/D)]))}
+function stereo(a0,d0,k,cx,cy){a0*=R;d0*=R;return(a,d,f)=>{a*=R;d*=R;let q=Math.sin(d0)*Math.sin(d)+Math.cos(d0)*Math.cos(d)*Math.cos(a-a0);if(q<.05&&!f)return null;q=Math.max(q,-.9);const s=2/(1+q);return[cx-k*s*Math.cos(d)*Math.sin(a-a0),cy-k*s*(Math.cos(d0)*Math.sin(d)-Math.sin(d0)*Math.cos(d)*Math.cos(a-a0))]}}
+// une carte : la constellation au centre, mise à l'échelle
+async function carte(id,w,h,encre){c.width=w;c.height=h;const pts=L.features.find(f=>f.id==id).geometry.coordinates.flat();
+ let g=cen(id),p=stereo(g[0],g[1],1000,0,0);const Z=pts.map(q=>p(...q)),X=Z.map(z=>z[0]),Y=Z.map(z=>z[1]);const dx=Math.max(...X)-Math.min(...X),dy=Math.max(...Y)-Math.min(...Y);const k=Math.min(w*.6/dx,h*.34/dy,4.2);p=stereo(g[0],g[1],1000*k,w/2-k*(Math.max(...X)+Math.min(...X))/2,h*.33-k*(Math.max(...Y)+Math.min(...Y))/2);
+ x.fillStyle='#101830';x.fillRect(0,0,w,h);const gr=x.createRadialGradient(w/2,h*.42,0,w/2,h*.42,h*.7);gr.addColorStop(0,'#1d2a4d');gr.addColorStop(1,'#0d1428');x.fillStyle=gr;x.fillRect(0,0,w,h);
+ dessine(p,{e:1.9,g:1.15,saut:400,dmin:-80,mw:'rgba(190,205,240,.045)',grille:'rgba(200,212,240,.16)',ecl:'rgba(226,184,102,.35)',trait:'rgba(214,222,242,.28)',or:'#e8c27a',etoile:'#f6f1e4',vif:[id]});
+ const seen=new Set();pts.forEach(q=>{const z=p(...q);const f=S.features.find(f=>Math.hypot(f.geometry.coordinates[0]-q[0],f.geometry.coordinates[1]-q[1])<.05);if(!f||seen.has(f.id))return;seen.add(f.id);const m=f.properties.mag,G=x.createRadialGradient(...z,0,...z,34);G.addColorStop(0,'rgba(240,207,141,.55)');G.addColorStop(1,'rgba(240,207,141,0)');x.fillStyle=G;x.fillRect(z[0]-36,z[1]-36,72,72);x.fillStyle='#fff6de';x.beginPath();x.arc(...z,Math.max(3.5,12-m*1.8),0,7);x.fill()})}
+// la bande du ciel : 24 h d'ascension droite, encre sur papier
+async function bande(){const W=6480,H=2610,G=18;c.width=W;c.height=H;x.fillStyle='#ece3d0';x.fillRect(0,0,W,H);const p=(a,d)=>[(180-a)*G,(85-d)*G];
+ dessine(p,{e:1.6,g:1,saut:300,dmin:-60,tours:[-360,0,360],mw:'rgba(70,95,140,.05)',grille:'rgba(40,56,92,.24)',ecl:'rgba(150,106,40,.75)',trait:'rgba(40,56,92,.5)',or:'#9a6a24',etoile:'#26345a',vif:MES});
+ x.textAlign='center';C.features.forEach(f=>{const m=MES.includes(f.id);if(+f.properties.rank>2&&!m)return;const z=p(...f.geometry.coordinates);if(z[1]<20||z[1]>H-20)return;x.font='italic 400 '+(m?50:34)+'px Cormorant';x.fillStyle=m?'#8a5c1c':'rgba(40,56,92,.6)';x.fillText(f.properties.la||f.properties.name,z[0],z[1]+40)});
+ return Object.fromEntries(MES.map(i=>{const z=p(...cen(i));return[i,[z[0]/W,z[1]/H]]}))}
+</script>
