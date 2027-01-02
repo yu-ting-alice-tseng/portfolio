@@ -56,3 +56,6 @@
 @media(min-width:861px){.ps .fig{justify-content:flex-end}.ps .leg{align-items:flex-start;position:relative;isolation:isolate}.ps .leg .fl{margin-left:auto}.ps .ft .leg:before{content:"";position:absolute;z-index:-1;inset:4px -10px -4px;background:var(--pap);filter:blur(12px)}.ps .loupe figure{width:min(1180px,calc(100vw - 140px))}}
 @media(max-width:860px){.ps .loupe .leg{justify-content:flex-end}.ps .leg .fl{width:100%}}
 .ps .loupe .x{top:66px}
+/* légende : flèches discrètes, source en petit, textes sur une ligne dès que la place le permet */
+.ps .leg small{font-size:12px;line-height:1.4}.ps .leg .fl{gap:8px}.ps .leg .fl em{font-size:14px;min-width:2.8em}.ps .leg .fl button{position:relative;width:32px;height:32px;font-size:14px}.ps .leg .fl button:after{content:"";position:absolute;inset:-6px -4px}
+@media(max-width:860px){.ps .leg small{font-size:11.5px}.ps .leg .fl button{width:36px;height:36px}}

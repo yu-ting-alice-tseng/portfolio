@@ -60,8 +60,9 @@ function reserve(L,w,liste){const cle=[o.lang,w,innerWidth<=860,L.parentNode.par
  d.remove();return reserve[cle]=m}
 // les projets à plusieurs images partagent la même hauteur de légende ; une image seule garde la sienne
 const voisins=()=>P[k].i.length>1?P.filter(p=>p.i.length>1):[P[k]];
-// le texte commence au bord gauche de l'image, sans jamais passer sous les flèches
-function cale(L,W,liste){const t=L.firstElementChild,l=Math.min(460,W-220);L.style.width=W+'px';const h=reserve(L,l,liste);L.style.height=h+'px';t.style.width=l+'px';return{h,place(w){t.style.marginLeft=Math.max(0,Math.min((W-w)/2,W-220-l))+'px'}}}
+// le texte prend toute la largeur libre à gauche des flèches : il part du bord gauche de l'image, et se décale vers la gauche plutôt que de passer à la ligne
+const FL=150;
+function cale(L,W,liste){const t=L.firstElementChild,l=W-FL;L.style.width=W+'px';const h=reserve(L,l,liste);L.style.height=h+'px';t.style.marginLeft=0;t.style.width='max-content';const n=Math.min(l,Math.ceil(t.getBoundingClientRect().width)+2);return{h,place(w){const m=Math.max(0,Math.min((W-w)/2,l-n));t.style.marginLeft=m+'px';t.style.width=l-m+'px'}}}
 function pose(){const im=$('img.o');if(!im||!im.naturalWidth)return;const F=$('.fig'),L=$('.ft .leg'),c=$('.cad'),q=im.naturalWidth/im.naturalHeight,S=$('.net').style;im.style.cssText='';
  if(innerWidth<=860){S.display='none';const W=F.clientWidth;c.style.marginTop='';const hs=P[k].i.map(g=>g.im&&g.im.naturalWidth?Math.min(innerHeight*.6,g.im.naturalHeight,W*g.im.naturalHeight/g.im.naturalWidth):0);c.style.marginTop=Math.max(0,Math.max(...hs)-im.getBoundingClientRect().height)+'px';loupeRes();return}
  const W=F.clientWidth,H=F.clientHeight,g=cale(L,W,voisins()),w=Math.round(Math.min(W,(H-g.h)*q,im.naturalWidth*1.15));im.style.cssText=`width:${w}px;height:${Math.round(w/q)}px`;g.place(w);
