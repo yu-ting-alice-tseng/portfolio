@@ -34,3 +34,4 @@ h2{font:300 clamp(30px,3vw,48px)/1.06 Cormorant,serif;letter-spacing:-.005em}.cn
 .lg+.ph{margin-top:-6px}.seul{grid-template-columns:22% minmax(0,1fr)}.seul .nts,.seul .fils{display:none}.seul .fig img{max-height:calc(100vh - 80px - 124px)}
 @media(min-width:861px) and (max-height:720px){.seul .fig img{max-height:calc(100vh - 80px - 96px)}}@media(max-width:860px){.seul .fig img{max-height:64vh}}
 @media(min-width:861px) and (max-height:760px){.seul .fig img{max-width:calc(100% - 34px)}.seul .fig{justify-self:start}}
+.b .len{mix-blend-mode:normal;background-color:var(--pap);background-blend-mode:multiply}
