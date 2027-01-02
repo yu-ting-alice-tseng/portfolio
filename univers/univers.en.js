@@ -81,7 +81,7 @@ window.UNIVERS_EN = {
     { id: 'nccu', court: 'NCCU', chiffre: 'GPA 3.99/4.0 · Top 7%', legende: '09/2020 – 06/2025 · Taipei',
       titre: 'Bachelor in French & Diplomacy', org: 'National Chengchi University (NCCU)', dates: '09/2020 – 06/2025', lieu: 'Taipei, Taiwan',
       stats: [['3.99/4.0', 'GPA'], ['Top 7%', 'Ranking']],
-      groupes: [['Major', 'European Languages and Cultures: French Track · Diplomacy'], ['Minor', 'Economics'], ['Distinction', 'Certificate of Excellence (Top 5% GPA) – 2021, 2023'], ['Relevant courses', 'Marketing Research (R, Decanter AI) · Management']] },
+      groupes: [['Minor', 'Economics'], ['Distinction', 'Certificate of Excellence (Top 5% GPA) – 2021, 2023'], ['Relevant courses', 'Marketing Research (R, Decanter AI) · Management']] },
     { id: 'paris1', court: 'Paris 1 Panthéon-Sorbonne', chiffre: '', legende: '01/2024 – 06/2024 · Paris',
       titre: 'Exchange Programme in Political Science', org: 'Université Paris 1 Panthéon-Sorbonne', dates: '01/2024 – 06/2024', lieu: 'Paris, France' }
     ] },

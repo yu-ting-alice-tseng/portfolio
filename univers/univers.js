@@ -86,7 +86,7 @@ window.UNIVERS = {
     { id: 'nccu', apercu: "Bachelor en Français & Diplomatie", forme: 'nccu', logo: 'nccu', legende_logo: 'Top 7 % du classement · GPA 3,99/4,0', court: 'NCCU', chiffre: 'GPA 3,99/4,0 · Top 7 %', legende: '09/2020 – 06/2025 · Taipei',
       titre: 'Bachelor en Français & Diplomatie', org: 'Université Nationale Chengchi (NCCU)', dates: '09/2020 – 06/2025', lieu: 'Taipei, Taïwan',
       stats: [['3,99/4,0', 'GPA'], ['Top 7 %', 'Classement']],
-      groupes: [['Majeure', 'Langues et Cultures Européennes : Parcours Français · Diplomatie'], ['Mineure', 'Économie'], ['Distinction', 'Certificate of Excellence (Top 5 % GPA) – 2021, 2023'], ['Cours pertinents', 'Études de marché (R, Decanter AI) · Management']] },
+      groupes: [['Mineure', 'Économie'], ['Distinction', 'Certificate of Excellence (Top 5 % GPA) – 2021, 2023'], ['Cours pertinents', 'Études de marché (R, Decanter AI) · Management']] },
     { id: 'paris1', apercu: "Programme d'Échange en Science Politique", forme: 'paris1', logo: 'paris1', legende_logo: 'Échange en science politique · 01/2024 – 06/2024', court: 'Paris 1 Panthéon-Sorbonne', chiffre: '', legende: '01/2024 – 06/2024 · Paris',
       titre: "Programme d'Échange en Science Politique", org: 'Université Paris 1 Panthéon-Sorbonne', dates: '01/2024 – 06/2024', lieu: 'Paris, France' }
     ] },

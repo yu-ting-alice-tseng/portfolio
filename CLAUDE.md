@@ -268,6 +268,7 @@ Order proof cards within a skill by importance (descending):
 - **Pas de section « Distinctions & Bourses »** : retirée à la demande. Le Certificate of Excellence reste mentionné dans la formation NCCU.
 - **Bénévolat présent sur toutes les pages CV** (`index`, `marketing`, `data`, `finance`), même contenu que sur `index`.
 - **Formation (toutes les pages)** : pas de nom d'école après « GPA » (le libellé est simplement « GPA »), pas de puce « Approfondissement des politiques européennes et internationales » sous l'échange Paris 1. La ligne « Spécialisation : Finance & Comptabilité » ne figure que sur `finance.html`.
+- **Formation sur `marketing.html`** (demande de l'utilisatrice, 01/2027) : la majeure n'est écrite que dans le titre du diplôme, pour emlyon comme pour NCCU ; pas de ligne « Majeure » / « Major ». La mineure (Économie) reste.
 - **leboncoin** : toujours « plus de 20 campagnes simultanées » (« 20+ » en anglais et en chinois), sur toutes les pages.
 - **Compétences : toujours garder les sous-catégories** (« Stratégie », « Contenu », « Référencement Naturel (SEO) »…). Les aplatir en une seule liste par bloc a été essayé puis refusé : trop chargé, illisible. `index` n'affiche pas le bloc Finance.
 
