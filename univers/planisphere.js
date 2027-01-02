@@ -38,7 +38,9 @@ function tourne(c){if(calme)return;const f=$('.ft'),a=c.firstChild.getBoundingCl
  const mi=`translate(${x/2}px,${y/2}px) scale(${(l+1)/2},${(m+1)/2})`;f.animate([{transform:`translate(${x}px,${y}px) scale(${l},${m}) rotateY(0)`},{transform:mi+' rotateY(-88deg)',offset:.48,easing:'ease-out'},{transform:mi+' rotateY(88deg)',offset:.481,easing:EASE},{transform:'none'}],{duration:1000,easing:'ease-in'}).onfinish=()=>actif()&&ouv&&pose()}
 function ferme(){const f=$('.ft');ouv=false;$('.loupe').hidden=true;$('.ciel-p').inert=false;const fin=()=>{if(!ouv&&actif()){$('.pl-p').innerHTML='';cartes[mod(Math.round(pos),N)].focus({preventScroll:true})}};if(calme||!f)return fin();f.animate([{opacity:1},{opacity:0,transform:'translateY(18px) scale(.96)'}],{duration:280,fill:'both'}).onfinish=fin}
 const fleches=n=>n>1?`<span class="fl"><button type="button" data-s="-1" aria-label="${X.avant}">←</button><em>${s+1} / ${n}</em><button type="button" data-s="1" aria-label="${X.apres}">→</button></span>`:'';
-const legende=()=>{const p=P[k],g=p.i[s];return`<figcaption class="leg"><div aria-live="polite"><b>${esc(g.t)}</b><p>${esc(g.p)}</p>${p.o?`<small>${esc(p.o)}</small>`:''}</div>${fleches(p.i.length)}</figcaption>`};
+// source : [texte](adresse) devient un lien
+const liens=t=>t.split(/\[([^\]]+)\]\(([^)]+)\)/).map((x,i,a)=>i%3==0?esc(x):i%3==1?`<a href="${a[i+1]}" target="_blank" rel="noopener">${esc(x)}</a>`:'').join('');
+const legende=()=>{const p=P[k],g=p.i[s];return`<figcaption class="leg"><div aria-live="polite"><b>${esc(g.t)}</b><p>${esc(g.p)}</p>${p.o?`<small>${liens(p.o)}</small>`:''}</div>${fleches(p.i.length)}</figcaption>`};
 function planche(neuf){const p=P[k],a=P[mod(k-1,8)],z=P[mod(k+1,8)];ouv=true;$('.ciel-p').inert=true;
  if(!$('.ft'))$('.pl-p').innerHTML='<section class="pl"><article class="ft"><div class="fond"></div><div class="bord"><i></i><i></i><u></u><u></u></div><div class="cont"></div></article></section>';
  const L=5200,H=2094,f=$('.ft');f.getAnimations().forEach(x=>x.cancel());$('.fond').style.backgroundPosition=`${innerWidth*.13-B[p.c][0]*L}px ${Math.min(0,Math.max(f.clientHeight-H,innerHeight*.1-B[p.c][1]*H))}px`;

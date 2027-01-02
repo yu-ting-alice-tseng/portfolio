@@ -41,6 +41,7 @@
 @media(max-width:860px){.ps .leg{flex-direction:column-reverse;align-items:stretch;gap:12px}.ps .fl{justify-content:space-between}}
 .ps .fils path{opacity:.6}@media(min-width:861px) and (max-width:1240px){.ps .tx .res{grid-template-columns:1fr;gap:10px}}
 .ps .f,.ps .ct span.t{display:block}.ps .bas{align-items:center;gap:24px}.ps .bas button{flex:1}.ps .bas button:last-child{text-align:right}.ps .bas .et,.ps .ret{flex:none;font:400 16px/1.3 Jost;border-bottom:1px solid var(--br);padding-bottom:2px}.ps .bas button:only-child{text-align:left}
+.ps .leg small a{color:inherit;text-decoration:underline;text-underline-offset:2px}.ps .leg small a:hover{text-decoration-thickness:2px}
 .ps .leg small{display:block;font-size:13.5px;line-height:1.4;opacity:.78;margin-top:3px}
 .ps .cn .ou{opacity:.8}
 /* l'étude complète, une feuille posée sur la planche */
