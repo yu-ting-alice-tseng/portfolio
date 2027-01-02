@@ -55,6 +55,10 @@ main h1{font:300 clamp(52px,5.5vw,92px)/1 Cormorant,"Cormorant Garamond",Garamon
 .ciel{min-height:100vh;padding:14vh 0 12vh}.ciel .titre{display:block}.ciel .titre .sous{text-align:left;margin-top:22px}
 .echelle{display:grid;justify-items:start;margin-top:8vh;padding-inline:var(--bord)}.echelle button{display:grid;grid-template-columns:5.6em auto;align-items:baseline;min-height:46px;padding:7px 0;font-size:19px}
 .echelle span{opacity:.72;font-size:17px;font-variant-numeric:tabular-nums lining-nums}.echelle b{font-weight:400;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:2px;transition:background-size .5s var(--doux)}.echelle button:hover b,.echelle button:focus-visible b{background-size:100% 1px}
+/* entreprise, puis poste, sur deux colonnes ; le poste passe sous le nom sur téléphone */
+.echelle button{text-align:left;column-gap:0}.echelle b{justify-self:start}.echelle small{font-size:17px;font-weight:400;opacity:.9}
+@media(min-width:861px){.echelle button{grid-template-columns:5.6em 15em auto}}
+@media(max-width:860px){.echelle small{grid-column:2;font-size:16px;margin-top:2px}}
 /* paysage : reste à l'écran pendant que le texte du palier passe devant, puis se fond dans le suivant */
 .palier:not(.ciel){min-height:132vh;view-timeline:--p block}
 .paysage{position:sticky;top:0;height:100vh;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 24%,#000 74%,transparent);mask:linear-gradient(transparent,#000 24%,#000 74%,transparent)}

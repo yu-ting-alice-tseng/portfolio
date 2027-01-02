@@ -142,7 +142,7 @@ const V={
  chap:k=>{if(k==PF)return V.fiche();const g=G[k];
   const t=`<div class="titre"><h1 class="v" tabindex="-1">${esc(g.nom)}</h1><p class="sous v" style="--i:1">${esc(g.desc)}</p></div>`;
   const L=paliers(k),n=L.length;
-  return`<section class="palier ciel"><div class="ouvre">${t}<nav class="echelle" aria-label="${T.sommaire}">${g.items.map((i,j)=>`<button type="button" class="v" data-va="${g.ad}/${i.id}" style="--i:${4+j}"><span>${hauteur(L[j][0])}</span><b>${esc(i.court)}</b></button>`).join('')}</nav></div></section>`
+  return`<section class="palier ciel"><div class="ouvre">${t}<nav class="echelle" aria-label="${T.sommaire}">${g.items.map((i,j)=>`<button type="button" class="v" data-va="${g.ad}/${i.id}" style="--i:${4+j}"><span>${hauteur(L[j][0])}</span><b>${esc(i.court.split(' · ')[0])}</b>${i.apercu?`<small>${esc(i.apercu)}</small>`:''}</button>`).join('')}</nav></div></section>`
    +g.items.map((i,j)=>{const[a,nom,haut,bas,clair]=L[j],av=j?melange(L[j-1][3],haut):'#0b0e16',ap=j<n-1?melange(bas,L[j+1][2]):bas;
     return`<section class="palier${clair?' clair':''} p-${L[j].id}" style="--haut:${haut};--bas:${bas};background:linear-gradient(${av},${haut} 26vh,${bas} calc(100% - 26vh),${ap})"><div class="paysage" aria-hidden="true"><img src="univers/descente/${L[j].id}.webp" alt="" ${j?'loading="lazy"':''}></div><div class="texte"><p class="alt"><b>${hauteur(a)}</b> ${esc(nom)}</p>${entree(i,k)}</div></section>`}).join('')
    +`<div class="sol" style="background:${L[n-1][3]}">${suivants(k)}</div><div class="altimetre" aria-hidden="true"><b></b></div>`},
