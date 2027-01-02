@@ -1,0 +1,15 @@
+/* Page Data : couleurs du crépuscule, posées par-dessus aube.css et planisphere.css */
+#scene{background:linear-gradient(#0b1228,#1d2444 34%,#4d3b56 54%,#8a5a52 74%)}#voie{background-image:url(voie.webp)}#ville i{display:none}
+body{background:#0e1426}body.nuit{--accent:#f3b98a;--fond:#0b1228}.nuit #menu{background:#171d38}
+.palier.clair,.palier.ciel{--accent:#f8c49a}.ciel::after{background:linear-gradient(transparent,#0b1228)}
+:root{--n-tel:10.2}:root[lang=en]{--n:13.9;--n-tel:8.5}.range em{color:var(--accent)}
+.profil,.profil dl{gap:clamp(30px,4.2vw,84px)}
+@media(min-width:861px){.profil dd{white-space:nowrap}}
+@media(max-width:860px){.range{max-width:10.6em}}
+@media(min-width:861px) and (max-width:1180px){.profil{flex-wrap:wrap;gap:18px 30px}.qui{width:100%}}
+.texte .entree>div::before{opacity:.74!important}.palier:not(.ciel) .texte .entree header{position:relative}
+.texte .entree header::before{content:"";position:absolute;z-index:-1;inset:-20px -50px;background:var(--haut);opacity:.5;filter:blur(38px);border-radius:60px}
+/* planches : question, méthode, conclusion */
+.ps .etapes dl{display:grid;gap:18px}.ps .etapes dt{font:italic 400 19px/1.2 Cormorant,serif;color:var(--br)}.ps .etapes dd{line-height:1.5;margin-top:2px}.ps .etapes div:first-child dd{font:400 23px/1.22 Cormorant,serif}
+@media(min-width:861px) and (max-height:760px){.ps .etapes dl{gap:10px}.ps .etapes dd{line-height:1.42}.ps .etapes div:first-child dd{font-size:19px}.ps .etapes .nb{display:none}}
+.palier{--voile:var(--haut)}.ps .nb,.ps .rt b,.ps .leg b{font-variant-numeric:lining-nums}

@@ -5,7 +5,7 @@ body.nuit{--encre:#f1eee7;--accent:#e2b866;--fond:#0b0e16;color-scheme:dark}
 button{all:unset;box-sizing:border-box;cursor:pointer}a{color:inherit}h1,h2,h3,p,ul,figure,dl,dd{margin:0;padding:0;font-weight:300}ul{list-style:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:5px;border-radius:2px}h1:focus{outline:0}
 #scene,#scene>*{position:fixed;inset:0}#scene{overflow:hidden;background:linear-gradient(#0b0e16,#151a27 34%,#2b3a55 66%)}
-#voie{background:url(voie.webp?v=20270102l) center/cover;opacity:0;transition:opacity var(--t) var(--c)}.nuit #voie{opacity:1}
+#voie{background:url(voie.webp?v=20270102m) center/cover;opacity:0;transition:opacity var(--t) var(--c)}.nuit #voie{opacity:1}
 canvas{width:100%;height:100%}
 #ville{inset:auto!important;position:absolute!important;left:0;top:0;width:max(100vw,112vh);will-change:transform;transition:transform var(--t) var(--c)}
 #ville img{display:block;width:100%;height:auto}#ville .vj{position:absolute;inset:0;opacity:0;transition:opacity var(--t) var(--c)}body:not(.nuit) #ville .vj{opacity:1}

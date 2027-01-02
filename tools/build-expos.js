@@ -1,14 +1,15 @@
-// Extrait les sept projets de portfolio-marketing.html pour la page marketing.html :
-//   univers/expos.js (français) et univers/expos.en.js (anglais), même structure dans les deux langues.
-// Usage : serveur local à la racine du site, puis  node tools/build-expos.js [http://127.0.0.1:8765] [fr|en]
+// Extrait les projets de portfolio-marketing.html (pour marketing.html) ou de portfolio-data.html (pour la page Data) :
+//   univers/expos.js et expos.en.js, ou univers/data/expos.js et expos.en.js, même structure dans les deux langues.
+// Usage : serveur local à la racine du site, puis  node tools/build-expos.js [http://127.0.0.1:8765] [fr|en] [marketing|data]
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
-const BASE = process.argv[2] || 'http://127.0.0.1:8765', SEULE = process.argv[3], SORTIE = process.env.SORTIE || path.join(__dirname, '../univers');
+const ARGS = process.argv.slice(2), BASE = ARGS.find(a => /^http/.test(a)) || 'http://127.0.0.1:8765', SEULE = ARGS.find(a => /^(fr|en)$/.test(a)), PAGE = ARGS.includes('data') ? 'data' : 'marketing',
+  SORTIE = process.env.SORTIE || path.join(__dirname, PAGE == 'data' ? '../univers/data' : '../univers');
 (async () => {
   const b = await chromium.launch();
   for (const lang of ['fr', 'en'].filter(l => !SEULE || l == SEULE)) {
     const p = await b.newPage();
     await p.addInitScript(l => localStorage.setItem('pf-lang', l), lang);
-    await p.goto(BASE + '/portfolio-marketing.html', { waitUntil: 'domcontentloaded' });
+    await p.goto(BASE + `/portfolio-${PAGE}.html`, { waitUntil: 'domcontentloaded' });
     await p.waitForTimeout(900);
     const data = await p.evaluate(lang => {
       document.querySelectorAll('[data-lang-show]').forEach(e => { if (e.dataset.langShow != lang) e.remove(); });
