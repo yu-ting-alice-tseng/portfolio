@@ -43,7 +43,7 @@ const liens=t=>t.split(/\[([^\]]+)\]\(([^)]+)\)/).map((x,i,a)=>i%3==0?esc(x):i%3
 const legende=()=>{const p=P[k],g=p.i[s];return`<figcaption class="leg"><div aria-live="polite"><b>${esc(g.t)}</b><p>${esc(g.p)}</p>${p.o?`<small>${liens(p.o)}</small>`:''}</div>${fleches(p.i.length)}</figcaption>`};
 function planche(neuf){const p=P[k],a=P[mod(k-1,M)],z=P[mod(k+1,M)];ouv=true;$('.ciel-p').inert=true;
  if(!$('.ft'))$('.pl-p').innerHTML='<section class="pl"><article class="ft"><div class="fond"></div><div class="bord"><i></i><i></i><u></u><u></u></div><div class="cont"></div></article></section>';
- const L=5200,H=2094,f=$('.ft');f.getAnimations().forEach(x=>x.cancel());$('.fond').style.backgroundPosition=`${innerWidth*.13-B[p.c][0]*L}px ${Math.min(0,Math.max(f.clientHeight-H,innerHeight*.1-B[p.c][1]*H))}px`;
+ const L=5200,H=2094,f=$('.ft');f.getAnimations().forEach(x=>x.cancel());$('.etu')?.remove();f.classList.remove('lit');$('.cont').inert=false;$('.fond').style.backgroundPosition=`${innerWidth*.13-B[p.c][0]*L}px ${Math.min(0,Math.max(f.clientHeight-H,innerHeight*.1-B[p.c][1]*H))}px`;
  $('.cont').innerHTML=`<div class="pg"><div class="tt"><p class="cn"><span>${X.planche} ${RO[k]} · ${esc(p.n)}</span> <span class="ou">· ${esc(p.outils.filter(x=>x!=p.n).join(', '))}</span></p><h2 tabindex="-1">${p.q?`<span>${esc(p.q)}</span><i> · </i>`:''}<span>${esc(p.t)}</span></h2></div>
  <div class="tx${p.qmc?' etapes':''}">${p.qmc?`<dl>${p.qmc.map((t,i)=>`<div><dt>${X.qmc[i]}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>`:`<p>${esc(p.p)}</p>`}${p.k?`<p class="nb">${esc(p.k[0])}<small>${esc(p.k[1])}</small></p>`:''}</div>
  <div class="net"></div><figure class="fig"></figure><svg class="fils" aria-hidden="true"></svg></div><nav class="bas" aria-label="${X.projets}"><button type="button" data-p="-1">← ${esc(a.nom)}</button>${p.x?`<button type="button" class="et">${X.etude}</button>`:''}<button type="button" data-p="1">${esc(z.nom)} →</button></nav><button type="button" class="fer" aria-label="${X.fermer}">×</button>`;
@@ -82,11 +82,12 @@ function passe(d){const n=P[k].i.length;if(n<2)return;s=mod(s+d,n);image(d);if(!
 // l'image agrandie garde sa légende et ses flèches
 function loupe(d){const g=P[k].i[s],l=$('.loupe'),foc=l.contains(document.activeElement)&&document.activeElement.dataset.s;l.hidden=false;l.innerHTML=`<figure><img src="${g.u}" alt="${esc(g.t)}">${legende()}</figure><button type="button" class="x" aria-label="${X.fermer}">×</button>`;poseLoupe();if(d&&!calme)l.querySelector('img').animate([{opacity:0,transform:`translateX(${d*18}px)`},{opacity:1,transform:'none'}],{duration:420,easing:EASE});(l.querySelector(`[data-s="${foc||1}"]`)||l.querySelector('.x')).focus({preventScroll:true})}
 function ferLoupe(){$('.loupe').hidden=true;($('.ft .fl button:last-child')||$('.fer')).focus({preventScroll:true})}
-// l'étude complète : une feuille posée sur la planche
+// l'étude complète : une feuille posée sur la planche, qui ne défile plus tant que l'étude est ouverte
+let haut0=0;
 function etude(){const p=P[k],x=p.x,d=document.createElement('div');d.className='etu';d.tabIndex=-1;
  d.innerHTML=`<div class="et-in"><p class="cn">${X.planche} ${RO[k]} · ${esc(p.nom)}</p><h2>${esc(x.titre.replace(/^[^—–]+ [—–] /,''))}</h2><p class="et-r">${esc(x.resume)}</p>${x.parts.map(q=>`<section>${q.t?`<h3>${esc(q.t)}</h3>`:'<span></span>'}<div>${q.p.map(l=>`<p>${esc(l)}</p>`).join('')}</div></section>`).join('')}${x.sources.length||x.refs.length?`<section class="et-s"><h3>${x.refs.length?X.refs:'Sources'}</h3><div>${x.sources.map(l=>`<p>${esc(l)}</p>`).join('')}${x.refs.map(([t,l,u])=>`<p>${esc(t)}${u?` <a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`:''}</p>`).join('')}</div></section>`:''}<button type="button" class="ret">${X.oeuvre}</button></div><button type="button" class="fer" aria-label="${X.fermer}">×</button>`;
- $('.ft').append(d);$('.cont').inert=true;d.focus({preventScroll:true})}
-function ferEtude(){const d=$('.etu');if(!d)return false;d.remove();$('.cont').inert=false;$('.et').focus({preventScroll:true});return true}
+ const f=$('.ft');haut0=f.scrollTop;f.scrollTop=0;f.classList.add('lit');f.append(d);$('.cont').inert=true;d.focus({preventScroll:true})}
+function ferEtude(){const d=$('.etu');if(!d)return false;d.remove();$('.cont').inert=false;const f=$('.ft');f.classList.remove('lit');f.scrollTop=haut0;$('.et').focus({preventScroll:true});return true}
 
 // gestes : rouler, glisser, toucher
 let x0=null,p0,bouge=0,vx=0,xp,roule=0,g0=null,gl=false;

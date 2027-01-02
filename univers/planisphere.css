@@ -59,3 +59,6 @@
 /* légende : flèches discrètes, source en petit, textes sur une ligne dès que la place le permet */
 .ps .leg small{font-size:12px;line-height:1.4}.ps .leg .fl{gap:8px}.ps .leg .fl em{font-size:14px;min-width:2.8em}.ps .leg .fl button{position:relative;width:32px;height:32px;font-size:14px}.ps .leg .fl button:after{content:"";position:absolute;inset:-6px -4px}
 @media(max-width:860px){.ps .leg small{font-size:11.5px}.ps .leg .fl button{width:36px;height:36px}}
+/* téléphone : une seule croix à l'écran, jamais posée sur le texte */
+.ps .ft.lit{overflow:hidden}.ps .etu{overscroll-behavior:contain}
+@media(max-width:860px){.ps .cont>.fer{position:absolute;top:12px;right:12px}.ps .etu{display:flex;flex-direction:column}.ps .etu:before{content:"";order:-2;position:sticky;top:0;z-index:1;flex:none;height:60px;background:var(--pap)}.ps .etu>.fer{order:-1;float:none;flex:none;align-self:flex-end;z-index:2;top:8px;right:auto;bottom:auto;margin:-52px 12px 0 0}.ps .et-in{padding-top:8px}}
