@@ -7,14 +7,14 @@ fr:{loc:'fr-FR',alt:{orbite:'Orbite de la Station spatiale',aurore:'Aurores bor�
  geste:'Découvrir le parcours',noms:['postes','projets','écoles','domaines','engagements'],familles:['Analyse & Stratégie','Création & Activation'],
  ciel:'Le ciel',retour:'Retour',remonter:'Remonter au ciel ↑',chapitres:'Chapitres',sommaire:'Sommaire',images:'Images du projet',avant:'Précédente',apres:'Suivante',portrait:'Portrait de Yu-Ting Tseng',
  credit:'Photos recadrées et retouchées : NASA (orbite, aurores) ; ',et:' et ',pv:' ; ',deed:'fr',
- fermer:'Fermer',loupe:'Image agrandie',nav:'Navigation principale',cv:'assets/cv/CV_Yu-Ting_Tseng_Marketing_FR.pdf',cvTitre:'Télécharger le CV (PDF)',autre:['EN','English version','en'],
+ fermer:'Fermer',accueil:'Accueil',pages:'Toutes les pages',loupe:'Image agrandie',nav:'Navigation principale',cv:'assets/cv/CV_Yu-Ting_Tseng_Marketing_FR.pdf',cvTitre:'Télécharger le CV (PDF)',autre:['EN','English version','en'],
  desc:'Portfolio Marketing de Yu-Ting Tseng – social media, content, performance et créativité.'},
 en:{loc:'en-GB',alt:{orbite:'Orbit of the Space Station',aurore:'Northern lights',strato:'Stratosphere',nuages:'Above the clouds',survol:'Paris from a plane',toits:'Dome of Les Invalides'},
  chaos:['Thousands of','<em>data</em> points.','No meaning,','for now.'],ordre:['I reveal','the <em>trends</em>','that inform','decisions.'],
  geste:'Discover my background',noms:['roles','projects','schools','areas','activities'],familles:['Analytics & Strategy','Creative & Activation'],
  ciel:'The sky',retour:'Back',remonter:'Back up to the sky ↑',chapitres:'Chapters',sommaire:'Contents',images:'Project images',avant:'Previous',apres:'Next',portrait:'Portrait of Yu-Ting Tseng',
  credit:'Photos cropped and retouched: NASA (orbit, northern lights); ',et:' and ',pv:'; ',deed:'en',
- fermer:'Close',loupe:'Enlarged image',nav:'Main navigation',cv:'assets/cv/CV_Yu-Ting_Tseng_Marketing_EN.pdf',cvTitre:'Download CV (PDF)',autre:['FR','Version française','fr'],
+ fermer:'Close',accueil:'Home',pages:'All pages',loupe:'Enlarged image',nav:'Main navigation',cv:'assets/cv/CV_Yu-Ting_Tseng_Marketing_EN.pdf',cvTitre:'Download CV (PDF)',autre:['FR','Version française','fr'],
  desc:"Yu-Ting Tseng's Marketing Portfolio – social media, content, performance and creativity."}};
 // Langue : adresse (?lang=en), sinon choix enregistré sur le site, sinon français
 const memo=v=>{try{return v?localStorage.setItem('pf-lang',v):localStorage.getItem('pf-lang')}catch(e){}};
@@ -27,8 +27,17 @@ const esc=s=>nb(String(s??'')).replace(/&/g,'&amp;').replace(/</g,'&lt;').replac
 function langue(l){L0=l;T=TXT[l];const en=l=='en';U=en?UNIVERS_EN:UNIVERS;G=U.galaxies;S=U.soleil;X=en?EXPOS_EN:EXPOS;EX=en?EXPO_EXTRA_EN:EXPO_EXTRA;
  // Adresses publiques de chaque chapitre (liens déjà partagés : ne pas les changer)
  ['experience','portfolio','education','skills','extracurricular'].forEach((a,k)=>G[k].ad=a);
- document.documentElement.lang=l;$('meta[name=description]').content=T.desc;$('header nav').setAttribute('aria-label',T.nav);const c=$('#cv');c.href=T.cv;c.title=T.cvTitre;
+ document.documentElement.lang=l;$('meta[name=description]').content=T.desc;$('header nav').setAttribute('aria-label',T.nav);listeMenu();
  const b=$('#langue');b.textContent=T.autre[0];b.title=T.autre[1];b.setAttribute('aria-label',T.autre[1]);b.lang=T.autre[2];$('#loupe').setAttribute('aria-label',T.loupe);$('#loupe button').textContent=T.fermer}
+// Menu : toutes les pages du site dans une seule liste dépliée, chacune à un clic
+function listeMenu(){const l=(h,t)=>`<button type="button" data-va="${h}"><b>${esc(t)}</b></button>`,m=$('#menu');
+ m.innerHTML=`<nav aria-label="${T.pages}"><div class="m-ch">${G.map(g=>`<section><h2>${l(g.ad,g.court)}</h2><ul>${g.items.map(i=>`<li>${l(g.ad+'/'+i.id,i.court)}</li>`).join('')}</ul></section>`).join('')}</div><p class="m-pied">${l('univers',T.accueil)}${l('contact','Contact')}<a href="${T.cv}" download title="${T.cvTitre}"><b>CV (PDF)</b></a></p></nav>`;
+ $('#ouvrir').textContent=m.hidden?'Menu':T.fermer}
+const ouvert=()=>!$('#menu').hidden;
+function menu(o){const m=$('#menu');if(o==ouvert())return;m.hidden=!o;vue.inert=o;B.classList.toggle('menu',o);const b=$('#ouvrir');b.setAttribute('aria-expanded',o);b.textContent=o?T.fermer:'Menu';
+ if(o){m.scrollTop=0;ici()}}
+// Page en cours, signalée dans la liste
+function ici(){const h=etat.n=='chaos'?'':etat.g==null?etat.n:G[etat.g].ad+(etat.i!=null?'/'+G[etat.g].items[etat.i].id:'');$('#menu').querySelectorAll('[data-va]').forEach(b=>b.dataset.va==h?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 langue(L0);
 // La descente : chaque entrée d'un chapitre est un palier, de l'espace aux toits de Paris
 // [altitude en mètres, couleur du haut, couleur du bas, texte clair] ; les noms sont dans TXT
@@ -187,16 +196,16 @@ const va=h=>{const n=lire(h);if(n.n=='univers'&&etat.n=='univers'){vue.scrollTo(
 function basculer(){const P=[...vue.querySelectorAll('.palier')],y=vue.scrollTop;let i=0;P.forEach((e,j)=>{if(e.offsetTop<=y+1)i=j});const q=P.length?(y-P[i].offsetTop)/P[i].offsetHeight:y/Math.max(1,vue.scrollHeight-Ht);
  langue(L0=='fr'?'en':'fr');memo(L0);try{history.replaceState(null,'',adresse(location.hash.slice(1)))}catch(e){}
  const st=etat;vue.innerHTML=V[st.n](st.g,st.i);vue.querySelectorAll('.v,.epars span').forEach(e=>e.style.animationDelay='0s');ranger();placer();zone();titre();
- const N=vue.querySelectorAll('.palier')[i];vue.scrollTop=N?N.offsetTop+q*N.offsetHeight:q*Math.max(0,vue.scrollHeight-Ht);descend();anime()}
+ const N=vue.querySelectorAll('.palier')[i];vue.scrollTop=N?N.offsetTop+q*N.offsetHeight:q*Math.max(0,vue.scrollHeight-Ht);descend();anime();if(ouvert())ici()}
 const monter=()=>va(etat.n=='fiche'?G[etat.g].ad:etat.n=='univers'?'':'univers');
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(!e.target.closest('a,header'))ordre();return}if(b.dataset.va!=null)va(b.dataset.va);else if(b.id=='retour')monter();else if(b.id=='nom')va('univers');else if(b.id=='langue')basculer();
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(ouvert())e.target.closest('a')||menu(false);else if(!e.target.closest('a,header'))ordre();return}if(b.id=='ouvrir'){menu(!ouvert());return}if(b.id!='langue')menu(false);if(b.dataset.va!=null)va(b.dataset.va);else if(b.id=='retour')monter();else if(b.id=='nom')va('univers');else if(b.id=='langue')basculer();
  else if(b.dataset.pas){const d=b.closest('.defile').firstChild;d.scrollBy({left:b.dataset.pas*(d.firstChild.offsetWidth+18),behavior:calme?'auto':'smooth'})}
  else if(b.dataset.img){const l=$('#loupe');l.querySelector('img').src=b.dataset.img;l.hidden=false;l.b=b;l.querySelector('button').focus()}});
 const ferme=()=>{const l=$('#loupe');if(l.hidden)return false;l.hidden=true;l.b?.focus();return true};$('#loupe').addEventListener('click',ferme);
-addEventListener('keydown',e=>{if(e.key=='Escape'&&!ferme()&&etat.n!='chaos')monter();if(e.key=='Tab'&&!$('#loupe').hidden)e.preventDefault()});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&!ferme()){if(ouvert()){menu(false);$('#ouvrir').focus()}else if(etat.n!='chaos')monter()}if(e.key=='Tab'&&!$('#loupe').hidden)e.preventDefault()});
 addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' ','Enter'].includes(e.key)&&etat.n=='chaos'&&!e.target.closest('button,a')){e.preventDefault();ordre()}});
-addEventListener('popstate',()=>{try{history.replaceState(null,'',adresse(location.hash.slice(1)))}catch(e){}aller(lire(location.hash))});
-let garde=0;const ordre=()=>{if(etat.n=='chaos'){garde=performance.now()+1900;va('univers')}};addEventListener('wheel',e=>{if(e.deltaY>3)ordre();if(etat.n=='univers'&&performance.now()<garde)e.preventDefault()},{passive:false});
+addEventListener('popstate',()=>{menu(false);try{history.replaceState(null,'',adresse(location.hash.slice(1)))}catch(e){}aller(lire(location.hash))});
+let garde=0;const ordre=()=>{if(etat.n=='chaos'&&!ouvert()){garde=performance.now()+1900;va('univers')}};addEventListener('wheel',e=>{if(e.deltaY>3)ordre();if(etat.n=='univers'&&performance.now()<garde)e.preventDefault()},{passive:false});
 let ty=0;addEventListener('touchstart',e=>ty=e.touches[0].clientY,{passive:true});addEventListener('touchmove',e=>{if(ty-e.touches[0].clientY>40)ordre()},{passive:true});
 vue.addEventListener('mouseover',e=>{const g=e.target.closest('.gal');survol=g?+g.dataset.k:-1});let tv;addEventListener('mousemove',()=>{if(etat.n!='chaos'||calme)return;vise=.16;clearTimeout(tv);tv=setTimeout(()=>vise=0,450)},{passive:true});vue.addEventListener('focusin',e=>{const g=e.target.closest('.gal');if(g)survol=+g.dataset.k});
 // Pendant la descente : l'altitude se compte en direct, l'en-tête suit la lumière du palier

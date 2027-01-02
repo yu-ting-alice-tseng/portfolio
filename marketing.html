@@ -31,13 +31,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <button id="retour" type="button" class="non"><span aria-hidden="true">←</span> <span id="ou">Retour</span></button>
   <button id="nom" type="button">Yu-Ting Tseng</button>
   <nav aria-label="Navigation principale">
-    <button type="button" class="lg" data-va="portfolio">Portfolio</button>
-    <a class="lg" id="cv" href="assets/cv/CV_Yu-Ting_Tseng_Marketing_FR.pdf" download title="Télécharger le CV (PDF)">CV (PDF)</a>
-    <button type="button" data-va="contact">Contact</button>
+    <button type="button" id="ouvrir" aria-expanded="false" aria-controls="menu">Menu</button>
     <button type="button" id="langue" lang="en" title="English version" aria-label="English version">EN</button>
   </nav>
 </header>
 <main id="vue"></main>
+<div id="menu" hidden></div>
 <div id="loupe" hidden role="dialog" aria-modal="true" aria-label="Image agrandie"><button type="button">Fermer</button><img alt=""></div>
 <script src="univers/univers.js?v=20270102e"></script>
 <script src="univers/expos.js?v=20270102e"></script>
