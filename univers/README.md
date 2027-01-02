@@ -2,10 +2,10 @@
 
 En ligne depuis le 16/11/2026 : `marketing.html` (structure et styles). L'ancienne page est `marketing-cv.html`.
 
-- `univers.js` : contenu des galaxies, repris de `marketing.html` (français)
-- `aube.js` : moteur (ciel en désordre, galaxies, chapitres, fiches, adresses)
+- `univers.js` et `univers.en.js` : contenu des galaxies en français et en anglais (mêmes identifiants, même ordre ; modifier les deux ensemble)
+- `aube.js` : moteur (ciel en désordre, galaxies, chapitres, fiches, adresses, changement de langue) ; textes d'interface FR / EN dans la table `TXT`
 - `aube.css` : styles de la page
-- `expos.js` : contenu des projets, extrait de `portfolio-marketing.html` par script
+- `expos.js` et `expos.en.js` : contenu des projets, extrait de `portfolio-marketing.html` par `tools/build-expos.js` (ne pas modifier à la main)
 - `ville-nuit.webp`, `ville-jour.webp` : la même vue de Paris, ciel détouré (photo de Boris Dzhingarov, CC BY 2.0, retouchée, crédit sur la page Contact)
 - `voie.webp` : Voie lactée
 - `portrait.webp` : photo de profil sur fond gris chaud, pour la présentation du ciel et la page Contact

@@ -1,23 +1,48 @@
 // Page marketing « De la nuit à l'aube » : ciel étoilé en désordre, galaxies, puis un chapitre par heure du jour
 {
-const U=UNIVERS,G=U.galaxies,S=U.soleil,$=s=>document.querySelector(s),vue=$('#vue'),B=document.body,cv=$('#etoiles'),cx=cv.getContext('2d'),ville=$('#ville');
+// Textes de la page dans les deux langues ; les contenus viennent de univers(.en).js et expos(.en).js
+const TXT={
+fr:{loc:'fr-FR',alt:{orbite:'Orbite de la Station spatiale',aurore:'Aurores boréales',strato:'Stratosphère',nuages:'Au-dessus des nuages',survol:"Paris vu d'avion",toits:'Dôme des Invalides'},
+ chaos:['Des milliers','de <em>données.</em>','Aucun sens,',"pour l'instant."],ordre:['Je révèle','les <em>tendances</em>','qui éclairent','les décisions.'],
+ geste:'Découvrir le parcours',noms:['postes','projets','écoles','domaines','engagements'],familles:['Analyse & Stratégie','Création & Activation'],
+ ciel:'Le ciel',retour:'Retour',remonter:'Remonter au ciel ↑',chapitres:'Chapitres',sommaire:'Sommaire',images:'Images du projet',avant:'Précédente',apres:'Suivante',portrait:'Portrait de Yu-Ting Tseng',
+ credit:'Photos recadrées et retouchées : NASA (orbite, aurores) ; ',et:' et ',pv:' ; ',deed:'fr',
+ fermer:'Fermer',loupe:'Image agrandie',nav:'Navigation principale',cv:'assets/cv/CV_Yu-Ting_Tseng_Marketing_FR.pdf',cvTitre:'Télécharger le CV (PDF)',autre:['EN','English version','en'],
+ desc:'Portfolio Marketing de Yu-Ting Tseng – social media, content, performance et créativité.'},
+en:{loc:'en-GB',alt:{orbite:'Orbit of the Space Station',aurore:'Northern lights',strato:'Stratosphere',nuages:'Above the clouds',survol:'Paris from a plane',toits:'Dome of Les Invalides'},
+ chaos:['Thousands of','<em>data</em> points.','No meaning,','for now.'],ordre:['I reveal','the <em>trends</em>','that inform','decisions.'],
+ geste:'Discover my background',noms:['roles','projects','schools','areas','activities'],familles:['Analytics & Strategy','Creative & Activation'],
+ ciel:'The sky',retour:'Back',remonter:'Back up to the sky ↑',chapitres:'Chapters',sommaire:'Contents',images:'Project images',avant:'Previous',apres:'Next',portrait:'Portrait of Yu-Ting Tseng',
+ credit:'Photos cropped and retouched: NASA (orbit, northern lights); ',et:' and ',pv:'; ',deed:'en',
+ fermer:'Close',loupe:'Enlarged image',nav:'Main navigation',cv:'assets/cv/CV_Yu-Ting_Tseng_Marketing_EN.pdf',cvTitre:'Download CV (PDF)',autre:['FR','Version française','fr'],
+ desc:"Yu-Ting Tseng's Marketing Portfolio – social media, content, performance and creativity."}};
+// Langue : adresse (?lang=en), sinon choix enregistré sur le site, sinon français
+const memo=v=>{try{return v?localStorage.setItem('pf-lang',v):localStorage.getItem('pf-lang')}catch(e){}};
+let L0=new URLSearchParams(location.search).get('lang');if(TXT[L0])memo(L0);else L0=memo();if(!TXT[L0])L0='fr';
+const adresse=h=>(L0=='en'?'?lang=en':location.pathname)+(h?'#'+h:'');
+let T,U,G,S,X,EX;
+const $=s=>document.querySelector(s),vue=$('#vue'),B=document.body,cv=$('#etoiles'),cx=cv.getContext('2d'),ville=$('#ville');
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=s=>nb(String(s??'')).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-// Adresses publiques de chaque chapitre (liens déjà partagés : ne pas les changer)
-['experience','portfolio','education','skills','extracurricular'].forEach((a,k)=>G[k].ad=a);
+function langue(l){L0=l;T=TXT[l];const en=l=='en';U=en?UNIVERS_EN:UNIVERS;G=U.galaxies;S=U.soleil;X=en?EXPOS_EN:EXPOS;EX=en?EXPO_EXTRA_EN:EXPO_EXTRA;
+ // Adresses publiques de chaque chapitre (liens déjà partagés : ne pas les changer)
+ ['experience','portfolio','education','skills','extracurricular'].forEach((a,k)=>G[k].ad=a);
+ document.documentElement.lang=l;$('meta[name=description]').content=T.desc;$('header nav').setAttribute('aria-label',T.nav);const c=$('#cv');c.href=T.cv;c.title=T.cvTitre;
+ const b=$('#langue');b.textContent=T.autre[0];b.title=T.autre[1];b.setAttribute('aria-label',T.autre[1]);b.lang=T.autre[2];$('#loupe').setAttribute('aria-label',T.loupe);$('#loupe button').textContent=T.fermer}
+langue(L0);
 // La descente : chaque entrée d'un chapitre est un palier, de l'espace aux toits de Paris
-// [altitude en mètres, ce que l'on y trouve, image, couleur du haut, couleur du bas, texte clair]
+// [altitude en mètres, couleur du haut, couleur du bas, texte clair] ; les noms sont dans TXT
 const ALT={
- orbite:[400000,'Orbite de la Station spatiale','#05070d','#0d1622',1],
- aurore:[110000,'Aurores boréales','#070b16','#132826',1],
- strato:[30000,'Stratosphère','#080c18','#c9d6de',1],
- nuages:[10000,'Au-dessus des nuages','#aebccf','#e9ddd6',0],
- survol:[1000,"Paris vu d'avion",'#efe3d6','#ddd3cb',0],
- toits:[107,'Dôme des Invalides','#eee6da','#efe8dd',0]};
+ orbite:[400000,'#05070d','#0d1622',1],
+ aurore:[110000,'#070b16','#132826',1],
+ strato:[30000,'#080c18','#c9d6de',1],
+ nuages:[10000,'#aebccf','#e9ddd6',0],
+ survol:[1000,'#efe3d6','#ddd3cb',0],
+ toits:[107,'#eee6da','#efe8dd',0]};
 const PALIERS={3:['orbite','nuages','toits'],6:Object.keys(ALT)},PF=1,CO=3,DEPART=36000000;
 // Nombre d'engagements d'un chapitre (le bénévolat en regroupe plusieurs)
 const nbE=g=>g.items.reduce((n,i)=>n+(i.liste?i.liste.length:1),0);
-const hauteur=m=>m>=995?Math.round(m/1000).toLocaleString('fr-FR')+' km':Math.round(m)+' m';
+const hauteur=m=>m>=995?Math.round(m/1000).toLocaleString(T.loc)+' km':Math.round(m)+' m';
 // Une heure du jour par chapitre : même ciel, même ville, autre lumière [haut, horizon, accent]
 const H={nuit:['#0b0e16','#2f2d38'],
  experiences:['#e4e2db','#f8efda','#8a6728','#f8f2e6'],associations:['#d6e0e6','#f5eee1','#3f6475','#f3f3ee'],
@@ -78,72 +103,78 @@ function entree(i,k){const st=i.stats||(i.chiffre&&k!=CO?[[i.chiffre,i.legende]]
  const ids=i.oeuvres?i.oeuvres.map(o=>o[2]):i.lien?[i.lien[1]]:[];
  if(ids.length)d+=`<div class="liees">${ids.map(h=>{const id=h.split('#')[1],m=G[PF].items.find(w=>EXPO_DE[w.id]==id);return m?oeuvre(m,0):''}).join('')}</div>`;
  return`<article class="entree${k==CO?' comp':''}" data-id="${i.id}"><header><h2>${esc(i.titre).replace(' / ','\u00a0/ ')}</h2>${i.org?`<p>${esc(i.org)}</p>`:''}${i.dates?`<p class="quand">${esc(i.dates)}<br>${esc(i.lieu)}</p>`:''}</header><div>${d}</div></article>`}
-const suivants=k=>{const a=(k+G.length-1)%G.length,z=(k+1)%G.length;return`<nav class="voisins ch" aria-label="Chapitres"><button type="button" data-va="${G[a].ad}">← ${COURT[a]}</button><button type="button" data-va="univers">Remonter au ciel ↑</button><button type="button" data-va="${G[z].ad}">${COURT[z]} →</button></nav>`};
+const suivants=k=>{const a=(k+G.length-1)%G.length,z=(k+1)%G.length;return`<nav class="voisins ch" aria-label="${T.chapitres}"><button type="button" data-va="${G[a].ad}">← ${G[a].court}</button><button type="button" data-va="univers">${T.remonter}</button><button type="button" data-va="${G[z].ad}">${G[z].court} →</button></nav>`};
 // La phrase de l'ouverture : quatre fragments épars, qui viennent se ranger sur une ligne avec les étoiles
 const mots=(m,c)=>`<h1 class="${c}" tabindex="-1">${m.map((x,i)=>`<span class="m${i}">${x}</span>`).join(' ')}</h1>`;
 const melange=(a,b)=>'#'+[1,3,5].map(i=>Math.round((parseInt(a.substr(i,2),16)+parseInt(b.substr(i,2),16))/2).toString(16).padStart(2,'0')).join('');
-const paliers=k=>PALIERS[G[k].items.length].map(id=>Object.assign([...ALT[id]],{id}));
+const paliers=k=>PALIERS[G[k].items.length].map(id=>Object.assign([ALT[id][0],T.alt[id],...ALT[id].slice(1)],{id}));
 // Présentation : qui, quoi, où, en une lecture ; chaque ligne mène à son chapitre
-const profil=()=>`<div class="profil"><img class="moi v" style="--i:11" src="univers/portrait.webp" alt="Portrait de Yu-Ting Tseng" width="413" height="531"><dl>${U.profil.map(([t,...l],i)=>`<div class="v" style="--i:${12+i*2}"><dt>${esc(t)}</dt>${l.map(x=>`<dd><button type="button" data-va="${x[1]}"><b>${esc(x[0])}</b></button></dd>`).join('')}</div>`).join('')}</dl></div>`;
-const galaxies=()=>G.map((g,k)=>{const p=P0[k],n=nbE(g);return`<button type="button" class="gal v" data-k="${k}" data-va="${g.ad}" style="--i:${16+k*2};left:${p.x}px;top:${p.y+ (petit?22:26)}px;width:${Math.max(p.r*2.1,petit?150:170)}px;height:${p.r*1.5+(petit?64:74)}px"><b>${esc(g.court||COURT[k])}</b><small>${n} ${NOMS[k]}</small></button>`}).join('');
+const profil=()=>`<div class="profil"><img class="moi v" style="--i:11" src="univers/portrait.webp" alt="${T.portrait}" width="413" height="531"><dl>${U.profil.map(([t,...l],i)=>`<div class="v" style="--i:${12+i*2}"><dt>${esc(t)}</dt>${l.map(x=>`<dd><button type="button" data-va="${x[1]}"><b>${esc(x[0])}</b></button></dd>`).join('')}</div>`).join('')}</dl></div>`;
+const galaxies=()=>G.map((g,k)=>{const p=P0[k],n=nbE(g);return`<button type="button" class="gal v" data-k="${k}" data-va="${g.ad}" style="--i:${16+k*2};left:${p.x}px;top:${p.y+ (petit?22:26)}px;width:${Math.max(p.r*2.1,petit?150:170)}px;height:${p.r*1.5+(petit?64:74)}px"><b>${esc(g.court)}</b><small>${n} ${T.noms[k]}</small></button>`}).join('');
 // Téléphone : les galaxies se posent sous la présentation, la page défile
 function ranger(){if(etat.n!='univers'||!petit)return;const r=vue.querySelector('.profil');bas0=r.offsetTop+r.offsetHeight;P0=G.map((_,k)=>pos(k));const c=vue.querySelector('.gals');c.innerHTML=galaxies();c.style.height=Math.min(W*1.75,760)+40+Ht*.13+'px'}
 const V={
- chaos:()=>`<section class="ecran">${mots(['Des milliers','de <em>données.</em>','Aucun sens,',"pour l'instant."],'epars')}<button class="geste" type="button" data-va="univers">Découvrir le parcours</button></section>`,
- univers:()=>`<section class="ecran" style="height:100%">${mots(['Je révèle','les <em>tendances</em>','qui éclairent','les décisions.'],'range')}${profil()}<div class="gals">${galaxies()}</div></section>`,
+ chaos:()=>`<section class="ecran">${mots(T.chaos,'epars')}<button class="geste" type="button" data-va="univers">${T.geste}</button></section>`,
+ univers:()=>`<section class="ecran" style="height:100%">${mots(T.ordre,'range')}${profil()}<div class="gals">${galaxies()}</div></section>`,
  chap:k=>{const g=G[k];
-  const t=`<div class="titre"><h1 class="v" tabindex="-1">${esc(g.nom)}</h1><p class="sous v" style="--i:1">${k==PF?'<span class="fam">Analyse & Stratégie</span> <span class="fam cr">Création & Activation</span>'.replace(/&/g,'&amp;'):esc(g.desc)}</p></div>`;
+  const t=`<div class="titre"><h1 class="v" tabindex="-1">${esc(g.nom)}</h1><p class="sous v" style="--i:1">${k==PF?`<span class="fam">${esc(T.familles[0])}</span> <span class="fam cr">${esc(T.familles[1])}</span>`:esc(g.desc)}</p></div>`;
   if(k==PF)return`<section class="ecran">${t}<div class="oeuvres">${g.items.map((i,j)=>oeuvre(i,j)).join('')}</div></section>`;
   const L=paliers(k),n=L.length;
-  return`<section class="palier ciel"><div class="ouvre">${t}<nav class="echelle" aria-label="Sommaire">${g.items.map((i,j)=>`<button type="button" class="v" data-va="${g.ad}/${i.id}" style="--i:${4+j}"><span>${hauteur(L[j][0])}</span><b>${esc(i.court)}</b></button>`).join('')}</nav></div></section>`
+  return`<section class="palier ciel"><div class="ouvre">${t}<nav class="echelle" aria-label="${T.sommaire}">${g.items.map((i,j)=>`<button type="button" class="v" data-va="${g.ad}/${i.id}" style="--i:${4+j}"><span>${hauteur(L[j][0])}</span><b>${esc(i.court)}</b></button>`).join('')}</nav></div></section>`
    +g.items.map((i,j)=>{const[a,nom,haut,bas,clair]=L[j],av=j?melange(L[j-1][3],haut):'#0b0e16',ap=j<n-1?melange(bas,L[j+1][2]):bas;
     return`<section class="palier${clair?' clair':''} p-${L[j].id}" style="--haut:${haut};--bas:${bas};background:linear-gradient(${av},${haut} 26vh,${bas} calc(100% - 26vh),${ap})"><div class="paysage" aria-hidden="true"><img src="univers/descente/${L[j].id}.webp" alt="" ${j?'loading="lazy"':''}></div><div class="texte"><p class="alt"><b>${hauteur(a)}</b> ${esc(nom)}</p>${entree(i,k)}</div></section>`}).join('')
    +`<div class="sol" style="background:${L[n-1][3]}">${suivants(k)}</div><div class="altimetre" aria-hidden="true"><b></b></div>`},
- contact:()=>`<section class="ecran joindre"><div><h1 class="v" tabindex="-1">${esc(S.titre)}</h1><p class="sous v" style="--i:1">${esc(S.texte)}</p></div><img class="moi v" style="--i:2" src="univers/portrait.webp" alt="Portrait de Yu-Ting Tseng" width="168" height="210"><dl class="contact v" style="--i:3">${S.contact.map(c=>`<div><dt>${esc(c[0])}</dt><dd>${c[2]?`<a href="${c[2]}"${c[0]=='CV'?' download':' target="_blank" rel="noopener"'}>${esc(c[1])}</a>`:esc(c[1])}</dd></div>`).join('')}</dl><p class="credit">Photos recadrées et retouchées : NASA (orbite, aurores) ; <a href="https://commons.wikimedia.org/wiki/File:Meteotek08_-_curvatura.jpg" target="_blank" rel="noopener">meteotek08</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 2.0</a> ; <a href="https://commons.wikimedia.org/wiki/File:2021-10-05_19_18_31_Stratocumulus_clouds_over_the_Pacific_Ocean_viewed_from_an_airplane_headed_to_Hawaii_from_California.jpg" target="_blank" rel="noopener">Famartin</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a> ; <a href="https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_Paris_01.jpg" target="_blank" rel="noopener">Joe Mabel</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.fr" target="_blank" rel="noopener">CC BY 3.0</a> ; <a href="https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_Paris_(14619557430).jpg" target="_blank" rel="noopener">Anyul Rivas</a> et <a href="https://www.flickr.com/photos/81894496@N06/9898896496" target="_blank" rel="noopener">Boris Dzhingarov</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.fr" target="_blank" rel="noopener">CC BY 2.0</a></p></section>`,
- fiche:(k,j)=>{const g=G[k],i=g.items[j],x=EXPOS.find(e=>e.id==EXPO_DE[i.id]);
+ contact:()=>`<section class="ecran joindre"><div><h1 class="v" tabindex="-1">${esc(S.titre)}</h1><p class="sous v" style="--i:1">${esc(S.texte)}</p></div><img class="moi v" style="--i:2" src="univers/portrait.webp" alt="${T.portrait}" width="168" height="210"><dl class="contact v" style="--i:3">${S.contact.map(c=>`<div><dt>${esc(c[0])}</dt><dd>${c[2]?`<a href="${c[2]}"${c[0]=='CV'?' download':' target="_blank" rel="noopener"'}>${esc(c[1])}</a>`:esc(c[1])}</dd></div>`).join('')}</dl><p class="credit">${T.credit}<a href="https://commons.wikimedia.org/wiki/File:Meteotek08_-_curvatura.jpg" target="_blank" rel="noopener">meteotek08</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.${T.deed}" target="_blank" rel="noopener">CC BY-SA 2.0</a>${T.pv}<a href="https://commons.wikimedia.org/wiki/File:2021-10-05_19_18_31_Stratocumulus_clouds_over_the_Pacific_Ocean_viewed_from_an_airplane_headed_to_Hawaii_from_California.jpg" target="_blank" rel="noopener">Famartin</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.${T.deed}" target="_blank" rel="noopener">CC BY-SA 4.0</a>${T.pv}<a href="https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_Paris_01.jpg" target="_blank" rel="noopener">Joe Mabel</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.${T.deed}" target="_blank" rel="noopener">CC BY 3.0</a>${T.pv}<a href="https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_Paris_(14619557430).jpg" target="_blank" rel="noopener">Anyul Rivas</a>${T.et}<a href="https://www.flickr.com/photos/81894496@N06/9898896496" target="_blank" rel="noopener">Boris Dzhingarov</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.${T.deed}" target="_blank" rel="noopener">CC BY 2.0</a></p></section>`,
+ fiche:(k,j)=>{const g=G[k],i=g.items[j],x=X.find(e=>e.id==EXPO_DE[i.id]);
   const tete=`<section class="tete titre"><h1 class="v" tabindex="-1">${esc(i.titre)}</h1><p class="sous v" style="--i:1">${esc(i.sur.replace(/^\d+ · /,''))}</p></section>`;
   const st=(x&&x.stats&&x.stats.length?x.stats:i.stats)||(i.chiffre?[[i.chiffre,i.legende]]:[]);
   let c='';
   if(x)c+=`<p class="resume">${esc(x.resume)}</p>`;
   c+=`<div>${img(i.image,i.titre)}</div>`+chiffres(st);
   if(x){if(x.note)c+=`<p class="source">${esc(x.note.replace(/^⚠\s*/,''))}</p>`;
-   for(const b of [...(x.blocs||[]),...(EXPO_EXTRA[x.id]||[])]){
+   for(const b of [...(x.blocs||[]),...(EX[x.id]||[])]){
     for(const q of b.parts)if(q.t||q.p.length)c+=`<div class="bloc">${q.t?`<h2>${esc(q.t)}</h2>`:'<span></span>'}<div>${q.p.map(p=>`<p>${esc(p)}</p>`).join('')}</div></div>`;
-    if(b.imgs.length>1)c+=`<div class="defile"><div class="bande${x.id=='engoo-weekly'?' une':''}" tabindex="0" role="group" aria-label="Images du projet">${b.imgs.map(s=>img(s,x.titre)).join('')}</div><p class="pas"><button type="button" class="lien" data-pas="-1">Précédente</button><button type="button" class="lien" data-pas="1">Suivante</button></p></div>`;else if(b.imgs.length)c+=`<div>${img(b.imgs[0],b.parts[0]?.t||x.titre)}</div>`}
+    if(b.imgs.length>1)c+=`<div class="defile"><div class="bande${x.id=='engoo-weekly'?' une':''}" tabindex="0" role="group" aria-label="${T.images}">${b.imgs.map(s=>img(s,x.titre)).join('')}</div><p class="pas"><button type="button" class="lien" data-pas="-1">${T.avant}</button><button type="button" class="lien" data-pas="1">${T.apres}</button></p></div>`;else if(b.imgs.length)c+=`<div>${img(b.imgs[0],b.parts[0]?.t||x.titre)}</div>`}
    if(x.source)c+=`<p class="source">${esc(x.source)}</p>`;if(x.tags)c+=`<p class="source">${esc(x.tags.join(', '))}</p>`}
   const n=g.items.length,f=forme(n),a=g.items[(j+n-1)%n],z=g.items[(j+1)%n];
   c+=`<nav class="voisins" aria-label="${esc(g.nom)}"><button type="button" data-va="${g.ad}/${a.id}">← ${esc(a.court)}</button><svg viewBox="0 0 220 70" aria-hidden="true"><path d="M${f.map(p=>p.x*220+' '+p.y*100).join('L')}"/>${f.map((p,q)=>`<circle cx="${p.x*220}" cy="${p.y*100}" r="${q==j?7:3}"/>`).join('')}</svg><button type="button" data-va="${g.ad}/${z.id}">${esc(z.court)} →</button></nav>`;
   return tete+`<div class="corps v" style="--i:3">${c}</div>`}
 };
-const COURT=G.map(g=>g.court),NOMS=['postes','projets','écoles','domaines','engagements'],n2=x=>+x.toFixed(2);
 const oeuvre=(i,j)=>`<button type="button" class="oe v${i.id=='p-penwards'?'':' clair'}${i.cat[0]=='C'?' cr':''}" data-va="portfolio/${i.id}" style="--i:${4+j}"><span><img src="${i.image}" alt=""></span><b>${esc(i.court)}</b><small>${esc((i.chiffre?i.chiffre+' ':'')+i.legende)}</small><small class="outils">${esc(i.outils.join(', '))}</small></button>`;
 function lire(h){h=decodeURIComponent(h.replace(/^#/,''));if(!h)return{n:'chaos'};if(h=='univers'||h=='contact')return{n:h};if(h.startsWith('volunteer'))h='extracurricular/benevolat';const[a,b]=h.split('/'),g=G.findIndex(x=>x.ad==a||x.id==a);if(g<0)return{n:'chaos'};if(!b)return{n:'chap',g};const i=G[g].items.findIndex(x=>x.id==b);return i<0?{n:'chap',g}:g==PF?{n:'fiche',g,i}:{n:'chap',g,i}}
+function titre(){const st=etat;$('#ou').textContent=st.n=='fiche'?G[st.g].court:st.n=='univers'?T.retour:T.ciel;
+ document.title=(st.n=='fiche'?G[st.g].items[st.i].court:st.n=='chap'?G[st.g].nom:st.n=='contact'?'Contact':'Marketing')+' · Yu-Ting Tseng';}
+const zone=()=>{zones=etat.g!=null&&etat.g==PF?[]:[...vue.querySelectorAll(etat.n=='contact'?'h1,.sous,.contact,.moi':'h1 span')].map(e=>{const r=e.getBoundingClientRect();return[r.left-26,r.right+26,r.top-10,r.bottom+10]})};
 function aller(st,premier){
  const chute=st.n=='chap'&&st.g!=PF,jour=st.g!=null&&!chute;for(const e of E){e.sx=e.x;e.sy=e.y;e.sA=e.A}
  etat=st;survol=-1;vise=0;if(st.n=='chaos')appel=0;t0=performance.now()+(premier||calme?0:380);anime();vue.classList.add('part');B.classList.toggle('nuit',!jour);B.classList.remove('lu');B.classList.toggle('chute',chute);
  const k=jour?G[st.g].id:'nuit';for(const c in ciels)ciels[c].classList.toggle('on',c==k);
  for(const[p,v]of[['--accent',H[k][2]],['--accent-jour',H[chute?G[st.g].id:k][2]],['--fond',H[k][3]],['--brume',H[k][1]]])jour||chute&&p=='--accent-jour'?B.style.setProperty(p,v):B.style.removeProperty(p);
- $('#retour').classList.toggle('non',st.n=='chaos');$('#ou').textContent=st.n=='fiche'?COURT[st.g]:st.n=='univers'?'Retour':'Le ciel';
- document.title=(st.n=='fiche'?G[st.g].items[st.i].court:st.n=='chap'?G[st.g].nom:st.n=='contact'?'Contact':'Marketing')+' · Yu-Ting Tseng';
+ $('#retour').classList.toggle('non',st.n=='chaos');titre();
  ville.style.transition='';placer();const moi=etat;
  const av=st.n=='univers'&&!calme?[...vue.querySelectorAll('.epars span')].map(e=>e.getBoundingClientRect()):[];
  setTimeout(()=>{if(etat!=moi)return;vue.innerHTML=V[st.n](st.g,st.i);vue.scrollTop=0;ranger();placer();
-  zones=jour?[]:[...vue.querySelectorAll(st.n=='contact'?'h1,.sous,.contact,.moi':'h1 span')].map(e=>{const r=e.getBoundingClientRect();return[r.left-26,r.right+26,r.top-10,r.bottom+10]});
+  zone();
   if(av.length)vue.querySelectorAll('.range span').forEach((e,i)=>{const r=e.getBoundingClientRect(),a=av[petit?i:[0,2,1,3][i]];e.animate([{translate:`${a.left-r.left}px ${a.top-r.top}px`,opacity:0},{opacity:1,offset:.28},{translate:'0 0',opacity:1}],{duration:2300,delay:i*90,easing:'cubic-bezier(.5,.02,.12,1)',fill:'backwards'})});
 
   if(st.n=='chap'&&st.i!=null){versEntree(st.i,1);const y=vue.scrollTop;document.fonts.ready.then(()=>setTimeout(()=>{if(etat==moi&&Math.abs(vue.scrollTop-y)<3)versEntree(st.i,1)},250))}
   descend();vue.classList.remove('part');anime();if(!premier)vue.querySelector('h1').focus({preventScroll:true})},premier||calme?0:380)}
 // Étoile du sommaire : on descend jusqu'à l'entrée, sans changer de page
 const versEntree=(i,net)=>{const e=vue.querySelectorAll('.palier')[i+1];if(e)vue.scrollTo({top:e.offsetTop+e.querySelector('.texte').offsetTop-Ht*.15,behavior:net||calme?'instant':'smooth'})};
-const va=h=>{const n=lire(h);if(n.n=='chap'&&etat.n=='chap'&&n.g==etat.g&&n.i!=null){try{history.replaceState(null,'','#'+h)}catch(e){}etat.i=n.i;versEntree(n.i);return}if('#'+h==location.hash)return;try{history.pushState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){location.hash=h}aller(lire(h))};
+const va=h=>{const n=lire(h);if(n.n=='chap'&&etat.n=='chap'&&n.g==etat.g&&n.i!=null){try{history.replaceState(null,'',adresse(h))}catch(e){}etat.i=n.i;versEntree(n.i);return}if('#'+h==location.hash)return;try{history.pushState(null,'',adresse(h))}catch(e){location.hash=h}aller(lire(h))};
+// Changer de langue sur place : même chapitre, même palier, même hauteur de lecture
+function basculer(){const P=[...vue.querySelectorAll('.palier')],y=vue.scrollTop;let i=0;P.forEach((e,j)=>{if(e.offsetTop<=y+1)i=j});const q=P.length?(y-P[i].offsetTop)/P[i].offsetHeight:y/Math.max(1,vue.scrollHeight-Ht);
+ langue(L0=='fr'?'en':'fr');memo(L0);try{history.replaceState(null,'',adresse(location.hash.slice(1)))}catch(e){}
+ const st=etat;vue.innerHTML=V[st.n](st.g,st.i);vue.querySelectorAll('.v,.epars span').forEach(e=>e.style.animationDelay='0s');ranger();placer();zone();titre();
+ const N=vue.querySelectorAll('.palier')[i];vue.scrollTop=N?N.offsetTop+q*N.offsetHeight:q*Math.max(0,vue.scrollHeight-Ht);descend();anime()}
 const monter=()=>va(etat.n=='fiche'?G[etat.g].ad:etat.n=='univers'?'':'univers');
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(!e.target.closest('a,header'))ordre();return}if(b.dataset.va!=null)va(b.dataset.va);else if(b.id=='retour')monter();else if(b.id=='nom')va('univers');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(!e.target.closest('a,header'))ordre();return}if(b.dataset.va!=null)va(b.dataset.va);else if(b.id=='retour')monter();else if(b.id=='nom')va('univers');else if(b.id=='langue')basculer();
  else if(b.dataset.pas){const d=b.closest('.defile').firstChild;d.scrollBy({left:b.dataset.pas*(d.firstChild.offsetWidth+18),behavior:calme?'auto':'smooth'})}
  else if(b.dataset.img){const l=$('#loupe');l.querySelector('img').src=b.dataset.img;l.hidden=false;l.b=b;l.querySelector('button').focus()}});
 const ferme=()=>{const l=$('#loupe');if(l.hidden)return false;l.hidden=true;l.b?.focus();return true};$('#loupe').addEventListener('click',ferme);
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!ferme()&&etat.n!='chaos')monter();if(e.key=='Tab'&&!$('#loupe').hidden)e.preventDefault()});
 addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' ','Enter'].includes(e.key)&&etat.n=='chaos'&&!e.target.closest('button,a')){e.preventDefault();ordre()}});
-addEventListener('popstate',()=>aller(lire(location.hash)));
+addEventListener('popstate',()=>{try{history.replaceState(null,'',adresse(location.hash.slice(1)))}catch(e){}aller(lire(location.hash))});
 const ordre=()=>{if(etat.n=='chaos')va('univers')};addEventListener('wheel',e=>{if(e.deltaY>3)ordre()},{passive:true});
 let ty=0;addEventListener('touchstart',e=>ty=e.touches[0].clientY,{passive:true});addEventListener('touchmove',e=>{if(ty-e.touches[0].clientY>40)ordre()},{passive:true});
 vue.addEventListener('mouseover',e=>{const g=e.target.closest('.gal');survol=g?+g.dataset.k:-1});let tv;addEventListener('mousemove',()=>{if(etat.n!='chaos'||calme)return;vise=.16;clearTimeout(tv);tv=setTimeout(()=>vise=0,450)},{passive:true});vue.addEventListener('focusin',e=>{const g=e.target.closest('.gal');if(g)survol=+g.dataset.k});
