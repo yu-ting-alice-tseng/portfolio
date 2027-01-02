@@ -21,8 +21,8 @@ const PAGES = {
   data:      { accent: '#0d9488', soft: '#e7f6f4', name: 'Data' },
   finance:   { accent: '#1e3a5f', soft: '#eaf0f6', name: 'Finance' },
 };
-// marketing.html est devenu la page « univers » : le contenu du CV vit dans marketing-cv.html
-const FICHIERS = { marketing: 'marketing-cv' };
+// marketing.html et data.html sont des pages « univers » : le contenu du CV vit dans marketing-cv.html et data-cv.html
+const FICHIERS = { marketing: 'marketing-cv', data: 'data-cv' };
 const LANGS = ['fr', 'en'];
 
 // Compétences du CV, rangées par importance pour le métier de chaque page (le plus utile en haut).

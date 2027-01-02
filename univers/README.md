@@ -14,7 +14,16 @@ En ligne depuis le 16/11/2026 : `marketing.html` (structure et styles). L'ancien
 - `portrait.webp` : photo de profil sur fond gris chaud, pour la page Contact
 - `descente/` : paysages des chapitres, de l'orbite aux toits de Paris (crédits sur la page Contact)
 
-Après chaque modification d'un de ces fichiers, changer la date `?v=` dans `marketing.html`.
+## Page Data (`data.html`), en ligne depuis le 02/01/2027
+
+Même moteur (`aube.js`, `planisphere.js` et leurs styles), réglé par `window.PAGE` ; l'ancienne page est `data-cv.html`, archive dans `archive/data-celadon-2027-01/`.
+
+- `data/page.js` : ordre des galaxies, paliers, lumières, phrases d'ouverture ; `data/page.css` : couleurs du crépuscule
+- `data/univers.js`, `data/univers.en.js`, `data/planches.js` : contenu, FR et EN
+- `data/expos.js`, `data/expos.en.js` : extraits de `portfolio-data.html` par `tools/build-expos.js data`
+- `data/ville-nuit.webp`, `data/voie.webp`, `data/descente/` : images du soir, par `tools/build-data-soir.py`
+
+Après chaque modification d'un de ces fichiers, changer la date `?v=` dans `marketing.html` et `data.html`, et vérifier les deux pages.
 
 La version du 02/01/2027 (portfolio en grille claire de huit couvertures) est dans `archive/marketing-portfolio-2027-01/`.
 
