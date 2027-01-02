@@ -8,7 +8,7 @@ En ligne depuis le 16/11/2026 : `marketing.html` (structure et styles). L'ancien
 - `expos.js` et `expos.en.js` : contenu des projets, extrait de `portfolio-marketing.html` par `tools/build-expos.js` (ne pas modifier à la main)
 - `ville-nuit.webp`, `ville-jour.webp` : la même vue de Paris, ciel détouré (photo de Boris Dzhingarov, CC BY 2.0, retouchée, crédit sur la page Contact)
 - `voie.webp` : Voie lactée
-- `portrait.webp` : photo de profil sur fond gris chaud, pour la présentation du ciel et la page Contact
+- `portrait.webp` : photo de profil sur fond gris chaud, pour la page Contact
 - `descente/` : paysages des chapitres, de l'orbite aux toits de Paris (crédits sur la page Contact)
 
 Après chaque modification d'un de ces fichiers, changer la date `?v=` dans `marketing.html`.
