@@ -192,7 +192,8 @@ vue.addEventListener('mouseover',e=>{const g=e.target.closest('.gal');survol=g?+
 function descend(){B.classList.toggle('lu',(etat.g!=null||etat.n=='univers')&&vue.scrollTop>30);if(etat.n=='univers'){ville.style.transition='none';placer();return}if(!B.classList.contains('chute'))return;
  const P=[...vue.querySelectorAll('.palier')];const L=paliers(etat.g);if(P.length!=L.length+1)return;const y=vue.scrollTop,o=P.slice(1).map(e=>e.offsetTop+Ht*.01),ys=[0,...o],as=[DEPART,...L.map(l=>l[0])];
  let i=0;while(i<ys.length-1&&y>=ys[i+1])i++;const a=i==ys.length-1?as[i]:Math.exp(Math.log(as[i])+(Math.log(as[i+1])-Math.log(as[i]))*Math.min(1,(y-ys[i])/(ys[i+1]-ys[i])));
- vue.querySelector('.altimetre b').textContent=hauteur(a);vue.querySelector('.altimetre').classList.toggle('bas',y>Ht*.5);
+ vue.querySelector('.altimetre b').textContent=hauteur(a);vue.querySelector('.altimetre').classList.toggle('bas',[...vue.querySelectorAll('.echelle,.alt,.entree,.sol')].some(e=>{const r=e.getBoundingClientRect();return r.top<Ht&&r.bottom>Ht-62})); // téléphone : jamais par-dessus un texte
+
  let h=0;P.forEach((e,j)=>{if(e.offsetTop-y<60)h=j});const sombre=!h||L[h-1][4],m=vue.querySelector('.sol').offsetTop;let c=0;P.forEach((e,j)=>{if(e.offsetTop-y<Ht*.72)c=j});
  B.classList.toggle('nuit',!!sombre);vue.querySelector('.altimetre').classList.toggle('jour',!!c&&(!L[c-1][4]||L[c-1].id=='strato'&&P[c].offsetTop-y<Ht*.2));B.style.setProperty('--fond',h?L[h-1][2]:'#0b0e16');if(y<Ht)anime()}
 vue.addEventListener('scroll',descend,{passive:true});
